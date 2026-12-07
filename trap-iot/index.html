@@ -4213,19 +4213,19 @@
           });
         });
 
-        /* SHAP chart. Mean |SHAP| on D1, D1-r2, D2-wifi and D3-wifi. The boolean is kept from the source table. */
+        /* SHAP chart. Mean |SHAP| on D1, D1-r2, D2-wifi and D3-wifi. The boolean marks the per-protocol core of 07/12/2026. */
         var DATA = [
           [
             ["src2dst_mean_piat_ms", true, [3.27, 3.26, 3.28, 3.27]],
-            ["dst2src_duration_ms", false, [1.28, 1.28, 1.28, 1.28]],
+            ["dst2src_duration_ms", true, [1.28, 1.28, 1.28, 1.28]],
             ["bidirectional_duration_ms", true, [1.12, 1.12, 1.12, 1.11]],
-            ["bidirectional_min_ps", false, [0.98, 0.97, 1.0, 0.97]],
-            ["dst2src_min_piat_ms", false, [0.46, 0.46, 0.46, 0.46]],
+            ["bidirectional_min_ps", true, [0.98, 0.97, 1.0, 0.97]],
+            ["dst2src_min_piat_ms", true, [0.46, 0.46, 0.46, 0.46]],
             ["bidirectional_packets", true, [0.25, 0.24, 0.25, 0.24]],
           ],
           [
-            ["bidirectional_min_ps", false, [1.79, 1.79, 1.79, 1.8]],
-            ["dst2src_mean_piat_ms", false, [0.85, 0.86, 0.85, 0.85]],
+            ["bidirectional_min_ps", true, [1.79, 1.79, 1.79, 1.8]],
+            ["dst2src_mean_piat_ms", true, [0.85, 0.86, 0.85, 0.85]],
             ["src2dst_ack_packets", false, [0.79, 0.82, 0.83, 0.84]],
             ["bidirectional_psh_packets", true, [0.74, 0.74, 0.77, 0.78]],
             ["dst2src_max_piat_ms", false, [0.59, 0.58, 0.58, 0.58]],

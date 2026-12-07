@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Guia do grupo XAIID e TRAP-IoT, atualizado em 06/12/2026: cenário, datasets (D1, D1-r2, D2-wifi v4, D3-wifi), resultados consolidados do Douglas (transferência, controles, SHAP por classe) e o estudo de SHAP da Amanda com modelo de brinquedo interativo. -->
+<!-- Guia do grupo XAIID e TRAP-IoT, atualizado em 07/12/2026: cenário, datasets (D1, D1-r2, D2-wifi v4, D3-wifi), resultados consolidados do Douglas (transferência, controles, SHAP por classe) e o estudo de SHAP da Amanda com modelo de brinquedo interativo. -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -501,6 +501,9 @@
       .fill.d1 {
         background: var(--sky);
       }
+      .fill.r2 {
+        background: var(--sun);
+      }
       .fill.d2 {
         background: var(--teal);
       }
@@ -829,7 +832,7 @@
         <h1>Físico ou emulado? As quatro análises de D1, D2 e D3</h1>
         <p class="lead res">
           A base comum do projeto, os resultados já consolidados e as quatro
-          áreas de análise do grupo. Atualizado em 06/12/2026. Use Completo para
+          áreas de análise do grupo. Atualizado em 07/12/2026. Use Completo para
           ver os detalhes.
         </p>
         <p class="lead det">
@@ -841,7 +844,7 @@
       </header>
 
       <div class="card sun" id="novidades">
-        <h2>O que mudou até 06/12/2026</h2>
+        <h2>O que mudou até 07/12/2026</h2>
         <ol class="steps">
           <li>
             <b>O D2 virou D2-wifi v4.</b> A emulação saiu do Docker e foi para o
@@ -851,7 +854,9 @@
           <li>
             <b>O D3 virou D3-wifi, com 10 nós.</b> O D3 antigo tinha 100 nós no
             Docker. O novo segue a receita do D2-wifi v4 com 10 nós e foi
-            entregue em 06/12/2026.
+            entregue em 06/12/2026. Em 07/12/2026 o Douglas trocou os zips,
+            porque a versão de 06/12 juntava fluxos de DoS-Heavy e cortava
+            rajadas de Fuzzing.
           </li>
           <li>
             <b>Entrou o piso D1-r2.</b> É uma segunda gravação física, com os
@@ -866,8 +871,13 @@
           </li>
           <li>
             <b>Transferência e SHAP por classe já têm números.</b> Estão na
-            Parte 5. O estudo SHAP da área XAI, mais abaixo, ainda usa o D2 e o
-            D3 antigos do Docker.
+            Parte 5.
+          </li>
+          <li>
+            <b>O estudo SHAP da área XAI passou para o Wi-Fi.</b> O modelo
+            treinado em D1 foi explicado nos testes de D1, D1-r2, D2-wifi v4 e
+            D3-wifi. As explicações quase não mudam, e o núcleo de features foi
+            refeito por protocolo com esses dados.
           </li>
         </ol>
       </div>
@@ -2701,11 +2711,13 @@
       </ol>
 
       <div class="card">
-        <h3>Quais features usar: o consenso de 26/11/2026</h3>
+        <h3>Quais features usar: o consenso, revisto em 07/12/2026</h3>
         <p>
           A análise de features da Amanda foi cruzada com o documento de
-          features do Douglas. O resultado é uma lista única de 84 colunas em
-          quatro níveis. A tabela completa, com o motivo de cada coluna, está em
+          features do Douglas em 26/11/2026. O resultado é uma lista única de 84
+          colunas em quatro níveis. Em 07/12/2026 o núcleo foi refeito com os
+          dados Wi-Fi, separado por protocolo. A tabela completa, com o motivo
+          de cada coluna, está em
           <a href="features-consenso.html">features-consenso.html</a>.
         </p>
         <div class="rolar">
@@ -2717,7 +2729,7 @@
             </tr>
             <tr>
               <td>Núcleo</td>
-              <td>11</td>
+              <td>14</td>
               <td>Manter no modelo e interpretar</td>
             </tr>
             <tr>
@@ -2727,7 +2739,7 @@
             </tr>
             <tr>
               <td>Testar com e sem</td>
-              <td>37</td>
+              <td>34</td>
               <td>Rodar ablação, com e sem a coluna</td>
             </tr>
             <tr>
@@ -2741,19 +2753,22 @@
           </table>
         </div>
         <p class="det">
-          O núcleo tem 7 features gerais (<span class="var"
+          Seis features valem nos dois protocolos (<span class="var"
             >bidirectional_duration_ms</span
           >, <span class="var">bidirectional_packets</span>,
           <span class="var">bidirectional_bytes</span>,
-          <span class="var">dst2src_packets</span>,
-          <span class="var">src2dst_stddev_ps</span>,
           <span class="var">bidirectional_stddev_piat_ms</span>,
-          <span class="var">src2dst_mean_piat_ms</span>) e 4 flags TCP que só
-          valem no Zenoh (<span class="var">bidirectional_syn_packets</span>,
-          <span class="var">bidirectional_ack_packets</span>,
-          <span class="var">bidirectional_psh_packets</span>,
-          <span class="var">bidirectional_rst_packets</span>). Em discussão
-          ficam <span class="var">protocol</span> e
+          <span class="var">src2dst_mean_piat_ms</span>,
+          <span class="var">bidirectional_min_ps</span>). O XRCE soma
+          <span class="var">dst2src_duration_ms</span> e
+          <span class="var">dst2src_min_piat_ms</span>, num total de 8. O Zenoh
+          soma <span class="var">dst2src_packets</span>,
+          <span class="var">src2dst_stddev_ps</span>,
+          <span class="var">dst2src_mean_piat_ms</span> e as flags TCP
+          <span class="var">bidirectional_syn_packets</span>,
+          <span class="var">bidirectional_ack_packets</span> e
+          <span class="var">bidirectional_psh_packets</span>, num total de 12.
+          Em discussão ficam <span class="var">protocol</span> e
           <span class="var">bidirectional_fin_packets</span>.
         </p>
       </div>
@@ -2816,9 +2831,12 @@
         <span class="var">dataset/wifi-2026-12-06/</span> (<span class="var"
           >PORTAO.md</span
         >, <span class="var">LEIA-ME.txt</span> e o
-        <span class="var">RESUMO.md</span> de cada pasta). Os números usam o
-        pipeline <span class="var">processing/transfer_xai.py</span>, o conjunto
-        A de features e o dataset limpo, salvo quando a linha diz outra coisa.
+        <span class="var">RESUMO.md</span> de cada pasta). Os números do D3-wifi
+        aqui são da versão de 06/12, que tinha defeito. Os refeitos com a versão
+        de 07/12 estão em <span class="var">dataset/results/</span>. Os números
+        usam o pipeline <span class="var">processing/transfer_xai.py</span>, o
+        conjunto A de features e o dataset limpo, salvo quando a linha diz outra
+        coisa.
       </p>
 
       <div class="ex f1">
@@ -3471,19 +3489,19 @@
         </div>
         <div class="why">
           <b>Método.</b> Treina um XGBoost binário (Benign contra ataque) só em
-          D1, congela esse modelo e calcula a média de |SHAP| nos testes de D1,
-          D2 e D3. Se as explicações mudam, o modelo enxerga o cenário de outro
-          jeito, mesmo quando acerta.
+          D1, congela esse modelo e calcula a média de |SHAP| nos testes
+          pareados de D1, D1-r2, D2-wifi v4 e D3-wifi. Se as explicações mudam,
+          o modelo enxerga o cenário de outro jeito, mesmo quando acerta.
         </div>
         <div class="ans">
-          <b>Status.</b> Concluído para a v2 (principal) e a v1, com o D2 e o D3
-          antigos do Docker. O resultado está abaixo.
+          <b>Status.</b> Concluído com os quatro cenários Wi-Fi em 07/12/2026,
+          com o D3-wifi de 07/12. O resultado está abaixo.
         </div>
         <div class="check">
-          <b>Atenção aos datasets.</b> Os gráficos desta área usam o D2 Docker
-          antigo (3 nós) e o D3 Docker antigo (100 nós). O SHAP por classe com o
-          D2-wifi v4, o D3-wifi e o piso D1-r2 está na
-          <a href="#parte-5">Parte 5</a>.
+          <b>Atenção aos datasets.</b> Até 06/12 esta área usava o D2 e o D3
+          antigos do Docker. Esses números ficaram no fim de
+          <a href="#comparacao">O que a comparação mostrou</a>, só para
+          comparação.
         </div>
         <h2>Quatro perguntas antes do gráfico</h2>
         <div class="card sun">
@@ -3591,30 +3609,31 @@
         <div class="ex f3">
           <div class="head">
             <span class="tag f3 det">Bloco 3</span>
-            <h2>O gráfico real: modelo fixo em D1, três testes</h2>
+            <h2>O gráfico real: modelo fixo em D1, quatro testes Wi-Fi</h2>
             <p>
-              Média de |SHAP| das cinco features que mais pesam. Troque a versão
-              do dataset.
+              Média de |SHAP| das seis features que mais pesam em D1. Troque o
+              protocolo. A estrela marca as features do núcleo do protocolo.
             </p>
           </div>
           <div class="body">
-            <div class="toggle" role="group" aria-label="Versão do dataset">
-              <button type="button" data-version="v2" aria-pressed="true">
-                v2 (principal)
+            <div class="toggle" role="group" aria-label="Protocolo">
+              <button type="button" data-version="xrce" aria-pressed="true">
+                XRCE-DDS
               </button>
-              <button type="button" data-version="v1" aria-pressed="false">
-                v1 (comparação)
+              <button type="button" data-version="zenoh" aria-pressed="false">
+                Zenoh
               </button>
             </div>
             <div class="legend">
               <span style="--c: var(--sky)">D1 físico</span>
-              <span style="--c: var(--teal)">D2 Docker antigo, 3 nós</span>
-              <span style="--c: var(--grape)">D3 Docker antigo, 100 nós</span>
+              <span style="--c: var(--sun)">D1-r2 físico, segunda captura</span>
+              <span style="--c: var(--teal)">D2-wifi v4, emulado, 3 nós</span>
+              <span style="--c: var(--grape)">D3-wifi, emulado, 10 nós</span>
             </div>
             <div class="bars" id="real-bars"></div>
             <p id="real-note"></p>
             <div class="why">
-              <b>O que as cinco features da v2 medem.</b>
+              <b>O que as features do topo medem.</b>
               <details>
                 <summary>Como ler os nomes</summary>
                 <table>
@@ -3663,22 +3682,28 @@
               <ol class="steps">
                 <li>
                   <b>src2dst_mean_piat_ms.</b> Tempo médio entre pacotes, na
-                  ida. Um DoS manda pacotes colados.
+                  ida. Um DoS manda pacotes colados. É a primeira no XRCE.
                 </li>
                 <li>
-                  <b>dst2src_duration_ms.</b> Por quanto tempo o outro lado
-                  respondeu.
+                  <b>dst2src_duration_ms</b> e
+                  <b>bidirectional_duration_ms.</b> Por quanto tempo a conversa
+                  durou, só na volta e nos dois sentidos.
                 </li>
                 <li>
-                  <b>bidirectional_min_ps.</b> O menor pacote da conversa. Muda
-                  entre físico e Docker (60 contra 42 bytes no DoS).
+                  <b>bidirectional_min_ps.</b> O menor pacote da conversa. É a
+                  primeira no Zenoh. No Docker antigo ela mudava (60 contra 42
+                  bytes no DoS), e no Wi-Fi ficou igual ao físico.
                 </li>
                 <li>
-                  <b>bidirectional_bytes.</b> Total de bytes, ida e volta.
+                  <b>dst2src_mean_piat_ms.</b> Tempo médio entre pacotes, na
+                  volta.
                 </li>
                 <li>
-                  <b>dst2src_stddev_piat_ms.</b> O quanto o ritmo da volta
-                  varia. Baixo quer dizer ritmo regular.
+                  <b>bidirectional_psh_packets</b>,
+                  <b>bidirectional_ack_packets</b> e
+                  <b>src2dst_ack_packets.</b> Pacotes TCP com as flags PSH
+                  (entregue já) e ACK (recebi). Só o Zenoh usa TCP, por isso só
+                  pesam nele.
                 </li>
               </ol>
               O SHAP prova o uso. O motivo de cada uma é leitura nossa, não
@@ -3738,8 +3763,9 @@
                   <td>
                     Tamanho do menor pacote.
                     <i
-                      >Pode marcar: Nenhum. Muda com o ambiente (60 B no físico,
-                      42 B no Docker).</i
+                      >Pode marcar: Nenhum. Mudava com o ambiente no Docker
+                      antigo (60 B no físico, 42 B no Docker). No Wi-Fi ficou
+                      igual.</i
                     >
                   </td>
                 </tr>
@@ -3923,122 +3949,142 @@
                 </tr>
               </table>
             </details>
-            <div class="why res">
-              <b>Por que a v2.</b> Na v1, os fluxos da vítima desviados pelo
-              MitM ficaram como Benign, porque a regra só olhava o IP do
-              atacante. A v2 também confere o MAC (endereço da placa de rede) e
-              passa de 55 a 60 fluxos por dataset para MitM. O resto dos dados
-              ficou igual.
-            </div>
-            <div class="why det">
-              <b>Por que a v2 é a principal.</b> No ataque MitM (Man in the
-              Middle, o atacante no meio da conversa), o
-              <span class="var">arpspoof</span> engana a rede para que a
-              telemetria da vítima (nó 1) passe pelo atacante. Ele não cria
-              fluxo próprio. Os fluxos desviados chegam à captura com o IP da
-              vítima e o MAC do atacante (MAC é o endereço físico da placa de
-              rede).
-              <ul>
-                <li>
-                  <b>Regra da v1.</b> Só marcava como ataque o fluxo com o IP do
-                  atacante. Os fluxos desviados ficaram como Benign, e a
-                  variante <span class="var">limpo</span> não tinha nenhum fluxo
-                  MitM.
-                </li>
-                <li>
-                  <b>Regra da v2.</b> Um fluxo sem o IP do atacante vira MitM
-                  quando um dos lados tem o MAC do atacante junto de um IP que
-                  pertence a outro aparelho.
-                </li>
-                <li>
-                  <b>O que mudou.</b> Só o rótulo. Passaram de Benign para MitM
-                  58, 60 e 60 fluxos no XRCE (D1, D2, D3) e 60, 55 e 56 no
-                  Zenoh. O total de fluxos, as outras classes e as colunas
-                  ficaram iguais.
-                </li>
-                <li>
-                  <b>Limite.</b> O nfstream (programa que monta os fluxos)
-                  guarda o MAC do primeiro pacote. Um fluxo aberto antes do
-                  desvio continua Benign, então o MitM marca cerca de um fluxo
-                  por janela de ataque.
-                </li>
-              </ul>
-              A orientação é que quem usa o Benign como referência troque a v1
-              pela v2. Como o alvo é Benign contra ataque, esse é o caso desta
-              análise. A v1 fica para comparação. Fonte:
-              <span class="var">datasets/v2/CHANGELOG.md</span>.
-            </div>
+            <details class="det">
+              <summary>
+                Histórico: por que a v2 era a principal no Docker
+              </summary>
+              <div class="why">
+                No ataque MitM (Man in the Middle, o atacante no meio da
+                conversa), o
+                <span class="var">arpspoof</span> engana a rede para que a
+                telemetria da vítima (nó 1) passe pelo atacante. Ele não cria
+                fluxo próprio. Os fluxos desviados chegam à captura com o IP da
+                vítima e o MAC do atacante (MAC é o endereço físico da placa de
+                rede).
+                <ul>
+                  <li>
+                    <b>Regra da v1.</b> Só marcava como ataque o fluxo com o IP
+                    do atacante. Os fluxos desviados ficaram como Benign, e a
+                    variante <span class="var">limpo</span> não tinha nenhum
+                    fluxo MitM.
+                  </li>
+                  <li>
+                    <b>Regra da v2.</b> Um fluxo sem o IP do atacante vira MitM
+                    quando um dos lados tem o MAC do atacante junto de um IP que
+                    pertence a outro aparelho.
+                  </li>
+                  <li>
+                    <b>O que mudou.</b> Só o rótulo. Passaram de Benign para
+                    MitM 58, 60 e 60 fluxos no XRCE (D1, D2, D3) e 60, 55 e 56
+                    no Zenoh. O total de fluxos, as outras classes e as colunas
+                    ficaram iguais.
+                  </li>
+                  <li>
+                    <b>Limite.</b> O nfstream (programa que monta os fluxos)
+                    guarda o MAC do primeiro pacote. Um fluxo aberto antes do
+                    desvio continua Benign, então o MitM marca cerca de um fluxo
+                    por janela de ataque.
+                  </li>
+                </ul>
+                A orientação é que quem usa o Benign como referência troque a v1
+                pela v2. Como o alvo é Benign contra ataque, esse é o caso desta
+                análise. A v1 fica para comparação. Fonte:
+                <span class="var">datasets/v2/CHANGELOG.md</span>.
+              </div>
+            </details>
           </div>
         </div>
 
-        <h2>O que a comparação mostrou</h2>
+        <h2 id="comparacao">O que a comparação mostrou</h2>
         <div class="det">
           <p>
-            Números de <span class="var">make comparar</span>. A correlação de
-            Spearman compara só a ordem das barras, e 1 quer dizer ordem
-            idêntica.
+            Números de <span class="var">xai/scripts/xai_wifi.py</span>, em
+            <span class="var">xai/results/wifi/</span>. A correlação de Spearman
+            compara só a ordem das barras, e 1 quer dizer ordem idêntica. Cada
+            protocolo conta as features que não são constantes nele.
           </p>
           <table>
             <tr>
-              <th>Medida (D1 contra D2)</th>
-              <th>v2</th>
-              <th>v1</th>
+              <th>Spearman com D1</th>
+              <th>D1-r2</th>
+              <th>D2-wifi</th>
+              <th>D3-wifi</th>
             </tr>
             <tr>
-              <td>Spearman</td>
-              <td>0,9994</td>
-              <td>0,9999</td>
+              <td>XRCE, 23 features</td>
+              <td>0,9990</td>
+              <td>0,9980</td>
+              <td>0,9990</td>
             </tr>
             <tr>
-              <td>Top 10 igual</td>
-              <td>sim</td>
-              <td>sim</td>
-            </tr>
-            <tr>
-              <td>Queda de <span class="var">bidirectional_min_ps</span></td>
-              <td>13%</td>
-              <td>6%</td>
+              <td>Zenoh, 36 features</td>
+              <td>0,9992</td>
+              <td>0,9892</td>
+              <td>0,9879</td>
             </tr>
           </table>
           <p>
-            Para ver quem fica mais perto de quem, some, em todas as features, a
-            diferença absoluta de |SHAP| entre dois cenários. Quanto menor a
-            soma, mais parecidos os gráficos.
+            Só no núcleo, o Spearman é 1 em todos os casos, e o top 10 de cada
+            cenário é igual ao de D1. Para ver quem fica mais perto de quem,
+            some, em todas as features, a diferença absoluta de |SHAP| entre
+            dois cenários. Quanto menor a soma, mais parecidos os gráficos. O
+            par D1 contra D1-r2 é o piso, o quanto o físico varia sozinho.
           </p>
           <table>
             <tr>
               <th>Par</th>
-              <th>v2</th>
-              <th>v1</th>
+              <th>XRCE</th>
+              <th>Zenoh</th>
             </tr>
             <tr>
-              <td>D1 contra D2</td>
-              <td>0,39</td>
-              <td>0,35</td>
-            </tr>
-            <tr>
-              <td>D1 contra D3</td>
-              <td>0,45</td>
-              <td>0,43</td>
-            </tr>
-            <tr>
-              <td>D2 contra D3</td>
+              <td>D1 contra D1-r2 (piso)</td>
+              <td>0,04</td>
               <td>0,09</td>
-              <td>0,08</td>
+            </tr>
+            <tr>
+              <td>D1 contra D2-wifi</td>
+              <td>0,09</td>
+              <td>0,65</td>
+            </tr>
+            <tr>
+              <td>D1 contra D3-wifi</td>
+              <td>0,04</td>
+              <td>0,69</td>
+            </tr>
+            <tr>
+              <td>D2-wifi contra D3-wifi</td>
+              <td>0,09</td>
+              <td>0,14</td>
             </tr>
           </table>
           <p>
-            Na amostra v2, o menor pacote do ataque DoS tem 60 bytes em D1 e 42
-            bytes em D2 e D3. A mesma classe tem pacotes de tamanhos diferentes
-            no físico e no Docker.
+            Por classe de ataque, poucas features passam do piso. No XRCE,
+            <span class="var">src2dst_mean_piat_ms</span> pesa mais no MitM
+            (0,57 no D2-wifi e 0,69 no D3-wifi, contra 0,30 no D1-r2) e no
+            DiscoveryFlood. No Zenoh, o RoguePublisher pesa mais em
+            <span class="var">dst2src_packets</span> e
+            <span class="var">bidirectional_min_ps</span>, e o MitM em
+            <span class="var">bidirectional_bytes</span>. A análise completa
+            está em <span class="var">xai/analysis/xai-wifi.md</span>.
           </p>
+          <details>
+            <summary>Como era com o Docker antigo (até 06/12/2026)</summary>
+            <p>
+              Com o D2 e o D3 do Docker, a soma D1 contra D2 era 0,39 na v2, e
+              <span class="var">bidirectional_min_ps</span> caía 13%, porque o
+              menor pacote do DoS tinha 60 bytes no físico e 42 bytes no Docker.
+              O D2-wifi completa os pacotes como as placas, e essa queda sumiu.
+            </p>
+          </details>
         </div>
         <div class="ans">
-          <b>Conclusão.</b> O modelo usa as mesmas features, na mesma ordem, em
-          D1 e D2. A única queda visível é na feature de tamanho de pacote, e a
-          diferença de 60 contra 42 bytes sugere que ela vem da emulação. D3
-          fica quase igual a D2, então escalar para 100 nós mudou menos que
-          trocar o físico pelo Docker.
+          <b>Conclusão.</b> O modelo treinado no físico usa as mesmas features,
+          na mesma ordem, nos dois físicos e nos dois emulados Wi-Fi. No XRCE,
+          os emulados ficam no nível do piso físico. No Zenoh, a distância é
+          maior (0,65 contra 0,09), puxada por features de flag TCP e de tamanho
+          de pacote fora do núcleo, como
+          <span class="var">dst2src_mean_ps</span>. O núcleo novo leva 87% do
+          |SHAP| no XRCE e cerca de 60% no Zenoh.
         </div>
         <div class="check res">
           <b>Limite.</b> Cada número vem de uma única rodada, então diferenças
@@ -4047,14 +4093,15 @@
         <div class="check det">
           <b>Limite.</b> Cada número vem de uma execução, com uma semente. Sem
           intervalo de confiança, diferenças de poucos centésimos podem ser
-          ruído.
+          ruído. O núcleo foi escolhido com o SHAP de D1, então a fatia de
+          |SHAP| do núcleo é alta em parte por construção.
         </div>
 
         <div class="det">
           <h2>Teste rápido</h2>
           <details>
             <summary>
-              Se as barras de D1 e D2 ficam iguais, o que isso diz?
+              Se as barras de D1 e D2-wifi ficam iguais, o que isso diz?
             </summary>
             <div>
               O modelo treinado no físico usa as mesmas features, com o mesmo
@@ -4065,19 +4112,18 @@
           <details>
             <summary>Por que treinar só em D1 e não em cada cenário?</summary>
             <div>
-              Com três modelos, uma diferença no gráfico poderia vir do modelo
+              Com quatro modelos, uma diferença no gráfico poderia vir do modelo
               ou dos dados. Com um modelo só, ela vem dos dados.
             </div>
           </details>
           <details>
             <summary>
-              Uma feature de tamanho de pacote cai de D1 para D2. Qual suspeita
-              checar?
+              No Zenoh, D1 contra D2-wifi soma 0,65. Isso já é problema?
             </summary>
             <div>
-              O LEIA-ME dos datasets diz que o menor quadro tem 60 bytes no
-              físico e 42 bytes no Docker. A queda pode vir desse detalhe da
-              emulação.
+              Compare com o piso. D1 contra D1-r2, dois físicos, soma 0,09.
+              Então o Zenoh emulado se afasta mais que o físico varia sozinho, e
+              vale olhar quais features puxam essa soma.
             </div>
           </details>
         </div>
@@ -4114,15 +4160,17 @@
             >Armadilha 1. Barra alta quer dizer que o modelo usa a feature, e só
             isso.</b
           >
-          A causa do ataque pode ser outra. No D1, o menor pacote de DoS tem 60
-          bytes, e o modelo pode reconhecer o DoS por isso. O ataque em si é a
-          enxurrada de mensagens. Se o Docker muda o tamanho, o modelo pode
-          errar.
+          A causa do ataque pode ser outra. No Zenoh, o modelo pesa muito o
+          menor pacote da conversa, mas o ataque em si é a enxurrada de
+          mensagens. No Docker antigo esse tamanho mudava (60 contra 42 bytes no
+          DoS), e o modelo podia errar por um detalhe da emulação.
         </div>
         <div class="check det">
           <b>Armadilha 2.</b> Features parecidas, como duas durações, podem
-          trocar o crédito entre si de uma amostra para outra. Na v2, a duração
-          total quase some e a duração de volta cresce.
+          trocar o crédito entre si de uma amostra para outra. No XRCE,
+          <span class="var">bidirectional_duration_ms</span> e
+          <span class="var">src2dst_mean_piat_ms</span> andam juntas (Spearman
+          de 0,95 ou mais), então o peso de uma pode passar para a outra.
         </div>
 
         <div class="det">
@@ -4135,52 +4183,41 @@
             <tr>
               <td><span class="var">datasets/</span> (raiz)</td>
               <td>
-                Zips e LEIA-ME da v1, da v2 e do NetSecBed. O NetSecBed é outra
-                campanha e fica fora da análise
+                Zips limpos de D1, D1-r2, D2-wifi v4 e D3-wifi, baixados do
+                Drive. Ficam fora do git
               </td>
             </tr>
             <tr>
-              <td><span class="var">xai/notebooks/</span></td>
+              <td><span class="var">xai/scripts/xai_wifi.py</span></td>
               <td>
-                O notebook da equipe, sem mudança, e o
-                <span class="var">xai-amanda.ipynb</span>, gerado a partir dele
+                A análise atual. Treina em D1, explica os quatro testes e grava
+                tabelas e figuras
               </td>
             </tr>
             <tr>
-              <td><span class="var">xai/scripts/</span></td>
+              <td><span class="var">xai/samples/wifi/</span></td>
+              <td>Amostras pareadas de cada cenário e protocolo</td>
+            </tr>
+            <tr>
+              <td><span class="var">xai/results/wifi/</span></td>
               <td>
-                O gerador do notebook e o
-                <span class="var">comparar_shap.py</span>
+                Um CSV de |SHAP| por protocolo, a comparação, o núcleo por
+                classe e as figuras
               </td>
             </tr>
             <tr>
-              <td><span class="var">xai/samples/</span></td>
+              <td><span class="var">xai/analysis/xai-wifi.md</span></td>
+              <td>O texto da análise, com tabelas e limites</td>
+            </tr>
+            <tr>
               <td>
-                Cache da amostra v2, criado pelo
-                <span class="var">make run</span>
+                <span class="var">xai/results/v1/</span>,
+                <span class="var">v2/</span> e
+                <span class="var">Makefile</span>
               </td>
-            </tr>
-            <tr>
-              <td><span class="var">xai/results/</span></td>
               <td>
-                Figuras, CSVs, manifestos e notebook executado de cada versão,
-                mais a comparação. Apagado e refeito a cada
-                <span class="var">make run</span>
-              </td>
-            </tr>
-            <tr>
-              <td><span class="var">xai/analysis/</span></td>
-              <td>O texto da comparação D1, D2 e D3</td>
-            </tr>
-            <tr>
-              <td><span class="var">dev-docs/</span></td>
-              <td>Plano, visão geral e esta página. Fica fora do git</td>
-            </tr>
-            <tr>
-              <td><span class="var">Makefile</span></td>
-              <td>
-                Os comandos. <span class="var">make todas</span> roda v2 e v1, e
-                <span class="var">make comparar</span> compara os cenários
+                A análise antiga com o Docker. O
+                <span class="var">make todas</span> ainda refaz ela
               </td>
             </tr>
           </table>
@@ -4190,8 +4227,8 @@
       <h2 id="conclusao">Conclusão conjunta</h2>
       <p>
         A resposta à pergunta do projeto junta as quatro áreas. Cada linha
-        resume o que já se achou para o D2 e para o D3. As duas primeiras linhas
-        usam os datasets novos.
+        resume o que já se achou para o D2 e para o D3. As linhas com resultado
+        usam os datasets Wi-Fi.
       </p>
       <div class="rolar">
         <table>
@@ -4237,15 +4274,15 @@
             <td>Aguardando resultado</td>
           </tr>
           <tr>
-            <td>XAI (Amanda, Docker antigo)</td>
+            <td>XAI (Amanda)</td>
             <td>
-              Mesmas features, na mesma ordem. Só o menor pacote cai (1,78 para
-              1,55), e a diferença de 60 contra 42 bytes sugere efeito da
-              emulação.
+              D2-wifi v4. Mesmas features, na mesma ordem. No XRCE fica no nível
+              do piso (0,09 contra 0,04). No Zenoh se afasta mais (0,65 contra
+              0,09), por features fora do núcleo.
             </td>
             <td>
-              Quase igual ao D2. Escalar para 100 nós mudou menos que trocar o
-              físico pelo Docker.
+              D3-wifi. Quase igual ao D2-wifi (0,09 no XRCE e 0,14 no Zenoh).
+              Passar de 3 para 10 nós mudou pouco.
             </td>
           </tr>
         </table>
@@ -4279,15 +4316,15 @@
         Cenário, protocolos, ataques e emulação tirados de
         <span class="var">datasets/v2/LEIA-ME.md</span> e da Visão Geral. Papel
         de cada aluno tirado do Plano Semanal (slides 06 a 09). Fontes do
-        gráfico: <span class="var">xai/results/v1/amanda_shap_D1.csv</span> e
-        <span class="var">xai/results/v2/amanda_shap_D1.csv</span>, gerados por
-        <span class="var">make todas</span> em 23/11/2026, com valores
-        arredondados para duas casas. Diferença de quadro entre físico e Docker
-        tirada do LEIA-ME.md dos datasets e conferida em
-        <span class="var">xai/samples/v2/*.csv.xz</span>. Comparação em
-        <span class="var">xai/results/comparacao_shap_resumo.csv</span>. Os
-        pesos do Bloco 1 são inventados. Novidades de 06/12/2026, Parte 5 e
-        calibrações do D2-wifi v4 tiradas de
+        gráfico e da comparação:
+        <span class="var">xai/results/wifi/xrce/shap.csv</span>,
+        <span class="var">xai/results/wifi/zenoh/shap.csv</span> e
+        <span class="var">comparacao.csv</span> de cada pasta, gerados por
+        <span class="var">xai/scripts/xai_wifi.py</span> em 07/12/2026, com
+        valores arredondados para duas casas. Os números do Docker antigo vêm de
+        <span class="var">xai/results/v2/</span> (23/11/2026). Os pesos do Bloco
+        1 são inventados. Novidades de 06/12/2026, Parte 5 e calibrações do
+        D2-wifi v4 tiradas de
         <span class="var">dataset/wifi-2026-12-06/</span> (<span class="var"
           >PORTAO.md</span
         >, <span class="var">LEIA-ME.txt</span>,
@@ -4359,29 +4396,32 @@
       }
       renderToy();
 
-      // Guardando os valores reais de média de |SHAP| por versão, feature e cenário.
+      // Guardando a média de |SHAP| por protocolo, feature e cenário (results/wifi/<proto>/shap.csv).
       const realShap = {
-        v1: {
-          src2dst_mean_piat_ms: [2.68, 2.69, 2.7],
-          bidirectional_min_ps: [2.09, 1.96, 1.93],
-          bidirectional_duration_ms: [1.31, 1.34, 1.34],
-          dst2src_duration_ms: [0.71, 0.82, 0.84],
-          bidirectional_bytes: [0.43, 0.41, 0.41],
+        xrce: {
+          "src2dst_mean_piat_ms ★": [3.27, 3.26, 3.28, 3.27],
+          "dst2src_duration_ms ★": [1.28, 1.28, 1.28, 1.28],
+          "bidirectional_duration_ms ★": [1.12, 1.12, 1.12, 1.11],
+          "bidirectional_min_ps ★": [0.98, 0.97, 1.0, 0.97],
+          "dst2src_min_piat_ms ★": [0.46, 0.46, 0.46, 0.46],
+          "bidirectional_packets ★": [0.25, 0.24, 0.25, 0.24],
         },
-        v2: {
-          src2dst_mean_piat_ms: [2.93, 2.93, 2.93],
-          dst2src_duration_ms: [1.9, 1.88, 1.87],
-          bidirectional_min_ps: [1.78, 1.55, 1.5],
-          bidirectional_bytes: [0.43, 0.42, 0.42],
-          dst2src_stddev_piat_ms: [0.3, 0.31, 0.31],
+        zenoh: {
+          "bidirectional_min_ps ★": [1.79, 1.79, 1.79, 1.8],
+          "dst2src_mean_piat_ms ★": [0.85, 0.86, 0.85, 0.85],
+          src2dst_ack_packets: [0.79, 0.82, 0.83, 0.84],
+          "bidirectional_psh_packets ★": [0.74, 0.74, 0.77, 0.78],
+          dst2src_max_piat_ms: [0.59, 0.58, 0.58, 0.58],
+          "bidirectional_ack_packets ★": [0.58, 0.57, 0.6, 0.6],
         },
       };
       const realNotes = {
-        v1: "As barras de D1, D2 e D3 quase coincidem, e só o menor pacote cai um pouco no D2 (2,09 para 1,96).",
-        v2: "O modelo usa as mesmas features nos três cenários, e só o menor pacote cai de forma visível no D2 (1,78 para 1,55).",
+        xrce: "As quatro barras de cada feature quase coincidem. As seis do topo são todas do núcleo, e o núcleo de 8 features leva 87% do |SHAP| nos quatro cenários.",
+        zenoh:
+          "As barras também quase coincidem. As features de flag TCP sobem um pouco nos emulados (PSH de 0,74 para 0,78). O núcleo de 12 features leva cerca de 60% do |SHAP|.",
       };
-      const scenarioClasses = ["d1", "d2", "d3"];
-      const scenarioNames = ["D1", "D2", "D3"];
+      const scenarioClasses = ["d1", "r2", "d2", "d3"];
+      const scenarioNames = ["D1", "D1-r2", "D2-wifi", "D3-wifi"];
 
       function renderReal(version) {
         let rows = "";
@@ -4389,7 +4429,7 @@
           const tracks = values
             .map(
               (value, index) =>
-                `<div class="track" title="${scenarioNames[index]}"><div class="fill ${scenarioClasses[index]}" style="left:0;width:${(value / 3) * 80}%"></div><span class="num">${scenarioNames[index]} ${value.toFixed(2)}</span></div>`,
+                `<div class="track" title="${scenarioNames[index]}"><div class="fill ${scenarioClasses[index]}" style="left:0;width:${(value / 3.3) * 80}%"></div><span class="num">${scenarioNames[index]} ${value.toFixed(2)}</span></div>`,
             )
             .join("");
           rows += `<div class="bar-row group"><div class="bar-name">${feature}</div><div>${tracks}</div></div>`;
@@ -4409,7 +4449,7 @@
           renderReal(button.dataset.version),
         );
       }
-      renderReal("v2");
+      renderReal("xrce");
 
       // Trocando entre o modo Resumo e o modo Completo da página.
       for (const button of document.querySelectorAll("[data-modo]")) {

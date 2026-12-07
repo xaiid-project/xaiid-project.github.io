@@ -2571,75 +2571,140 @@
       }
 
       /* Datasets */
+      #datasets {
+        background: var(--surface-container-low);
+      }
+      .ds-rail {
+        position: relative;
+        height: 40px;
+        margin-top: 36px;
+      }
+      .ds-rail::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        border-top: 2px dashed var(--outline);
+      }
+      .ds-rail-label {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--surface-container-low);
+        border: 1px solid var(--outline-variant);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        z-index: 1;
+      }
+      .rp {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 10px;
+        height: 10px;
+        margin-top: -5px;
+        border-radius: 50%;
+        background: var(--benign);
+        animation: rail 7s linear infinite;
+      }
+      .rp.atk {
+        border-radius: 2px;
+        background: var(--attack);
+        transform: rotate(45deg);
+      }
+      .rp:nth-of-type(2) {
+        animation-delay: -1.75s;
+      }
+      .rp:nth-of-type(3) {
+        animation-delay: -3.5s;
+      }
+      .rp:nth-of-type(4) {
+        animation-delay: -5.25s;
+      }
+      @keyframes rail {
+        from {
+          left: 0;
+        }
+        to {
+          left: calc(100% - 10px);
+        }
+      }
       .dsgrid {
         list-style: none;
         padding: 0;
-        margin: 40px 0 0;
+        margin: 18px 0 0;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        grid-template-columns: repeat(4, 1fr);
         gap: 14px;
+      }
+      .dsgrid > li {
+        position: relative;
+      }
+      .dsgrid > li::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -18px;
+        height: 18px;
+        border-left: 2px dashed var(--outline);
       }
       .dscard {
         display: flex;
         flex-direction: column;
         gap: 10px;
         height: 100%;
-        padding: 22px;
-        background: var(--surface-container-low);
+        padding: 18px 18px 20px;
+        background: var(--surface);
         border: 1px solid var(--outline-variant);
         border-radius: 20px;
         box-shadow: var(--tile-shadow);
       }
       .ds-art {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-wrap: wrap;
-        height: 64px;
-        padding: 0 14px;
+        position: relative;
+        height: 104px;
         border-radius: 14px;
-        background: var(--surface-container);
+        overflow: hidden;
+        background:
+          radial-gradient(circle, var(--outline-variant) 1px, transparent 1.5px)
+            0 0 / 14px 14px,
+          var(--surface-container);
       }
-      .ds-art .brd {
-        width: 22px;
-        height: 28px;
-        border-radius: 5px;
-        background: var(--primary);
-        box-shadow: inset 0 6px 0 -2px var(--surface-container-high);
-      }
-      .ds-art .nd {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--primary);
-      }
-      .ds-art.many {
-        align-content: center;
-        gap: 5px 7px;
-      }
-      .ds-art .bolt {
-        width: 12px;
-        height: 12px;
-        border-radius: 3px;
-        background: var(--attack);
-        transform: rotate(45deg);
-      }
-      .ds-head {
+      .ds-vis {
+        position: absolute;
+        inset: 30px 16px 16px;
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-content: center;
         gap: 8px;
       }
-      .ds-head .dk {
-        font-family: "JetBrains Mono", ui-monospace, monospace;
+      .ds-tag {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 1;
       }
-      .kind {
-        white-space: nowrap;
+      .kind,
+      .dk {
+        display: inline-block;
         font-size: 12px;
         font-weight: 600;
-        padding: 4px 9px;
+        line-height: 1;
+        padding: 6px 10px;
         border-radius: 999px;
+        white-space: nowrap;
+      }
+      .dk {
+        align-self: flex-start;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        background: var(--primary);
+        color: var(--on-primary);
       }
       .kind-phys {
         background: var(--attack-container);
@@ -2648,6 +2713,152 @@
       .kind-emu {
         background: var(--benign-container);
         color: var(--benign-text);
+      }
+      .kind-both {
+        background: var(--surface-container-high);
+        color: var(--on-surface);
+      }
+      /* Boards with a blinking LED */
+      .brd {
+        position: relative;
+        width: 26px;
+        height: 34px;
+        border-radius: 6px;
+        background: var(--primary);
+      }
+      .brd::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        margin-left: -3px;
+        border-radius: 50%;
+        background: var(--benign);
+        animation: led 1.6s steps(2) infinite;
+      }
+      .brd:nth-child(2)::after {
+        animation-delay: 0.4s;
+      }
+      .brd:nth-child(3)::after {
+        animation-delay: 0.8s;
+      }
+      @keyframes led {
+        50% {
+          background: var(--attack);
+        }
+      }
+      /* Nodes that pulse in a wave */
+      .nd {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--primary);
+        animation: nd 2.4s ease-in-out infinite;
+      }
+      .ds-vis.many {
+        display: grid;
+        grid-template-columns: repeat(5, 11px);
+        justify-content: center;
+        gap: 8px 12px;
+      }
+      .ds-vis.many .nd {
+        width: 11px;
+        height: 11px;
+      }
+      .ds-vis .nd:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .ds-vis .nd:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .ds-vis .nd:nth-child(4) {
+        animation-delay: 0.45s;
+      }
+      .ds-vis .nd:nth-child(5) {
+        animation-delay: 0.6s;
+      }
+      .ds-vis .nd:nth-child(6) {
+        animation-delay: 0.75s;
+      }
+      .ds-vis .nd:nth-child(7) {
+        animation-delay: 0.9s;
+      }
+      .ds-vis .nd:nth-child(8) {
+        animation-delay: 1.05s;
+      }
+      .ds-vis .nd:nth-child(9) {
+        animation-delay: 1.2s;
+      }
+      .ds-vis .nd:nth-child(10) {
+        animation-delay: 1.35s;
+      }
+      @keyframes nd {
+        0%,
+        60%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 transparent;
+        }
+        30% {
+          transform: scale(1.25);
+          box-shadow: 0 0 0 5px var(--benign-container);
+        }
+      }
+      /* Protocol attacks that flash */
+      .bolt {
+        width: 13px;
+        height: 13px;
+        border-radius: 3px;
+        background: var(--attack);
+        transform: rotate(45deg);
+        animation: bolt 1.8s ease-in-out infinite;
+      }
+      .bolt:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .bolt:nth-child(5) {
+        animation-delay: 1.2s;
+      }
+      @keyframes bolt {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 transparent;
+        }
+        40% {
+          box-shadow: 0 0 0 6px var(--attack-container);
+        }
+      }
+      /* A packet crossing each capture */
+      .ds-pkt {
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--benign);
+        animation: pkt 3.2s linear infinite;
+      }
+      .ds-pkt.atk {
+        border-radius: 2px;
+        background: var(--attack);
+        animation-delay: -1.6s;
+      }
+      @keyframes pkt {
+        from {
+          left: -8px;
+          opacity: 0;
+        }
+        10%,
+        90% {
+          opacity: 1;
+        }
+        to {
+          left: 100%;
+          opacity: 0;
+        }
       }
       .dscard strong {
         font:
@@ -2666,13 +2877,39 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-top: 22px;
+        margin-top: 24px;
         font-weight: 600;
         text-decoration: none;
       }
       .ds-more:hover,
       .ds-more:focus-visible {
         text-decoration: underline;
+      }
+      @media (max-width: 1000px) {
+        .dsgrid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .dsgrid > li::before {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .dsgrid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rp,
+        .brd::after,
+        .nd,
+        .bolt,
+        .ds-pkt {
+          animation: none;
+        }
+        .rp:nth-of-type(n + 2),
+        .ds-pkt {
+          display: none;
+        }
       }
 
       /* Team */
@@ -3350,18 +3587,27 @@
             with labeled attacks, so a detector trained on one can be tested on
             another.
           </p>
+          <div class="ds-rail" aria-hidden="true">
+            <i class="rp"></i><i class="rp atk"></i><i class="rp"></i
+            ><i class="rp atk"></i>
+            <span class="ds-rail-label" data-i18n="railL"
+              >Same attacks, same schedule</span
+            >
+          </div>
           <ul class="dsgrid mesh">
             <li>
               <div class="dscard mesh-item">
-                <div class="ds-art" aria-hidden="true">
-                  <i class="brd"></i><i class="brd"></i><i class="brd"></i>
-                </div>
-                <div class="ds-head">
-                  <span class="dk">D1</span
-                  ><span class="kind kind-phys" data-i18n="kPhys"
+                <div class="ds-art">
+                  <div class="ds-vis" aria-hidden="true">
+                    <i class="brd"></i><i class="brd"></i><i class="brd"></i>
+                  </div>
+                  <i class="ds-pkt" aria-hidden="true"></i
+                  ><i class="ds-pkt atk" aria-hidden="true"></i>
+                  <span class="ds-tag kind kind-phys" data-i18n="kPhys"
                     >Physical</span
                   >
                 </div>
+                <span class="dk">D1</span>
                 <strong data-i18n="d1T">Physical testbed</strong>
                 <p data-i18n="d1D">
                   ESP32 boards on Wi-Fi, a broker on a Raspberry Pi and an
@@ -3375,13 +3621,17 @@
             </li>
             <li>
               <div class="dscard mesh-item">
-                <div class="ds-art" aria-hidden="true">
-                  <i class="nd"></i><i class="nd"></i><i class="nd"></i>
+                <div class="ds-art">
+                  <div class="ds-vis" aria-hidden="true">
+                    <i class="nd"></i><i class="nd"></i><i class="nd"></i>
+                  </div>
+                  <i class="ds-pkt" aria-hidden="true"></i
+                  ><i class="ds-pkt atk" aria-hidden="true"></i>
+                  <span class="ds-tag kind kind-emu" data-i18n="kEmu"
+                    >Emulated</span
+                  >
                 </div>
-                <div class="ds-head">
-                  <span class="dk">D2</span
-                  ><span class="kind kind-emu" data-i18n="kEmu">Emulated</span>
-                </div>
+                <span class="dk">D2</span>
                 <strong data-i18n="d2T">Copy of D1</strong>
                 <p data-i18n="d2D">
                   A Wi-Fi emulation with the same layout as D1. Comparing the
@@ -3395,16 +3645,20 @@
             </li>
             <li>
               <div class="dscard mesh-item">
-                <div class="ds-art many" aria-hidden="true">
-                  <i class="nd"></i><i class="nd"></i><i class="nd"></i
-                  ><i class="nd"></i><i class="nd"></i><i class="nd"></i
-                  ><i class="nd"></i><i class="nd"></i><i class="nd"></i
-                  ><i class="nd"></i>
+                <div class="ds-art">
+                  <div class="ds-vis many" aria-hidden="true">
+                    <i class="nd"></i><i class="nd"></i><i class="nd"></i
+                    ><i class="nd"></i><i class="nd"></i><i class="nd"></i
+                    ><i class="nd"></i><i class="nd"></i><i class="nd"></i
+                    ><i class="nd"></i>
+                  </div>
+                  <i class="ds-pkt" aria-hidden="true"></i
+                  ><i class="ds-pkt atk" aria-hidden="true"></i>
+                  <span class="ds-tag kind kind-emu" data-i18n="kEmu2"
+                    >Emulated</span
+                  >
                 </div>
-                <div class="ds-head">
-                  <span class="dk">D3</span
-                  ><span class="kind kind-emu" data-i18n="kEmu2">Emulated</span>
-                </div>
+                <span class="dk">D3</span>
                 <strong data-i18n="d3T">Larger network</strong>
                 <p data-i18n="d3D">
                   The same emulation with more nodes. Comparing it with D2
@@ -3418,16 +3672,18 @@
             </li>
             <li>
               <div class="dscard mesh-item">
-                <div class="ds-art" aria-hidden="true">
-                  <i class="bolt"></i><i class="nd"></i><i class="bolt"></i
-                  ><i class="nd"></i><i class="bolt"></i>
-                </div>
-                <div class="ds-head">
-                  <span class="dk">NetSecBed</span
-                  ><span class="kind kind-emu" data-i18n="kBoth"
+                <div class="ds-art">
+                  <div class="ds-vis" aria-hidden="true">
+                    <i class="nd"></i><i class="bolt"></i><i class="nd"></i
+                    ><i class="bolt"></i><i class="nd"></i><i class="bolt"></i>
+                  </div>
+                  <i class="ds-pkt" aria-hidden="true"></i
+                  ><i class="ds-pkt atk" aria-hidden="true"></i>
+                  <span class="ds-tag kind kind-both" data-i18n="kBoth"
                     >Physical + emulated</span
                   >
                 </div>
+                <span class="dk">NetSecBed</span>
                 <strong data-i18n="d4T">Protocol attacks</strong>
                 <p data-i18n="d4D">
                   Attacks built for the messages of each protocol, captured on
@@ -3854,6 +4110,7 @@
           d4T: "Ataques de protocolo",
           d4D: "Ataques feitos para as mensagens de cada protocolo, capturados nas placas e em emulação.",
           dsMore: "Relatórios dos datasets no GitHub",
+          railL: "Os mesmos ataques, no mesmo horário",
           t1: "Datasets e fidelidade",
           t2: "XAI (IA explicável)",
           t3: "Classificadores",

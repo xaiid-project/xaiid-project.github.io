@@ -7,7 +7,7 @@
   links to the group pages, which are written in Portuguese.
   English is written in the HTML. A Portuguese dictionary in the script swaps the text,
   chosen by the EN/PT switch and stored in localStorage.
-  Chart values come from xai/resultados/wifi/{xrce,zenoh}/shap.csv (mean |SHAP|, TreeSHAP on
+  Chart values come from xai/results/wifi/{xrce,zenoh}/shap.csv (mean |SHAP|, TreeSHAP on
   the XGBoost trained on D1). Logos load from ../assets/logos/.
 -->
 <html lang="en">
@@ -2692,12 +2692,6 @@
         color: var(--on-surface-variant);
         max-width: 52em;
       }
-      .foot-notes {
-        text-align: center;
-        font-size: 13px;
-        margin: 14px auto 0;
-        max-width: 60em;
-      }
 
       @media (max-width: 960px) {
         .tp-hero-grid,
@@ -2943,9 +2937,9 @@
         </a>
         <ul class="nav-links">
           <li><a href="#idea" data-i18n="navIdea">Idea</a></li>
-          <li><a href="#data" data-i18n="navData">Datasets</a></li>
-          <li><a href="#xai" data-i18n="navXai">XAI</a></li>
+          <li><a href="#xai" data-i18n="navXai">Results</a></li>
           <li><a href="#team" data-i18n="navTeam">Team</a></li>
+          <li><a href="#code" data-i18n="navCode">Code</a></li>
         </ul>
         <div class="nav-right">
           <div
@@ -2975,8 +2969,8 @@
           </div>
           <a
             class="icon-btn"
-            href="https://github.com/xaiid-project"
-            aria-label="xaiid-project on GitHub"
+            href="https://github.com/xaiid-project/trap-iot"
+            aria-label="TRAP-IoT on GitHub"
             data-i18n-attr="aria-label:ghLabel"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -3060,22 +3054,30 @@
             >
               <li><b>2</b> <span data-i18n="fProto">protocols</span></li>
               <li><b>3</b> <span data-i18n="fScen">scenarios</span></li>
-              <li><b>36 h</b> <span data-i18n="fHours">per protocol</span></li>
-              <li><b>8 + 13</b> <span data-i18n="fAtk">attacks</span></li>
             </ul>
             <div class="hero-ctas tp-ctas">
-              <a class="btn btn-primary" href="#xai"
-                ><span data-i18n="ctaXai">See the SHAP results</span></a
+              <a
+                class="btn btn-primary"
+                href="https://github.com/xaiid-project/trap-iot"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"
+                  /></svg
+                ><span data-i18n="ctaCode">Source code</span></a
               >
-              <a class="btn btn-quiet" href="#pages" data-i18n="ctaPages"
-                >Group pages</a
+              <a class="btn btn-quiet" href="#xai" data-i18n="ctaXai"
+                >Latest results</a
               >
             </div>
           </div>
           <div
             class="pair trio mesh"
             role="img"
-            aria-label="D1 physical, D2 emulated with 3 nodes and D3 emulated with 10 nodes receive the same attacks at the same time. D1 against D2 measures fidelity, D2 against D3 measures scale."
+            aria-label="D1 physical, D2 emulated as a copy of D1 and D3 emulated with more nodes receive the same attacks at the same time. D1 against D2 measures fidelity, D2 against D3 measures scale."
             data-i18n-attr="aria-label:trioLabel"
           >
             <div class="pair-box mesh-item">
@@ -3084,7 +3086,7 @@
               <span class="boards" aria-hidden="true"
                 ><i></i><i></i><i></i
               ></span>
-              <span class="pair-s" data-i18n="boards">3 ESP32 boards</span>
+              <span class="pair-s" data-i18n="boards">ESP32 boards</span>
             </div>
             <div class="pair-link" aria-hidden="true">
               <i></i><i></i><i></i
@@ -3096,7 +3098,7 @@
               <span class="nodes n3" aria-hidden="true"
                 ><i></i><i></i><i></i
               ></span>
-              <span class="pair-s" data-i18n="n3">3 nodes, 1:1 copy of D1</span>
+              <span class="pair-s" data-i18n="n3">Copy of D1</span>
             </div>
             <div class="pair-link" aria-hidden="true">
               <i></i><i></i><i></i
@@ -3109,7 +3111,7 @@
                 ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
                 ><i></i
               ></span>
-              <span class="pair-s" data-i18n="n10">10 nodes</span>
+              <span class="pair-s" data-i18n="n10">More nodes</span>
             </div>
             <div class="pair-protos" aria-hidden="true">
               <span class="mesh-item">Zenoh</span
@@ -3139,19 +3141,9 @@
                 ><span data-i18n="classicK">Classic campaign</span>
               </p>
               <p class="atk-d" data-i18n="classicD">
-                36 h per protocol. Continuous telemetry mixed with eight classic
-                attacks.
+                Continuous telemetry mixed with classic network attacks, such as
+                scans, flooding and denial of service.
               </p>
-              <ul class="chips mono">
-                <li>Recon</li>
-                <li>Scan</li>
-                <li>MitM</li>
-                <li>Fuzzing</li>
-                <li>DiscoveryFlood</li>
-                <li>DoS-Light</li>
-                <li>DoS-Heavy</li>
-                <li>RoguePublisher</li>
-              </ul>
             </div>
             <div class="atk-card mesh-item">
               <p class="atk-k">
@@ -3159,71 +3151,16 @@
                 ><span data-i18n="nsbK">NetSecBed campaign</span>
               </p>
               <p class="atk-d" data-i18n="nsbD">
-                12 h per protocol. Thirteen attacks built for each protocol's
-                own messages.
+                Attacks built for the messages of each protocol.
               </p>
-              <ul class="chips mono">
-                <li><b>7</b> XRCE-DDS</li>
-                <li><b>6</b> Zenoh</li>
-              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="block" id="data" aria-labelledby="data-title">
-        <div class="wrap">
-          <p class="eyebrow" data-i18n="dataK">Datasets</p>
-          <h2 id="data-title" data-i18n="dataTitle">
-            Five captures, one campaign
-          </h2>
-          <p class="sub" data-i18n="dataSub">
-            The datasets live in the group's Drive, in the DATASET folder. The
-            emulations use 802.11 Wi-Fi with an emulated access point.
-          </p>
-          <ul class="dgrid mesh">
-            <li class="dcard mesh-item">
-              <span class="mono dk">D1</span>
-              <p data-i18n="d1">
-                Physical testbed with 3 ESP32 boards on Wi-Fi, a broker on a
-                Raspberry Pi and the attacker on an Orange Pi.
-              </p>
-            </li>
-            <li class="dcard mesh-item">
-              <span class="mono dk">D2-wifi-v4</span>
-              <p data-i18n="d2">1:1 emulation of D1, with 3 nodes.</p>
-            </li>
-            <li class="dcard mesh-item">
-              <span class="mono dk">D3-wifi</span>
-              <p data-i18n="d3">
-                Emulation with 10 nodes, 36 h per protocol and the 8 classic
-                attacks.
-              </p>
-            </li>
-            <li class="dcard mesh-item">
-              <span class="mono dk">NetSecBed-wifi</span>
-              <p data-i18n="d4">
-                The 13 protocol attacks, emulated, 12 h per protocol.
-              </p>
-            </li>
-            <li class="dcard mesh-item">
-              <span class="mono dk">NetSecBed-D1</span>
-              <p data-i18n="d5">
-                The physical reference captures for NetSecBed.
-              </p>
-            </li>
-          </ul>
-          <p class="tip" data-i18n="dataTip">
-            Train with the <code>limpo</code> (clean) zip. The old versions,
-            with D2 and D3 on Docker, sit in <code>_OLD</code> and should not be
-            used.
-          </p>
-        </div>
-      </section>
-
       <section class="block" id="xai" aria-labelledby="xai-title">
         <div class="wrap">
-          <p class="eyebrow" data-i18n="xaiK">XAI track</p>
+          <p class="eyebrow" data-i18n="xaiK">Latest results</p>
           <h2 id="xai-title" data-i18n="xaiTitle">
             Does the detector rely on the same features everywhere?
           </h2>
@@ -3282,7 +3219,7 @@
                   aria-pressed="false"
                   style="--sc: #15a39a"
                 >
-                  <span data-i18n="sD2">D2 · 3 nodes</span>
+                  <span data-i18n="sD2">D2 · emulated</span>
                 </button>
                 <button
                   type="button"
@@ -3290,16 +3227,15 @@
                   aria-pressed="false"
                   style="--sc: var(--level)"
                 >
-                  <span data-i18n="sD3">D3 · 10 nodes</span>
+                  <span data-i18n="sD3">D3 · larger</span>
                 </button>
               </div>
             </div>
             <div id="chart" class="chart mesh" aria-live="polite"></div>
             <p class="chart-note" data-i18n="chartNote">
-              Features marked ★ belong to the core of the unified feature list.
-              In XRCE-DDS, the core holds the most used feature. In Zenoh, the
-              two most used features fall outside it. The ranking barely moves
-              across the four scenarios (Spearman with D1 from 0.989 to 0.999).
+              The ranking barely moves across the four scenarios (Spearman with
+              D1 from 0.989 to 0.999). The detector leans on the same features
+              on real boards and in emulation.
             </p>
           </div>
         </div>
@@ -3333,41 +3269,44 @@
         </div>
       </section>
 
-      <section class="block" id="pages" aria-labelledby="pages-title">
+      <section class="block" id="code" aria-labelledby="code-title">
         <div class="wrap">
-          <p class="eyebrow" data-i18n="pagesK">Group pages</p>
-          <h2 id="pages-title" data-i18n="pagesTitle">Read the analyses</h2>
-          <p class="sub" data-i18n="pagesSub">
-            These pages are written in Portuguese.
+          <p class="eyebrow" data-i18n="codeK">Source code</p>
+          <h2 id="code-title" data-i18n="codeTitle">Explore the repository</h2>
+          <p class="sub" data-i18n="codeSub">
+            Scripts, notebooks and result reports of each research track live in
+            the TRAP-IoT repository on GitHub.
           </p>
           <ul class="pgrid mesh">
             <li>
-              <a class="pcard mesh-item" href="estudo-xai-shap.html"
-                ><strong data-i18n="p1"
-                  >Physical or emulated? The four analyses of D1, D2 and
-                  D3</strong
-                ><span data-i18n="p1d"
-                  >The group's guide to studying XAI and SHAP across the three
-                  scenarios.</span
+              <a
+                class="pcard mesh-item"
+                href="https://github.com/xaiid-project/trap-iot"
+                ><strong data-i18n="c1">TRAP-IoT repository</strong
+                ><span data-i18n="c1d"
+                  >Start here. The README explains the project and the folder
+                  layout.</span
                 ><b aria-hidden="true">→</b></a
               >
             </li>
             <li>
-              <a class="pcard mesh-item" href="features-consenso.html"
-                ><strong data-i18n="p2"
-                  >Dataset v2 features, unified list</strong
-                ><span data-i18n="p2d"
-                  >Consensus between the independent analysis and Douglas's
-                  document, with 84 columns in four levels.</span
+              <a
+                class="pcard mesh-item"
+                href="https://github.com/xaiid-project/trap-iot/tree/main/dataset"
+                ><strong data-i18n="c2">Datasets track</strong
+                ><span data-i18n="c2d"
+                  >Physical versus emulated comparisons and result
+                  reports.</span
                 ><b aria-hidden="true">→</b></a
               >
             </li>
             <li>
-              <a class="pcard mesh-item" href="d2-wifi-resultados.html"
-                ><strong data-i18n="p3">D2-wifi versus D1</strong
-                ><span data-i18n="p3d"
-                  >Does the Wi-Fi emulation already behave like the physical
-                  testbed?</span
+              <a
+                class="pcard mesh-item"
+                href="https://github.com/xaiid-project/trap-iot/tree/main/xai"
+                ><strong data-i18n="c3">XAI track</strong
+                ><span data-i18n="c3d"
+                  >SHAP scripts, notebooks and analyses.</span
                 ><b aria-hidden="true">→</b></a
               >
             </li>
@@ -3392,7 +3331,9 @@
           <li>
             <a href="../">XAIID</a>
           </li>
-          <li><a href="https://github.com/xaiid-project">GitHub</a></li>
+          <li>
+            <a href="https://github.com/xaiid-project/trap-iot">GitHub</a>
+          </li>
         </ul>
       </div>
       <ul class="wrap org-logos foot-logos">
@@ -3428,12 +3369,6 @@
           >silvioquincozes@unipampa.edu.br</a
         >
       </p>
-      <p class="wrap foot-notes" data-i18n="footNotes">
-        Values from <code>xai/resultados/wifi/{xrce,zenoh}/shap.csv</code>, with
-        TreeSHAP on the binary margin of the XGBoost trained on D1. The group's
-        article marks the D1 versus D2 SHAP comparison of the Docker version as
-        blocked, because the identifier leakage control failed.
-      </p>
     </footer>
 
     <script>
@@ -3443,11 +3378,11 @@
           navMain: "Principal",
           home: "Início do XAIID",
           navIdea: "Ideia",
-          navData: "Datasets",
-          navXai: "XAI",
+          navXai: "Resultados",
           navTeam: "Equipe",
+          navCode: "Código",
           lang: "Idioma",
-          ghLabel: "xaiid-project no GitHub",
+          ghLabel: "TRAP-IoT no GitHub",
           back: "← Iniciativas do XAIID",
           lvlMsc: "Dissertação de mestrado",
           stProgress: "Em andamento",
@@ -3456,19 +3391,17 @@
           facts: "Dados do TRAP-IoT",
           fProto: "protocolos",
           fScen: "cenários",
-          fHours: "por protocolo",
-          fAtk: "ataques",
-          ctaXai: "Ver os resultados SHAP",
-          ctaPages: "Páginas do grupo",
+          ctaCode: "Código-fonte",
+          ctaXai: "Resultados mais recentes",
           trioLabel:
-            "D1 físico, D2 emulado com 3 nós e D3 emulado com 10 nós recebem os mesmos ataques no mesmo horário. D1 contra D2 mede fidelidade, D2 contra D3 mede escala.",
+            "D1 físico, D2 emulado como cópia do D1 e D3 emulado com mais nós recebem os mesmos ataques no mesmo horário. D1 contra D2 mede fidelidade, D2 contra D3 mede escala.",
           physical: "Testbed físico",
-          boards: "3 placas ESP32",
+          boards: "Placas ESP32",
           fidelity: "fidelidade",
           emu: "Emulação Wi-Fi",
-          n3: "3 nós, cópia 1:1 do D1",
+          n3: "Cópia do D1",
           scale: "escala",
-          n10: "10 nós",
+          n10: "Mais nós",
           ideaK: "A ideia",
           ideaTitle:
             "Placas reais são fiéis. A emulação escala. O TRAP-IoT mede a distância.",
@@ -3476,21 +3409,10 @@
             "Um testbed físico mostra efeitos reais de placa e de rede, mas é caro de repetir. Uma emulação roda grande e repetível, mas pode perder esses efeitos. Por isso o projeto grava a mesma campanha nos dois ambientes.",
           classicK: "Campanha clássica",
           classicD:
-            "36 h por protocolo. Telemetria contínua misturada com oito ataques clássicos.",
+            "Telemetria contínua misturada com ataques de rede clássicos, como varreduras, inundação e negação de serviço.",
           nsbK: "Campanha NetSecBed",
-          nsbD: "12 h por protocolo. Treze ataques feitos para as mensagens de cada protocolo.",
-          dataK: "Datasets",
-          dataTitle: "Cinco capturas, uma campanha",
-          dataSub:
-            "Os datasets ficam no Drive do grupo, na pasta DATASET. As emulações usam Wi-Fi 802.11 com ponto de acesso emulado.",
-          d1: "Testbed físico com 3 ESP32 em Wi-Fi, broker num Raspberry Pi e atacante num Orange Pi.",
-          d2: "Emulação 1:1 do D1, com 3 nós.",
-          d3: "Emulação com 10 nós, 36 h por protocolo e os 8 ataques clássicos.",
-          d4: "Os 13 ataques de protocolo emulados, 12 h por protocolo.",
-          d5: "As capturas físicas de referência do NetSecBed.",
-          dataTip:
-            "Treine com o zip <code>limpo</code>. As versões antigas, com D2 e D3 em Docker, estão em <code>_OLD</code> e não devem ser usadas.",
-          xaiK: "Frente XAI",
+          nsbD: "Ataques feitos para as mensagens de cada protocolo.",
+          xaiK: "Resultados mais recentes",
           xaiTitle: "O detector se apoia nas mesmas features em todo cenário?",
           xaiSub:
             "Para cada protocolo, um XGBoost treinado em D1 fica congelado, e o SHAP mede quanto cada feature pesou nas decisões em cada teste. Escolha o protocolo e o cenário. As barras mostram a média de |SHAP| das 6 features mais importantes no D1.",
@@ -3498,10 +3420,10 @@
           scenL: "Cenário de teste",
           sD1: "D1 · físico",
           sD1r: "D1-r2 · 2ª captura",
-          sD2: "D2 · 3 nós",
-          sD3: "D3 · 10 nós",
+          sD2: "D2 · emulado",
+          sD3: "D3 · maior",
           chartNote:
-            "As features com ★ são do núcleo da lista única. No XRCE-DDS, o núcleo tem a feature mais usada. No Zenoh, as duas mais usadas ficam fora dele. A ordem quase não muda entre os quatro cenários (Spearman com D1 de 0,989 a 0,999).",
+            "A ordem quase não muda entre os quatro cenários (Spearman com D1 de 0,989 a 0,999). O detector se apoia nas mesmas features nas placas reais e na emulação.",
           teamK: "Frentes de pesquisa",
           teamTitle: "Quem faz o quê",
           t1: "Datasets e fidelidade",
@@ -3509,20 +3431,19 @@
           t3: "Classificadores",
           t4: "Seleção de features",
           t5: "Análise de similaridade",
-          pagesK: "Páginas do grupo",
-          pagesTitle: "Leia as análises",
-          pagesSub: "Estas páginas estão em português.",
-          p1: "Físico ou emulado? As quatro análises de D1, D2 e D3",
-          p1d: "Guia do grupo para estudar XAI e SHAP nos três cenários.",
-          p2: "Features do dataset v2, lista única",
-          p2d: "Consenso entre a análise independente e o documento do Douglas, com 84 colunas em quatro níveis.",
-          p3: "D2-wifi × D1",
-          p3d: "O emulado com Wi-Fi já se comporta como o físico?",
+          codeK: "Código-fonte",
+          codeTitle: "Explore o repositório",
+          codeSub:
+            "Scripts, notebooks e relatórios de resultados de cada frente ficam no repositório do TRAP-IoT no GitHub.",
+          c1: "Repositório do TRAP-IoT",
+          c1d: "Comece por aqui. O README explica o projeto e a organização das pastas.",
+          c2: "Frente de datasets",
+          c2d: "Comparações entre físico e emulado e relatórios de resultados.",
+          c3: "Frente de XAI",
+          c3d: "Scripts, notebooks e análises de SHAP.",
           top: "Voltar ao topo",
           footP: "TRAP-IoT, uma iniciativa do XAIID.",
           coordK: "Coordenador do projeto",
-          footNotes:
-            "Valores de <code>xai/resultados/wifi/{xrce,zenoh}/shap.csv</code>, com TreeSHAP na margem binária do XGBoost treinado em D1. O artigo do grupo marca como bloqueada a comparação de SHAP entre D1 e D2 da versão em Docker, porque o controle de vazamento de identificadores falhou.",
         };
         var UI = {
           en: {
@@ -3607,7 +3528,7 @@
           });
         });
 
-        /* SHAP chart. Mean |SHAP| on D1, D1-r2, D2-wifi and D3-wifi. true marks core features. */
+        /* SHAP chart. Mean |SHAP| on D1, D1-r2, D2-wifi and D3-wifi. The boolean is kept from the source table. */
         var DATA = [
           [
             ["src2dst_mean_piat_ms", true, [3.27, 3.26, 3.28, 3.27]],
@@ -3647,10 +3568,8 @@
             chart.innerHTML = feats
               .map(function (f) {
                 return (
-                  '<div class="crow mesh-item' +
-                  (f[1] ? " core" : "") +
+                  '<div class="crow core mesh-item' +
                   '"><span class="cname">' +
-                  (f[1] ? "★ " : "") +
                   f[0] +
                   '</span><span class="ctrack"><span class="cbar"></span></span><span class="cval"></span></div>'
                 );

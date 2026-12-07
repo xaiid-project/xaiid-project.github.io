@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Consenso sobre as features do dataset v2 (D1, D2, D3; XRCE-DDS e Zenoh). Compara a análise independente (relatório A, xai/analysis/features-independent-analysis.md) com o doc do Douglas "Features do dataset D1/D2/D3: quais usar e por quê (v2)" (relatório B), registra as checagens feitas direto nos zips da v2 e fecha uma lista única de 84 colunas em quatro níveis. Gerado em 26/11/2026. -->
+<!-- Consenso sobre as features do dataset v2 (D1, D2, D3; XRCE-DDS e Zenoh). Compara a análise independente (relatório A, xai/analysis/features-independent-analysis.md) com o doc do Douglas "Features do dataset D1/D2/D3: quais usar e por quê (v2)" (relatório B), registra as checagens feitas direto nos zips da v2 e fecha uma lista única de 84 colunas em quatro níveis. Gerado em 26/11/2026. Núcleo revisto com os dados Wi-Fi (D1, D1-r2, D2-wifi v4, D3-wifi) em 07/12/2026. -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -428,20 +428,154 @@
           font-size: 0.85rem;
         }
       }
+      .toc {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 10;
+        width: 290px;
+        overflow: auto;
+        padding: 18px 16px;
+        border-right: 3px solid var(--line);
+        background: #fff;
+        font-size: 0.92rem;
+      }
+      .toc b {
+        display: block;
+        margin-bottom: 6px;
+      }
+      .toc input {
+        width: 100%;
+        font: inherit;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 10px;
+      }
+      .toc .resumo {
+        min-height: 1.4em;
+        margin: 4px 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .toc ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .toc li {
+        margin: 3px 0;
+        padding-left: 6px;
+        border-left: 4px solid transparent;
+      }
+      .toc li.grupo {
+        margin: 16px 0 4px;
+        padding: 2px 8px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .toc li.comeco {
+        background: var(--sun-bg);
+      }
+      .toc li.metodo {
+        background: var(--sky-bg);
+      }
+      .toc li.resultado {
+        background: var(--leaf-bg);
+      }
+      .toc li.comparacao {
+        background: var(--grape-bg);
+      }
+      .toc li.dados {
+        background: var(--coral-bg);
+      }
+      .toc li.ativa {
+        border-left-color: var(--teal);
+        font-weight: 800;
+      }
+      .toc li.vazia {
+        opacity: 0.35;
+      }
+      .toc a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .toc a:hover {
+        text-decoration: underline;
+      }
+      .toc .conta:not(:empty) {
+        margin-left: 6px;
+        padding: 0 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--sun-bg);
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+      ::highlight(busca) {
+        background: var(--sun);
+      }
+      h2 {
+        scroll-margin-top: 16px;
+      }
+      body {
+        padding-left: 290px;
+      }
+      .abrir-sumario {
+        display: none;
+      }
+      @media (max-width: 1000px) {
+        body {
+          padding-left: 0;
+        }
+        .toc {
+          transform: translateX(-100%);
+          transition: transform 0.2s;
+        }
+        .toc.aberta {
+          transform: none;
+          box-shadow: 8px 0 0 var(--sun);
+        }
+        .abrir-sumario {
+          display: block;
+          position: fixed;
+          left: 16px;
+          bottom: 16px;
+          z-index: 11;
+          font: inherit;
+          font-weight: 800;
+          border: 2px solid var(--line);
+          border-radius: 8px;
+          padding: 4px 12px;
+          background: #fff;
+          box-shadow: 3px 3px 0 var(--sun);
+          color: var(--ink);
+          cursor: pointer;
+        }
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header>
         <h1>
-          Colunas do dataset v2 que entram no IDS, numa lista única dos
-          relatórios A e B
+          Colunas que entram no IDS, numa lista única dos relatórios A e B, com
+          o núcleo revisto nos dados Wi-Fi
         </h1>
         <p class="lead">
           Dois relatórios avaliaram as mesmas 84 colunas da v2 com métodos
           diferentes. Esta página compara os dois coluna por coluna, explica
           cada divergência, mostra o que foi checado direto nos zips e fecha uma
           lista com quatro níveis.
+        </p>
+        <p class="lead">
+          <b>Revisão de 07/12/2026.</b> O núcleo foi refeito com os dados Wi-Fi
+          na seção "Revisão com os dados Wi-Fi". O resto da página guarda a
+          comparação original, feita com a v2 em Docker.
         </p>
         <p class="lead">
           <b>Fontes.</b> Relatório A é a análise independente
@@ -453,7 +587,30 @@
         </p>
       </header>
 
-      <h2>Como ler esta página</h2>
+      <nav class="toc" id="sumario" aria-label="Sumário">
+        <b>Sumário</b>
+        <input
+          type="search"
+          id="busca"
+          placeholder="Buscar na página (ex.: min_ps, MitM, Zenoh)"
+          aria-label="Buscar na página"
+        />
+        <p class="resumo" id="resumo" aria-live="polite"></p>
+        <ol id="toc-lista"></ol>
+        <p><a href="#">↑ Voltar ao topo</a></p>
+      </nav>
+      <button
+        type="button"
+        class="abrir-sumario"
+        aria-controls="sumario"
+        aria-expanded="false"
+      >
+        ☰ Sumário
+      </button>
+
+      <h2 data-grupo="Começo" data-cor="comeco" data-curto="Como ler">
+        Como ler esta página
+      </h2>
       <div class="card sun">
         <ol class="steps">
           <li>
@@ -478,7 +635,13 @@
         </ol>
       </div>
 
-      <h2>Qual doc do Douglas virou o relatório B</h2>
+      <h2
+        data-grupo="Método"
+        data-cor="metodo"
+        data-curto="Fonte do relatório B"
+      >
+        Qual doc do Douglas virou o relatório B
+      </h2>
       <p>
         A pasta do Drive tem dois Google Docs com o mesmo assunto. O mais
         recente é o "(v2)", e ele foi usado como relatório B.
@@ -553,7 +716,9 @@
         ainda afirma "≥ 0,95" no resumo e na tabela do artigo.
       </div>
 
-      <h2>Diferença de método entre A e B</h2>
+      <h2 data-grupo="Método" data-cor="metodo" data-curto="Métodos A e B">
+        Diferença de método entre A e B
+      </h2>
       <div class="card">
         <table class="wide">
           <tr>
@@ -631,18 +796,137 @@
         descarta, sobretudo nas classes pequenas (RP, DF, MM).
       </div>
 
-      <h2>A lista convergida</h2>
+      <h2
+        data-grupo="Resultado"
+        data-cor="resultado"
+        data-curto="Revisão Wi-Fi"
+      >
+        Revisão com os dados Wi-Fi (07/12/2026)
+      </h2>
+      <p>
+        A v2 tinha D2 e D3 em Docker sem emular o roteador Wi-Fi. A revisão usa
+        D1, D1-r2, D2-wifi v4 e D3-wifi, todos na variante <code>limpo</code>.
+        Uma coluna vira candidata ao núcleo de um protocolo quando passa nos
+        quatro filtros abaixo.
+      </p>
+      <div class="card sun">
+        <ol class="steps">
+          <li>
+            <b>Relatório A refeito.</b> Forte e no mesmo sentido nos quatro
+            cenários Wi-Fi, para um ataque que a mecânica prevê.
+          </li>
+          <li>
+            <b>Relatório B com os escores do Douglas de 07/12/2026.</b> Robusta
+            em D1, D2-wifi e D3-wifi para pelo menos um ataque, com o mesmo
+            corte de antes (mediana ≥ 0,70 e pior ≥ 0,65).
+          </li>
+          <li>
+            <b>SHAP.</b> Média de |SHAP| acima de zero no D1, no modelo binário
+            de cada protocolo.
+          </li>
+          <li>
+            <b>Redundância.</b> Candidatas com |Spearman| ≥ 0,95 na amostra do
+            D1 formam um grupo, e o grupo fica com a de maior SHAP.
+          </li>
+        </ol>
+      </div>
+      <div class="card">
+        <table class="wide">
+          <tr>
+            <th>Protocolo</th>
+            <th>Núcleo novo</th>
+            <th>Sai</th>
+            <th>Entra</th>
+          </tr>
+          <tr>
+            <td>XRCE-DDS (8)</td>
+            <td>
+              <code>src2dst_mean_piat_ms</code>,
+              <code>bidirectional_duration_ms</code>,
+              <code>bidirectional_packets</code>,
+              <code>bidirectional_bytes</code>,
+              <code>bidirectional_stddev_piat_ms</code>,
+              <code>bidirectional_min_ps</code>,
+              <code>dst2src_duration_ms</code>,
+              <code>dst2src_min_piat_ms</code>
+            </td>
+            <td>
+              <code>dst2src_packets</code>, <code>src2dst_stddev_ps</code>
+            </td>
+            <td>
+              <code>bidirectional_min_ps</code>,
+              <code>dst2src_duration_ms</code>,
+              <code>dst2src_min_piat_ms</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Zenoh (12)</td>
+            <td>
+              os 7 gerais da lista antiga,
+              <code>bidirectional_ack_packets</code>,
+              <code>bidirectional_psh_packets</code>,
+              <code>bidirectional_syn_packets</code>,
+              <code>bidirectional_min_ps</code>,
+              <code>dst2src_mean_piat_ms</code>
+            </td>
+            <td><code>bidirectional_rst_packets</code></td>
+            <td>
+              <code>bidirectional_min_ps</code>,
+              <code>dst2src_mean_piat_ms</code>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="check">
+        <b>Ressalvas.</b>
+        <ul>
+          <li>
+            Algumas redundâncias continuam no núcleo e ficam para a ablação. No
+            XRCE, <code>bidirectional_duration_ms</code> anda junto com
+            <code>src2dst_mean_piat_ms</code>. No Zenoh,
+            <code>bidirectional_packets</code> anda junto com
+            <code>bidirectional_bytes</code>, e <code>dst2src_packets</code>,
+            <code>bidirectional_ack_packets</code> e
+            <code>bidirectional_psh_packets</code> andam junto com
+            <code>src2dst_ack_packets</code>.
+          </li>
+          <li>
+            <code>dst2src_duration_ms</code> e
+            <code>dst2src_min_piat_ms</code> entram no XRCE só pelo MitM, que
+            tem 52 fluxos na amostra do D1.
+          </li>
+          <li>
+            No Zenoh, <code>dst2src_mean_ps</code> passa nos filtros e fica em
+            teste, porque é a coluna cujo SHAP mais muda entre o D1 e a emulação
+            (0,46 no D1, 0,66 no D2-wifi e 0,64 no D3-wifi).
+          </li>
+          <li>
+            As outras candidatas ficam em teste. Cada coluna, com A, B, SHAP e
+            grupo por protocolo, está em
+            <code>xai/analysis/features-wifi-evidencia.csv</code>.
+          </li>
+        </ul>
+      </div>
+
+      <h2
+        data-grupo="Resultado"
+        data-cor="resultado"
+        data-curto="Lista das 84 colunas"
+      >
+        A lista convergida
+      </h2>
       <div class="levels">
         <div class="nucleo">
-          <b class="n">11</b><b>Núcleo.</b> Manter no modelo e interpretar por
-          ataque.
+          <b class="n">14</b><b>Núcleo.</b> Manter no modelo e interpretar por
+          ataque. A coluna "Ataques ligados" diz quando vale só para um
+          protocolo.
         </div>
         <div class="discussao">
           <b class="n">2</b><b>Em discussão.</b> Separam nos dados, mas falta
           uma verificação antes de decidir.
         </div>
         <div class="teste">
-          <b class="n">37</b><b>Teste com e sem.</b> Entram só para treinar com
+          <b class="n">34</b><b>Teste com e sem.</b> Entram só para treinar com
           e sem o grupo e comparar.
         </div>
         <div class="fora">
@@ -660,13 +944,13 @@
           Todos (84)
         </button>
         <button type="button" data-f="nucleo" aria-pressed="false">
-          Núcleo (11)
+          Núcleo (14)
         </button>
         <button type="button" data-f="discussao" aria-pressed="false">
           Em discussão (2)
         </button>
         <button type="button" data-f="teste" aria-pressed="false">
-          Teste com e sem (37)
+          Teste com e sem (34)
         </button>
         <button type="button" data-f="fora" aria-pressed="false">
           Fora (34)
@@ -999,18 +1283,20 @@
             </td>
             <td>medida</td>
           </tr>
-          <tr class="n-teste" data-nivel="teste">
+          <tr class="n-nucleo" data-nivel="nucleo">
             <td><code>dst2src_duration_ms</code></td>
-            <td><span class="pill teste">Teste com e sem</span></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
             <td>
               Duração do fluxo no sentido dst2src (resposta, do lado que recebeu
               o primeiro pacote) (último menos primeiro pacote), em ms.
             </td>
-            <td>Zenoh DH,DL,FZ,SC,DF (estável em A)</td>
+            <td>MM (só XRCE, robusta em B)</td>
             <td>
-              B usa um representante por grupo porque os sentidos são quase
-              iguais no DoS e no Scan. A marca destaque. Entram só para ver se
-              melhoram o modelo além do representante.
+              Revisão Wi-Fi, só no modelo XRCE. Tem o 2º maior SHAP do XRCE e
+              representa os intervalos dst2src, que andam juntos com ela
+              (Spearman ≥ 0,95). A e B só confirmam o efeito no MitM, classe com
+              52 fluxos na amostra do D1. No Zenoh fica em teste, porque
+              <code>dst2src_mean_piat_ms</code> já cobre o grupo.
             </td>
             <td>inferência</td>
           </tr>
@@ -1021,11 +1307,12 @@
               Número de pacotes no sentido dst2src (resposta, do lado que
               recebeu o primeiro pacote).
             </td>
-            <td>DH, DL, FZ, SC, DF (Zenoh)</td>
+            <td>DH, DL, FZ, SC, DF (só Zenoh)</td>
             <td>
               A e B concordam. Mostra se o alvo respondeu. No XRCE vale pouco,
               porque metade ou mais do Benign é descoberta sem resposta
-              (checagem).
+              (checagem). Na revisão Wi-Fi saiu do núcleo XRCE, porque A e B só
+              confirmam o MitM e o SHAP no D1 é 0,012.
             </td>
             <td>medida</td>
           </tr>
@@ -1045,18 +1332,22 @@
             </td>
             <td>inferência</td>
           </tr>
-          <tr class="n-teste" data-nivel="teste">
+          <tr class="n-nucleo" data-nivel="nucleo">
             <td><code>bidirectional_min_ps</code></td>
-            <td><span class="pill teste">Teste com e sem</span></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
             <td>
               Menor tamanho de pacote nos dois sentidos do fluxo, em bytes do
               quadro Ethernet (sem FCS).
             </td>
-            <td>XRCE DH,DL,FZ,SC,RP. Zenoh MM (estável em A)</td>
             <td>
-              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
-              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
-              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+              XRCE DH,DL,FZ,SC,RP,MM. Zenoh DH,DL,FZ,SC,DF,RP (robusta em B)
+            </td>
+            <td>
+              Revisão Wi-Fi. Estável em A e robusta em B nos dois protocolos,
+              com SHAP em 4º lugar no XRCE e em 1º no Zenoh. No Zenoh a mediana
+              do Benign é 54 B nos quatro cenários. No XRCE ela é 634 B no D1,
+              no D1-r2 e no D2-wifi e cai para 190 B no D3-wifi, então a
+              transferência para o D3 merece atenção.
             </td>
             <td>medida</td>
           </tr>
@@ -1145,10 +1436,12 @@
               mandou o primeiro pacote para o outro lado), em bytes do quadro
               Ethernet (sem FCS).
             </td>
-            <td>FZ</td>
+            <td>DH, DL, FZ (só Zenoh)</td>
             <td>
               A e B concordam. O fuzzer manda payload de tamanho aleatório, e o
-              efeito se repete em D1, D2 e D3 nos dois protocolos (A e B).
+              efeito se repete em D1, D2 e D3 nos dois protocolos (A e B). Na
+              revisão Wi-Fi saiu do núcleo XRCE, porque o SHAP no D1 é zero e B
+              não a acha robusta. No Zenoh continua, com o 9º maior SHAP.
             </td>
             <td>medida</td>
           </tr>
@@ -1354,35 +1647,36 @@
             </td>
             <td>medida</td>
           </tr>
-          <tr class="n-teste" data-nivel="teste">
+          <tr class="n-nucleo" data-nivel="nucleo">
             <td><code>dst2src_min_piat_ms</code></td>
-            <td><span class="pill teste">Teste com e sem</span></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
             <td>
               Menor intervalo entre chegadas de pacotes consecutivos no sentido
               dst2src (resposta, do lado que recebeu o primeiro pacote), em ms
               (resolução de 1 ms).
             </td>
-            <td>Zenoh DH,DL,FZ,SC,MM (estável em A)</td>
+            <td>MM (só XRCE, robusta em B)</td>
             <td>
-              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
-              os valores absolutos. B não as lista. Repetem o ritmo que os dois
-              representantes do núcleo já medem.
+              Revisão Wi-Fi, só no modelo XRCE. Tem o 5º maior SHAP do XRCE e
+              nenhuma candidata anda junto com ela. A e B só confirmam o efeito
+              no MitM. No Zenoh fica em teste, porque B não a acha robusta.
             </td>
             <td>medida</td>
           </tr>
-          <tr class="n-teste" data-nivel="teste">
+          <tr class="n-nucleo" data-nivel="nucleo">
             <td><code>dst2src_mean_piat_ms</code></td>
-            <td><span class="pill teste">Teste com e sem</span></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
             <td>
               Média do intervalo entre chegadas de pacotes consecutivos no
               sentido dst2src (resposta, do lado que recebeu o primeiro pacote),
               em ms (resolução de 1 ms).
             </td>
-            <td>Zenoh DH,DL,FZ,SC,DF,RP (estável em A)</td>
+            <td>DH,DL,FZ,SC,DF (só Zenoh, robusta em B)</td>
             <td>
-              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
-              os valores absolutos. B não as lista. Repetem o ritmo que os dois
-              representantes do núcleo já medem.
+              Revisão Wi-Fi, só no modelo Zenoh. Tem o 2º maior SHAP do Zenoh e
+              representa a duração e os intervalos dst2src, que andam juntos com
+              ela (Spearman ≥ 0,95). No XRCE fica em teste, porque A e B só
+              confirmam o MitM.
             </td>
             <td>medida</td>
           </tr>
@@ -1499,16 +1793,18 @@
             </td>
             <td>medida</td>
           </tr>
-          <tr class="n-nucleo" data-nivel="nucleo">
+          <tr class="n-teste" data-nivel="teste">
             <td><code>bidirectional_rst_packets</code></td>
-            <td><span class="pill nucleo">Núcleo</span></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
             <td>
               Número de pacotes TCP com a flag RST ligada nos dois sentidos do
               fluxo (0 em fluxos UDP e ICMP).
             </td>
-            <td>DH, DL, SC, FZ (só Zenoh)</td>
+            <td>DH, DL, FZ (só Zenoh)</td>
             <td>
-              A e B concordam. O alvo rejeita a conexão. Só no modelo Zenoh.
+              Revisão Wi-Fi. A e B ainda a acham estável em DH, DL e FZ no
+              Zenoh, só que o modelo binário não a usa (SHAP 0 no D1). Fica em
+              teste para ver se ajuda num modelo por ataque.
             </td>
             <td>medida</td>
           </tr>
@@ -1860,7 +2156,13 @@
         </tbody>
       </table>
 
-      <h2>Concordâncias</h2>
+      <h2
+        data-grupo="Comparação A e B"
+        data-cor="comparacao"
+        data-curto="Onde concordam"
+      >
+        Concordâncias
+      </h2>
       <ul>
         <li>
           <b>Núcleo comum.</b> <code>bidirectional_packets</code>,
@@ -1898,7 +2200,13 @@
         </li>
       </ul>
 
-      <h2>Divergências e como foram resolvidas</h2>
+      <h2
+        data-grupo="Comparação A e B"
+        data-cor="comparacao"
+        data-curto="Onde divergem (7 casos)"
+      >
+        Divergências e como foram resolvidas
+      </h2>
 
       <div class="ex f1">
         <div class="head">
@@ -2249,7 +2557,13 @@
         </details>
       </div>
 
-      <h2>Achados exclusivos</h2>
+      <h2
+        data-grupo="Comparação A e B"
+        data-cor="comparacao"
+        data-curto="Achados de um só"
+      >
+        Achados exclusivos
+      </h2>
       <div class="card">
         <table class="wide">
           <tr>
@@ -2313,7 +2627,13 @@
         </table>
       </div>
 
-      <h2>Todas as checagens feitas nos dados</h2>
+      <h2
+        data-grupo="Dados e pendências"
+        data-cor="dados"
+        data-curto="Checagens nos dados"
+      >
+        Todas as checagens feitas nos dados
+      </h2>
       <p>
         Leitura direta dos 12 CSVs (<code>limpo</code> e <code>sem-ruido</code>,
         D1 a D3, XRCE e Zenoh) de dentro dos zips
@@ -2374,7 +2694,13 @@
         </table>
       </div>
 
-      <h2>O que ainda precisa ser verificado</h2>
+      <h2
+        data-grupo="Dados e pendências"
+        data-cor="dados"
+        data-curto="Pendências"
+      >
+        O que ainda precisa ser verificado
+      </h2>
       <p>
         Os nomes na coluna "quem" seguem a divisão de tarefas do doc B quando
         ela existe. Nos outros casos são sugestões para o grupo decidir.
@@ -2447,6 +2773,16 @@
 
       <footer>
         <p>
+          <b>Revisão Wi-Fi (07/12/2026).</b> Relatório A refeito com
+          <code>xai/scripts/features_independente.py --conjunto wifi</code>
+          (saída <code>xai/analysis/features-wifi.csv</code>). Escores de B em
+          <code>dataset/results/D3-wifi/dados-brutos.zip</code>
+          (<code>features/scores.csv</code>). SHAP em
+          <code>xai/results/wifi/</code>. Junção, filtros e grupos em
+          <code>xai/scripts/evidencia_features.py</code>, com saída em
+          <code>xai/analysis/features-wifi-evidencia.csv</code>.
+        </p>
+        <p>
           <b>Relatório A.</b>
           <code>xai/analysis/features-independent-analysis.md</code>
           (25/11/2026), dados em
@@ -2481,6 +2817,17 @@
     </div>
     <script>
       (function () {
+        var wrap = document.querySelector(".wrap");
+        var busca = document.getElementById("busca");
+        var resumo = document.getElementById("resumo");
+        var linhas = document.querySelectorAll(".lista tbody tr");
+        var botoes = document.querySelectorAll(".filtros button");
+        var secoes = [];
+        var nivel = "todos";
+        var trechos = [];
+        var proximo = 0;
+
+        // Rotulando as células para a tabela virar cartões no celular
         var rotulos = [
           "Coluna",
           "Nível",
@@ -2489,23 +2836,169 @@
           "Justificativa",
           "Evidência",
         ];
-        var linhas = document.querySelectorAll(".lista tbody tr");
         linhas.forEach(function (tr) {
           tr.querySelectorAll("td").forEach(function (td, i) {
             td.setAttribute("data-r", rotulos[i]);
           });
         });
-        var botoes = document.querySelectorAll(".filtros button");
+
+        // Montando o sumário com os h2 de topo, separados por grupo. Os h2
+        // dos casos de divergência ficam fora para o sumário ficar curto
+        var listaSumario = document.getElementById("toc-lista");
+        var grupoAtual = "";
+        wrap.querySelectorAll(":scope > h2").forEach(function (h2, i) {
+          h2.id = h2.id || "secao-" + i;
+          if (h2.dataset.grupo !== grupoAtual) {
+            grupoAtual = h2.dataset.grupo;
+            var titulo = document.createElement("li");
+            titulo.className = "grupo " + h2.dataset.cor;
+            titulo.textContent = grupoAtual;
+            listaSumario.appendChild(titulo);
+          }
+          var item = document.createElement("li");
+          item.innerHTML =
+            '<a href="#' +
+            h2.id +
+            '">' +
+            h2.dataset.curto +
+            '</a><span class="conta"></span>';
+          listaSumario.appendChild(item);
+          secoes.push({ h2: h2, item: item, blocos: [] });
+        });
+
+        // Guardando os blocos de cada seção, do h2 até o próximo h2 ou o rodapé
+        secoes.forEach(function (secao) {
+          var no = secao.h2.nextElementSibling;
+          while (no && no.tagName !== "H2" && no.tagName !== "FOOTER") {
+            secao.blocos.push(no);
+            no = no.nextElementSibling;
+          }
+        });
+
+        function contem(elemento, termo) {
+          return elemento.textContent.toLowerCase().includes(termo);
+        }
+
+        // Pintando cada ocorrência do termo nos trechos visíveis, com a
+        // CSS Custom Highlight API, sem mexer no HTML
+        function destacar(termo) {
+          trechos = [];
+          proximo = 0;
+          if (!window.Highlight) return;
+          CSS.highlights.delete("busca");
+          if (!termo) return;
+          var andador = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT);
+          while (andador.nextNode()) {
+            var no = andador.currentNode;
+            if (no.parentElement.closest("[hidden], .toc, script")) continue;
+            var texto = no.textContent.toLowerCase();
+            for (
+              var i = texto.indexOf(termo);
+              i >= 0;
+              i = texto.indexOf(termo, i + 1)
+            ) {
+              var trecho = new Range();
+              trecho.setStart(no, i);
+              trecho.setEnd(no, i + termo.length);
+              trechos.push(trecho);
+            }
+          }
+          CSS.highlights.set("busca", new Highlight(...trechos));
+        }
+
+        // Aplicando juntos o filtro de nível e a busca, e contando os
+        // trechos encontrados em cada seção do sumário
+        function aplicar() {
+          var termo = busca.value.trim().toLowerCase();
+          var total = 0;
+          linhas.forEach(function (tr) {
+            var passaNivel = nivel === "todos" || tr.dataset.nivel === nivel;
+            tr.hidden = !passaNivel || (termo && !contem(tr, termo));
+          });
+          secoes.forEach(function (secao) {
+            var achados = 0;
+            secao.blocos.forEach(function (bloco) {
+              if (bloco.matches(".ex")) {
+                var achou = !termo || contem(bloco, termo);
+                bloco.hidden = !achou;
+                if (termo && achou) {
+                  achados++;
+                  bloco.querySelectorAll("details").forEach(function (d) {
+                    d.open = true;
+                  });
+                }
+              } else if (bloco.matches(".lista")) {
+                if (termo)
+                  achados += bloco.querySelectorAll(
+                    "tbody tr:not([hidden])",
+                  ).length;
+              } else if (termo && contem(bloco, termo)) {
+                achados++;
+              }
+            });
+            secao.item.querySelector(".conta").textContent = termo
+              ? achados
+              : "";
+            secao.item.classList.toggle("vazia", Boolean(termo) && !achados);
+            total += achados;
+          });
+          destacar(termo);
+          resumo.textContent = termo
+            ? total +
+              " blocos com o termo. Enter vai para a próxima ocorrência."
+            : "";
+        }
+
+        // Abrindo e fechando o sumário no celular, onde ele fica escondido
+        var sumario = document.getElementById("sumario");
+        var abrir = document.querySelector(".abrir-sumario");
+        function alternar(aberto) {
+          sumario.classList.toggle("aberta", aberto);
+          abrir.setAttribute("aria-expanded", aberto);
+        }
+        abrir.addEventListener("click", function () {
+          alternar(!sumario.classList.contains("aberta"));
+        });
+        sumario.addEventListener("click", function (evento) {
+          if (evento.target.closest("a")) alternar(false);
+        });
+
+        busca.addEventListener("input", aplicar);
+        busca.addEventListener("keydown", function (evento) {
+          if (evento.key !== "Enter" || !trechos.length) return;
+          var trecho = trechos[proximo++ % trechos.length];
+          trecho.startContainer.parentElement.scrollIntoView({
+            block: "center",
+          });
+        });
+
         botoes.forEach(function (b) {
           b.addEventListener("click", function () {
-            var f = b.getAttribute("data-f");
+            nivel = b.getAttribute("data-f");
             botoes.forEach(function (x) {
               x.setAttribute("aria-pressed", x === b ? "true" : "false");
             });
-            linhas.forEach(function (tr) {
-              tr.hidden = f !== "todos" && tr.getAttribute("data-nivel") !== f;
-            });
+            aplicar();
           });
+        });
+
+        // Marcando no sumário a seção que está na tela
+        var observador = new IntersectionObserver(
+          function (entradas) {
+            entradas.forEach(function (entrada) {
+              if (!entrada.isIntersecting) return;
+              secoes.forEach(function (secao) {
+                secao.item.classList.toggle(
+                  "ativa",
+                  secao.h2 === entrada.target,
+                );
+              });
+            });
+          },
+          { rootMargin: "0px 0px -70% 0px" },
+        );
+        secoes.forEach(function (secao) {
+          observador.observe(secao.h2);
         });
       })();
     </script>

@@ -1,0 +1,397 @@
+<!doctype html>
+<!-- Página inicial da organização xaiid-project (Explainable AI for Intrusion Detection). Apresenta a ideia da organização, explica com um gráfico de barras no estilo SHAP o que é explicar um alarme de IDS e lista os subprojetos, cada um com páginas próprias em /<nome-do-subprojeto>/. Segue o modelo visual base com a paleta da identidade XAIID (tinta #0B1220, papel #F4F1EA, vermelho ataque #FF0051, azul benigno #008BFB). -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>xaiid | Explainable AI for Intrusion Detection</title>
+    <meta
+      name="description"
+      content="Organização de pesquisa em IA explicável aplicada à detecção de intrusão em redes. Reúne os subprojetos, os datasets e as páginas de resultados do grupo."
+    />
+    <meta
+      property="og:title"
+      content="xaiid | Explainable AI for Intrusion Detection"
+    />
+    <meta
+      property="og:description"
+      content="Pesquisa em IA explicável aplicada à detecção de intrusão em redes."
+    />
+    <meta
+      property="og:image"
+      content="https://xaiid-project.github.io/assets/social-1280x640.png"
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --ink: #0b1220;
+        --muted: #5b6475;
+        --paper: #f4f1ea;
+        --surface: #ffffff;
+        --line: #0b1220;
+        --attack: #ff0051;
+        --attack-bg: #ffe0ea;
+        --benign: #008bfb;
+        --benign-bg: #dcefff;
+        --sun: #ffc531;
+        --sun-bg: #fff3c7;
+        --leaf: #2e9e4f;
+        --leaf-bg: #dcf5e3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          17px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 28px 18px 80px;
+      }
+      header {
+        border: 3px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        background: var(--surface);
+        box-shadow: 8px 8px 0 var(--attack);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 14px;
+      }
+      .brand img.mark {
+        width: 76px;
+        height: 76px;
+      }
+      .brand img.word {
+        height: 64px;
+        width: auto;
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin: 0 0 8px;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+        margin: 40px 0 12px;
+        line-height: 1.2;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .card {
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        background: var(--surface);
+        margin: 14px 0;
+      }
+      .card.sun {
+        background: var(--sun-bg);
+        box-shadow: 6px 6px 0 var(--sun);
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 10px;
+        margin: 0 6px 8px 0;
+        background: var(--surface);
+      }
+      .tag.attack {
+        background: var(--attack-bg);
+      }
+      .tag.benign {
+        background: var(--benign-bg);
+      }
+      .tag.leaf {
+        background: var(--leaf-bg);
+      }
+      .mono {
+        font-family:
+          ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+        font-size: 0.92em;
+      }
+      .shap {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 8px 0 12px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .legend b {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--line);
+        border-radius: 3px;
+        vertical-align: -2px;
+        margin-right: 6px;
+      }
+      .projects {
+        display: grid;
+        gap: 22px;
+      }
+      .project {
+        border: 3px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: 8px 8px 0 var(--benign);
+        overflow: hidden;
+      }
+      .project .head {
+        padding: 14px 18px 6px;
+        background: var(--benign-bg);
+        border-bottom: 2px solid var(--line);
+      }
+      .project h3 {
+        font-size: 1.35rem;
+        margin: 0 0 6px;
+      }
+      .project .body {
+        padding: 14px 18px 18px;
+      }
+      .project ul {
+        margin: 0 0 14px;
+        padding-left: 20px;
+      }
+      .btn {
+        display: inline-block;
+        font-weight: 800;
+        color: var(--surface);
+        background: var(--ink);
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 16px;
+        text-decoration: none;
+        box-shadow: 4px 4px 0 var(--attack);
+      }
+      .btn:hover,
+      .btn:focus-visible {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--attack);
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      footer {
+        margin-top: 48px;
+        padding-top: 16px;
+        border-top: 2px solid var(--line);
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      footer a,
+      .card a {
+        color: var(--benign);
+        font-weight: 700;
+      }
+      @media (max-width: 560px) {
+        h1 {
+          font-size: 1.6rem;
+        }
+        .brand img.mark {
+          width: 56px;
+          height: 56px;
+        }
+        .brand img.word {
+          height: 46px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <img
+            class="mark"
+            src="assets/mark.svg"
+            alt="Marca XAIID: escudo com barras de atribuição vermelhas e azuis"
+          />
+          <img class="word" src="assets/wordmark.svg" alt="xaiid" />
+        </div>
+        <h1>IA explicável para detecção de intrusão em redes</h1>
+        <p class="lead">
+          Esta organização reúne os subprojetos do grupo sobre detectores de
+          intrusão que explicam seus alarmes. Cada subprojeto tem uma página
+          própria, com datasets, resultados e análises.
+        </p>
+      </header>
+
+      <h2>O que é explicar um alarme</h2>
+      <div class="card sun">
+        <p>
+          Um IDS (sistema de detecção de intrusão) observa os fluxos de uma rede
+          e dispara um alarme quando suspeita de ataque. Um fluxo é o resumo de
+          uma conversa entre dois computadores, com pacotes, bytes, duração e
+          porta.
+        </p>
+        <p>
+          A IA explicável (XAI) mostra quais features levaram o modelo àquele
+          alarme. O SHAP, um dos métodos que o grupo usa, dá um valor a cada
+          feature. Um valor positivo empurra a decisão para ataque, e um
+          negativo empurra para benigno.
+        </p>
+        <svg
+          class="shap"
+          viewBox="0 0 640 210"
+          role="img"
+          aria-labelledby="shap-t"
+        >
+          <title id="shap-t">
+            Exemplo ilustrativo de explicação SHAP de um fluxo: syn_flag_count e
+            dst_port empurram para ataque, flow_duration e fwd_pkt_len_mean
+            empurram para benigno.
+          </title>
+          <g
+            font-family="ui-monospace, Menlo, monospace"
+            font-size="14"
+            fill="#5b6475"
+            text-anchor="end"
+          >
+            <text x="200" y="36">syn_flag_count</text>
+            <text x="200" y="82">flow_duration</text>
+            <text x="200" y="128">dst_port</text>
+            <text x="200" y="174">fwd_pkt_len_mean</text>
+          </g>
+          <line
+            x1="330"
+            y1="12"
+            x2="330"
+            y2="196"
+            stroke="#0b1220"
+            stroke-width="2"
+          />
+          <rect
+            x="331"
+            y="20"
+            width="164"
+            height="22"
+            rx="4"
+            fill="#ff0051"
+            stroke="#0b1220"
+            stroke-width="2"
+          />
+          <rect
+            x="221"
+            y="66"
+            width="108"
+            height="22"
+            rx="4"
+            fill="#008bfb"
+            stroke="#0b1220"
+            stroke-width="2"
+          />
+          <rect
+            x="331"
+            y="112"
+            width="88"
+            height="22"
+            rx="4"
+            fill="#ff0051"
+            stroke="#0b1220"
+            stroke-width="2"
+          />
+          <rect
+            x="269"
+            y="158"
+            width="60"
+            height="22"
+            rx="4"
+            fill="#008bfb"
+            stroke="#0b1220"
+            stroke-width="2"
+          />
+          <g
+            font-family="ui-monospace, Menlo, monospace"
+            font-size="14"
+            font-weight="700"
+          >
+            <text x="505" y="36" fill="#ff0051">+0.41</text>
+            <text x="505" y="82" fill="#008bfb">−0.27</text>
+            <text x="429" y="128" fill="#ff0051">+0.22</text>
+            <text x="505" y="174" fill="#008bfb">−0.15</text>
+          </g>
+        </svg>
+        <div class="legend">
+          <span><b style="background: #ff0051"></b>empurra para ataque</span>
+          <span><b style="background: #008bfb"></b>empurra para benigno</span>
+        </div>
+        <p class="note">
+          Os valores do gráfico são ilustrativos. A marca da organização usa as
+          mesmas barras dentro de um escudo.
+        </p>
+      </div>
+
+      <h2>Subprojetos</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="head">
+            <span class="tag benign">IoT</span
+            ><span class="tag attack">Dissertação de mestrado</span
+            ><span class="tag leaf">Em andamento</span>
+            <h3>TRAP-IoT</h3>
+          </div>
+          <div class="body">
+            <p>
+              Capturas pareadas de tráfego IoT com ataques, em testbed físico
+              (ESP32) e em emulação Wi-Fi, para os protocolos Zenoh e XRCE-DDS.
+              O projeto mede o quanto a emulação reproduz o físico e o que muda
+              quando a rede cresce, com uma frente de XAI baseada em SHAP.
+            </p>
+            <ul>
+              <li>Trabalho de mestrado de Douglas.</li>
+              <li>
+                Cenários D1 (físico), D2 (emulado, 3 nós) e D3 (emulado, 10
+                nós), mais a campanha NetSecBed.
+              </li>
+            </ul>
+            <a class="btn" href="trap-iot/">Abrir páginas do TRAP-IoT</a>
+          </div>
+        </article>
+      </div>
+
+      <footer>
+        <p>
+          Código e dados ficam nos repositórios da organização
+          <a href="https://github.com/xaiid-project">github.com/xaiid-project</a
+          >. Os repositórios de pesquisa são privados, e este site publica só as
+          páginas de resultados.
+        </p>
+        <p>
+          As páginas de cada subprojeto são geradas no repositório dele e
+          copiadas para cá a cada atualização.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

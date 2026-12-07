@@ -1,9 +1,9 @@
 # xaiid-project.github.io
 
-Site da organização [xaiid-project](https://github.com/xaiid-project), publicado em <https://xaiid-project.github.io/>.
+Website of the [xaiid-project](https://github.com/xaiid-project) organization, published at <https://xaiid-project.github.io/>.
 
-A página inicial fica em `index.html`, e as marcas e imagens da identidade ficam em `assets/`. A fonte da identidade visual é o arquivo do Figma "XAIID · Identidade visual".
+The home page is `index.html`, with an EN/PT language switch. Brand marks, images and partner logos live in `assets/`. The visual identity source is the Figma file "XAIID · Identidade visual".
 
-Cada subprojeto ocupa uma pasta com o nome do repositório dele, como `trap-iot/`. O workflow de páginas do repositório do subprojeto monta as páginas e faz push para essa pasta com uma deploy key. Não edite essas pastas à mão, porque o próximo deploy sobrescreve tudo.
+Each initiative has a folder named after its repository, such as `trap-iot/`. The pages workflow in that repository builds the pages and pushes them to the folder with a deploy key. Do not edit these folders by hand, because the next deploy overwrites them.
 
-Para adicionar um subprojeto, crie o cartão dele em `index.html` e copie o workflow `pages.yml` de `xaiid-project/trap-iot`, trocando o nome da pasta de destino.
+To add an initiative, create its card in `index.html` and copy the `pages.yml` workflow from `xaiid-project/trap-iot`, changing the target folder name.

@@ -34,13 +34,7 @@
         try {
           t = localStorage.getItem("xaiid-theme");
         } catch (e) {}
-        if (t !== "light" && t !== "dark") {
-          t =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-        }
+        if (t !== "light" && t !== "dark") t = "light";
         document.documentElement.setAttribute("data-theme", t);
       })();
     </script>
@@ -3027,7 +3021,7 @@
                   <span class="coord-k" data-i18n="coordK"
                     >Project coordinator</span
                   >
-                  <strong>Prof. Silvio Ereno Quincozes</strong>
+                  <strong>Prof. Dr. Silvio Ereno Quincozes</strong>
                   <a href="mailto:silvioquincozes@unipampa.edu.br"
                     >silvioquincozes@unipampa.edu.br</a
                   >
@@ -3145,8 +3139,8 @@
         </li>
       </ul>
       <p class="wrap foot-contact">
-        <span data-i18n="coordK">Project coordinator</span>: Prof. Silvio Ereno
-        Quincozes,
+        <span data-i18n="coordK">Project coordinator</span>: Prof. Dr. Silvio
+        Ereno Quincozes,
         <a href="mailto:silvioquincozes@unipampa.edu.br"
           >silvioquincozes@unipampa.edu.br</a
         >
@@ -3334,20 +3328,6 @@
           } catch (e) {}
           syncLabel();
         });
-        if (window.matchMedia) {
-          var mq = window.matchMedia("(prefers-color-scheme: dark)");
-          var onChange = function (e) {
-            var stored = null;
-            try {
-              stored = localStorage.getItem("xaiid-theme");
-            } catch (err) {}
-            if (!stored) {
-              root.setAttribute("data-theme", e.matches ? "dark" : "light");
-              syncLabel();
-            }
-          };
-          if (mq.addEventListener) mq.addEventListener("change", onChange);
-        }
 
         var reduce =
           window.matchMedia &&

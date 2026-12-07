@@ -3094,6 +3094,7 @@
         overflow: hidden;
       }
       .cbar {
+        display: block;
         height: 100%;
         width: var(--w, 0%);
         border-radius: 7px;
@@ -4253,7 +4254,8 @@
             chart.innerHTML = feats
               .map(function (f) {
                 return (
-                  '<div class="crow core mesh-item' +
+                  '<div class="crow mesh-item' +
+                  (f[1] ? " core" : "") +
                   '"><span class="cname">' +
                   f[0] +
                   '</span><span class="ctrack"><span class="cbar"></span></span><span class="cval"></span></div>'

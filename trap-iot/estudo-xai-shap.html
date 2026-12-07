@@ -1849,9 +1849,11 @@
           </tr>
         </table>
         <p>
-          A amostra do notebook usa só o XRCE-DDS. Nos dois protocolos, os nós
-          primeiro se anunciam por multicast (uma mensagem para todos da rede) e
-          depois trocam mensagens com o broker.
+          A análise SHAP até 06/12/2026 usava só o XRCE-DDS. A atual, com os
+          dados Wi-Fi, usa os dois protocolos, cada um com o seu modelo e o seu
+          núcleo. Nos dois protocolos, os nós primeiro se anunciam por multicast
+          (uma mensagem para todos da rede) e depois trocam mensagens com o
+          broker.
         </p>
 
         <h3>Os ataques</h3>
@@ -4085,6 +4087,15 @@
           de pacote fora do núcleo, como
           <span class="var">dst2src_mean_ps</span>. O núcleo novo leva 87% do
           |SHAP| no XRCE e cerca de 60% no Zenoh.
+        </div>
+        <div class="check">
+          <b>Por que o Zenoh se afasta mais?</b> A causa ainda não foi
+          investigada. O que se vê é o peso mudando em features de tamanho de
+          pacote e de flags TCP, como
+          <span class="var">dst2src_mean_ps</span> (0,46 no D1 e 0,66 no
+          D2-wifi). Os 12 bytes a mais por pacote TCP no Zenoh foram medidos no
+          Docker antigo e ainda não foram testados no Wi-Fi. O XRCE-DDS continua
+          na análise, e nele o emulado já imita o físico.
         </div>
         <div class="check res">
           <b>Limite.</b> Cada número vem de uma única rodada, então diferenças

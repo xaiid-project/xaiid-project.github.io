@@ -1,0 +1,2513 @@
+<!doctype html>
+<!-- Consenso sobre as features do dataset v2 (D1, D2, D3; XRCE-DDS e Zenoh). Compara a análise independente (relatório A, xai/analise/features-analise-independente.md) com o doc do Douglas "Features do dataset D1/D2/D3: quais usar e por quê (v2)" (relatório B), registra as checagens feitas direto nos zips da v2 e fecha uma lista única de 84 colunas em quatro níveis. Gerado em 26/11/2026. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Features do dataset v2, lista única de A e B | XAIID e TRAP-IoT
+    </title>
+    <style>
+      :root {
+        --ink: #1f2433;
+        --muted: #5f6675;
+        --paper: #fffdf7;
+        --line: #1f2433;
+        --coral: #ff6b57;
+        --coral-bg: #ffe3dd;
+        --sun: #ffc531;
+        --sun-bg: #fff3c7;
+        --teal: #15a39a;
+        --teal-bg: #d4f3ef;
+        --grape: #7b4fd6;
+        --grape-bg: #e9dffb;
+        --sky: #2f80ed;
+        --sky-bg: #dbe9ff;
+        --leaf: #2e9e4f;
+        --leaf-bg: #dcf5e3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        font:
+          17px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 28px 18px 80px;
+      }
+      header {
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 22px 24px;
+        background: #fff;
+        box-shadow: 6px 6px 0 var(--teal);
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin: 0 0 8px;
+      }
+      .lead {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .lead a {
+        color: var(--sky);
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.6rem;
+        margin: 40px 0 12px;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: 1.1rem;
+        margin: 18px 0 6px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      code {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 0.95em;
+        overflow-wrap: anywhere;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 10px;
+        margin: 0 6px 8px 0;
+        background: #fff;
+      }
+      .tag.f1 {
+        background: var(--sky-bg);
+      }
+      .tag.f2 {
+        background: var(--teal-bg);
+      }
+      .tag.f3 {
+        background: var(--grape-bg);
+      }
+      .card {
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        background: #fff;
+        margin: 14px 0;
+        overflow-x: auto;
+      }
+      .card.sun {
+        background: var(--sun-bg);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 10px 0;
+        background: #fff;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        border: 2px solid var(--line);
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--sun-bg);
+      }
+      td.c {
+        text-align: center;
+        font-family: Georgia, serif;
+        font-size: 1.05rem;
+      }
+      .ex {
+        border: 3px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        margin: 26px 0;
+        overflow: hidden;
+      }
+      .ex.f1 {
+        box-shadow: 8px 8px 0 var(--sky);
+      }
+      .ex.f2 {
+        box-shadow: 8px 8px 0 var(--teal);
+      }
+      .ex.f3 {
+        box-shadow: 8px 8px 0 var(--grape);
+      }
+      .ex .head {
+        padding: 14px 18px;
+        border-bottom: 2px solid var(--line);
+      }
+      .ex.f1 .head {
+        background: var(--sky-bg);
+      }
+      .ex.f2 .head {
+        background: var(--teal-bg);
+      }
+      .ex.f3 .head {
+        background: var(--grape-bg);
+      }
+      .ex .head h2 {
+        margin: 0 0 6px;
+        font-size: 1.35rem;
+      }
+      .ex blockquote {
+        margin: 0;
+        padding: 10px 14px;
+        border-left: 6px solid var(--line);
+        background: #fff;
+        border-radius: 0 8px 8px 0;
+        font-style: italic;
+      }
+      details {
+        border-top: 2px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        padding: 12px 18px;
+        font-weight: 800;
+        background: var(--sun-bg);
+        list-style: none;
+      }
+      summary::before {
+        content: "▸ ";
+      }
+      details[open] summary::before {
+        content: "▾ ";
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      .body {
+        padding: 14px 18px 18px;
+        overflow-x: auto;
+      }
+      .read {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 8px;
+        margin: 8px 0 14px;
+      }
+      .read div {
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        background: var(--paper);
+        font-size: 0.95rem;
+      }
+      .read b {
+        font-family: Georgia, serif;
+        font-size: 1.1rem;
+        margin-right: 6px;
+      }
+      .why {
+        border: 2px solid var(--line);
+        border-left: 10px solid var(--sun);
+        background: var(--sun-bg);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 10px 0;
+      }
+      .ans {
+        border: 2px solid var(--line);
+        border-left: 10px solid var(--leaf);
+        background: var(--leaf-bg);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 12px 0 6px;
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+      .check {
+        border: 2px solid var(--line);
+        border-left: 10px solid var(--coral);
+        background: var(--coral-bg);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 8px 0;
+      }
+      .say {
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 8px 0;
+        background: var(--paper);
+      }
+      .say b {
+        color: var(--leaf);
+      }
+      .steps {
+        counter-reset: s;
+        padding: 0;
+        margin: 10px 0;
+        list-style: none;
+      }
+      .steps li {
+        counter-increment: s;
+        position: relative;
+        padding: 6px 0 6px 44px;
+        margin: 4px 0;
+      }
+      .steps li::before {
+        content: counter(s);
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 30px;
+        height: 30px;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: var(--sun);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      footer {
+        margin-top: 50px;
+        font-size: 0.85rem;
+        color: var(--muted);
+        border-top: 2px solid var(--line);
+        padding-top: 12px;
+      }
+      /* níveis da lista convergida */
+      .pill {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        padding: 1px 8px;
+        white-space: nowrap;
+      }
+      .pill.nucleo {
+        background: var(--leaf-bg);
+      }
+      .pill.discussao {
+        background: var(--coral-bg);
+      }
+      .pill.teste {
+        background: var(--sky-bg);
+      }
+      .pill.fora {
+        background: var(--grape-bg);
+      }
+      .levels {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 10px;
+        margin: 12px 0;
+      }
+      .levels div {
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+      }
+      .levels .nucleo {
+        background: var(--leaf-bg);
+        box-shadow: 4px 4px 0 var(--leaf);
+      }
+      .levels .discussao {
+        background: var(--coral-bg);
+        box-shadow: 4px 4px 0 var(--coral);
+      }
+      .levels .teste {
+        background: var(--sky-bg);
+        box-shadow: 4px 4px 0 var(--sky);
+      }
+      .levels .fora {
+        background: var(--grape-bg);
+        box-shadow: 4px 4px 0 var(--grape);
+      }
+      .levels b.n {
+        display: block;
+        font-family: Georgia, serif;
+        font-size: 1.8rem;
+        line-height: 1.1;
+      }
+      .filtros {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .filtros button {
+        font: inherit;
+        font-weight: 800;
+        font-size: 0.9rem;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 4px 12px;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .filtros button[aria-pressed="true"] {
+        background: var(--ink);
+        color: #fff;
+      }
+      .lista tr.n-nucleo td:first-child {
+        border-left: 8px solid var(--leaf);
+      }
+      .lista tr.n-discussao td:first-child {
+        border-left: 8px solid var(--coral);
+      }
+      .lista tr.n-teste td:first-child {
+        border-left: 8px solid var(--sky);
+      }
+      .lista tr.n-fora td:first-child {
+        border-left: 8px solid var(--grape);
+      }
+      .lista td {
+        font-size: 0.9rem;
+      }
+      @media (max-width: 700px) {
+        h1 {
+          font-size: 1.6rem;
+        }
+        .lista thead {
+          display: none;
+        }
+        .lista,
+        .lista tbody,
+        .lista tr,
+        .lista td {
+          display: block;
+          width: 100%;
+        }
+        .lista tr {
+          border: 2px solid var(--line);
+          border-radius: 8px;
+          margin: 0 0 10px;
+          overflow: hidden;
+        }
+        .lista td {
+          border: 0;
+          border-bottom: 1px solid #d9d6cc;
+          padding: 6px 10px;
+        }
+        .lista td::before {
+          content: attr(data-r);
+          display: block;
+          font-size: 0.75rem;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--muted);
+        }
+        .lista td:first-child::before,
+        .lista td:nth-child(2)::before {
+          display: none;
+        }
+        .wide th,
+        .wide td {
+          padding: 6px;
+          font-size: 0.85rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>
+          Colunas do dataset v2 que entram no IDS, numa lista única dos
+          relatórios A e B
+        </h1>
+        <p class="lead">
+          Dois relatórios avaliaram as mesmas 84 colunas da v2 com métodos
+          diferentes. Esta página compara os dois coluna por coluna, explica
+          cada divergência, mostra o que foi checado direto nos zips e fecha uma
+          lista com quatro níveis.
+        </p>
+        <p class="lead">
+          <b>Fontes.</b> Relatório A é a análise independente
+          (<code>xai/analise/features-analise-independente.md</code>, variante
+          <code>sem-ruido</code>, 25/11/2026). Relatório B é o doc do Douglas
+          "Features do dataset D1/D2/D3: quais usar e por quê (v2)" (variante
+          <code>limpo</code>, 24/11/2026). Cada número diz de onde veio, com
+          (A), (B) ou (checagem).
+        </p>
+      </header>
+
+      <h2>Como ler esta página</h2>
+      <div class="card sun">
+        <ol class="steps">
+          <li>
+            <b>Comece pelos quatro níveis.</b> Cada coluna do CSV está em
+            exatamente um deles. Os botões acima da tabela filtram por nível.
+          </li>
+          <li>
+            <b>Veja o tipo de evidência.</b> "medida" quer dizer que A, B ou a
+            checagem mediram o efeito nos dados. "inferência" quer dizer que a
+            decisão vem da mecânica do ataque ou da redundância entre colunas.
+            "incerta" marca o que ainda depende de verificação.
+          </li>
+          <li>
+            <b>Siglas dos ataques.</b> DH DoS-Heavy, DL DoS-Light, FZ Fuzzing,
+            SC Scan, DF DiscoveryFlood, RP RoguePublisher, MM MitM.
+          </li>
+          <li>
+            <b>AUC.</b> Mede o quanto uma coluna sozinha separa ataque de
+            Benign. AUC 0,5 é nenhuma separação, perto de 1 o ataque tem valores
+            maiores, perto de 0 tem valores menores.
+          </li>
+        </ol>
+      </div>
+
+      <h2>Qual doc do Douglas virou o relatório B</h2>
+      <p>
+        A pasta do Drive tem dois Google Docs com o mesmo assunto. O mais
+        recente é o "(v2)", e ele foi usado como relatório B.
+      </p>
+      <div class="card">
+        <table class="wide">
+          <tr>
+            <th>Doc</th>
+            <th>modifiedTime (Drive)</th>
+            <th>Data no texto</th>
+            <th>Dados usados</th>
+          </tr>
+          <tr>
+            <td>
+              "Features do dataset D1/D2/D3: quais usar e por quê (v2)"<br /><code
+                >1_zcrxzbqXzQTKN15pj5yBrKCf2cgOdVgITbXxs3FP_Y</code
+              >
+            </td>
+            <td>2026-11-24 13:16:45 UTC</td>
+            <td>24/11/2026</td>
+            <td>zips <code>limpo_D*_v2</code>, D3 de 36 h</td>
+          </tr>
+          <tr>
+            <td>
+              "[ANTIGO - D3 de 3 h] Features do dataset D1/D2/D3: quais usar e
+              por quê"<br /><code
+                >16vUtp4AHA7jTgv5vrG1ugumzOPequkU3ztvNTeFmFww</code
+              >
+              (o link enviado)
+            </td>
+            <td>2026-11-24 13:16:38 UTC</td>
+            <td>23/11/2026</td>
+            <td>pasta <code>datasets-limpos</code>, D3 antigo de 3 h</td>
+          </tr>
+        </table>
+      </div>
+      <div class="why">
+        <b>Por que o "(v2)".</b> Os dois horários do Drive estão a 7 s um do
+        outro, o que indica uma renomeação em lote. Quem decide são o título com
+        "[ANTIGO]", a data do texto e a base de dados. O link que o Douglas
+        enviou aponta para a versão antiga.
+      </div>
+      <h3>O que muda entre os dois docs</h3>
+      <ul>
+        <li>
+          No antigo, DiscoveryFlood e RoguePublisher do D3 ficaram de fora por
+          terem menos de 20 fluxos. No v2, todas as classes têm pelo menos 55
+          fluxos. A checagem confirma 73 (XRCE) e 138 (Zenoh) fluxos de
+          DiscoveryFlood e 120 de RoguePublisher no D3 v2.
+        </li>
+        <li>
+          Spearman entre D2 e D3 passou de "0,97 a 1,00" para "0,94 a 1,00".
+        </li>
+        <li>
+          Os resultados apontam para
+          <code>docs/feature-audit/computed-v2/</code> no lugar de
+          <code>computed/</code>.
+        </li>
+        <li>"Teste com e sem" virou "ablação", com a definição no texto.</li>
+        <li>
+          A lista de núcleo (7 gerais e 4 flags do Zenoh), a seção de tamanho de
+          pacote e a lista do que sai são iguais nos dois.
+        </li>
+      </ul>
+      <div class="check">
+        <b>Correção que o doc v2 ainda não traz.</b> O arquivo
+        <code>CONTEXTO-AGENTES.md</code> da mesma pasta (24/11/2026) diz que o
+        "XRCE Spearman ≥ 0,95" de <code>computed-v2</code> estava inflado pelas
+        24 flags TCP, que valem zero no XRCE. Tirando as flags, D1 × D2 no XRCE
+        fica 0,93 (DoS-Heavy), 0,91 (DoS-Light), 0,93 (Scan), 0,74 (Fuzzing),
+        0,45 (MitM), 0,32 (RoguePublisher) e 0,20 (DiscoveryFlood). O doc v2
+        ainda afirma "≥ 0,95" no resumo e na tabela do artigo.
+      </div>
+
+      <h2>Diferença de método entre A e B</h2>
+      <div class="card">
+        <table class="wide">
+          <tr>
+            <th>Aspecto</th>
+            <th>Relatório A</th>
+            <th>Relatório B</th>
+          </tr>
+          <tr>
+            <td>Variante</td>
+            <td>
+              <code>sem-ruido</code> (inclui Scan em outras portas e ICMP de
+              MitM, Fuzzing e Scan)
+            </td>
+            <td><code>limpo</code> (só mensagens XRCE-DDS e Zenoh)</td>
+          </tr>
+          <tr>
+            <td>Colunas avaliadas</td>
+            <td>todas as 84</td>
+            <td>
+              57 numéricas de fluxo. IDs, endereços, portas, timestamps, nDPI,
+              <code>expiration_id</code>, <code>protocol</code> e rótulos saíram
+              antes da medida
+            </td>
+          </tr>
+          <tr>
+            <td>Amostra</td>
+            <td>
+              até 20.000 fluxos por classe, semente 20261125 + 10 × cenário +
+              protocolo
+            </td>
+            <td>até 6.000 fluxos por classe, semente 20261123</td>
+          </tr>
+          <tr>
+            <td>Medida</td>
+            <td>AUC (numéricas) e distância de variação total (texto)</td>
+            <td>escore = média de |2·AUC − 1| e da estatística KS</td>
+          </tr>
+          <tr>
+            <td>Corte</td>
+            <td>
+              forte se AUC ≥ 0,75 ou ≤ 0,25. Estável se forte em D1, D2 e D3 no
+              mesmo sentido
+            </td>
+            <td>
+              robusta se a mediana do escore ≥ 0,70 e o pior cenário ≥ 0,65
+            </td>
+          </tr>
+          <tr>
+            <td>Estabilidade entre cenários</td>
+            <td>mesmo sentido do efeito nos três cenários</td>
+            <td>
+              Spearman do ranking das 57 features, top-10 em comum e 88 casos
+              com salto ≥ 0,30
+            </td>
+          </tr>
+          <tr>
+            <td>Mecânica do ataque</td>
+            <td>previsão escrita no script antes de rodar as métricas</td>
+            <td>"pergunta do Silvio" feita depois da medida</td>
+          </tr>
+          <tr>
+            <td>Saída</td>
+            <td>
+              54 colunas com marca destaque e 37 com marca suspeita, sem lista
+              final de uso
+            </td>
+            <td>núcleo, flags só no Zenoh, ablação e fora do modelo</td>
+          </tr>
+        </table>
+      </div>
+      <div class="why">
+        <b>O que o corte muda na prática.</b> AUC 0,75 equivale a |2·AUC − 1| =
+        0,50. B exige escore 0,70 na mediana, e esse escore ainda inclui a KS.
+        Por isso B é mais rígido, e A aceita como estáveis efeitos que B
+        descarta, sobretudo nas classes pequenas (RP, DF, MM).
+      </div>
+
+      <h2>A lista convergida</h2>
+      <div class="levels">
+        <div class="nucleo">
+          <b class="n">11</b><b>Núcleo.</b> Manter no modelo e interpretar por
+          ataque.
+        </div>
+        <div class="discussao">
+          <b class="n">2</b><b>Em discussão.</b> Separam nos dados, mas falta
+          uma verificação antes de decidir.
+        </div>
+        <div class="teste">
+          <b class="n">37</b><b>Teste com e sem.</b> Entram só para treinar com
+          e sem o grupo e comparar.
+        </div>
+        <div class="fora">
+          <b class="n">34</b><b>Fora do modelo.</b> Identificam ambiente,
+          horário, atacante ou rótulo, ou são constantes.
+        </div>
+      </div>
+      <p>
+        O significado de cada coluna vem do relatório A. As flags TCP do núcleo
+        e do teste valem só para o modelo Zenoh, porque no XRCE
+        <code>limpo</code> as 24 flags são zero em todos os fluxos (checagem).
+      </p>
+      <div class="filtros" role="group" aria-label="Filtrar por nível">
+        <button type="button" data-f="todos" aria-pressed="true">
+          Todos (84)
+        </button>
+        <button type="button" data-f="nucleo" aria-pressed="false">
+          Núcleo (11)
+        </button>
+        <button type="button" data-f="discussao" aria-pressed="false">
+          Em discussão (2)
+        </button>
+        <button type="button" data-f="teste" aria-pressed="false">
+          Teste com e sem (37)
+        </button>
+        <button type="button" data-f="fora" aria-pressed="false">
+          Fora (34)
+        </button>
+      </div>
+      <table class="lista">
+        <thead>
+          <tr>
+            <th>Coluna</th>
+            <th>Nível</th>
+            <th>Significado</th>
+            <th>Ataques ligados</th>
+            <th>Justificativa</th>
+            <th>Evidência</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>id</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número sequencial do fluxo na ordem de exportação do nfstream.
+            </td>
+            <td>nenhum</td>
+            <td>
+              A e B concordam. Ordem de exportação, que segue o cronograma.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>expiration_id</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Motivo do fim do fluxo no nfstream, com 0 por inatividade (idle 15
+              s), 1 por duração máxima (active 120 s), -1 forçado por plugin.
+            </td>
+            <td>XRCE DH,DL,FZ,SC. Zenoh DH,DL,FZ,SC,DF (estável em A)</td>
+            <td>
+              A marca destaque e B manda para ablação. Os dois apontam que o
+              valor depende dos timeouts do extrator (15 s e 120 s).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>src_ip</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Endereço IPv4 de origem do fluxo (quem mandou o primeiro pacote).
+            </td>
+            <td>todos, por identidade</td>
+            <td>
+              A e B concordam. Endereço fixo do testbed, usado para rotular. No
+              MitM a separação é circular.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>src_mac</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Endereço MAC de origem do primeiro pacote do fluxo.</td>
+            <td>todos, por identidade</td>
+            <td>
+              A e B concordam. Endereço fixo do testbed, usado para rotular. No
+              MitM a separação é circular.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>src_oui</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Três primeiros bytes do MAC de origem (fabricante da placa).
+            </td>
+            <td>todos, por identidade</td>
+            <td>
+              A e B concordam. Endereço fixo do testbed, usado para rotular. No
+              MitM a separação é circular.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>src_port</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Porta de transporte de origem (0 em ICMP).</td>
+            <td>DH, DL (pela ferramenta)</td>
+            <td>
+              A e B concordam. Porta efêmera, sem valor estável entre redes.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>dst_ip</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Endereço IPv4 de destino do fluxo (unicast do broker ou grupo
+              multicast).
+            </td>
+            <td>todos, por identidade</td>
+            <td>
+              A e B concordam. Endereço fixo do testbed, usado para rotular. No
+              MitM a separação é circular.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>dst_mac</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Endereço MAC de destino do primeiro pacote do fluxo.</td>
+            <td>todos, por identidade</td>
+            <td>
+              A e B concordam. Endereço fixo do testbed, usado para rotular. No
+              MitM a separação é circular.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>dst_oui</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Três primeiros bytes do MAC de destino (fabricante da placa).
+            </td>
+            <td>todos, por identidade</td>
+            <td>
+              A e B concordam. Endereço fixo do testbed, usado para rotular. No
+              MitM a separação é circular.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>dst_port</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Porta de transporte de destino (0 em ICMP).</td>
+            <td>SC</td>
+            <td>
+              A marca destaque e suspeita, B tira a coluna crua. Fica fora como
+              número cru. Um papel derivado (serviço, descoberta, efêmera), como
+              B sugere, seria uma coluna nova.
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-discussao" data-nivel="discussao">
+            <td><code>protocol</code></td>
+            <td><span class="pill discussao">Em discussão</span></td>
+            <td>Número do protocolo IP (1 ICMP, 6 TCP, 17 UDP).</td>
+            <td>DF e parte do SC (Zenoh limpo), SC e MM (sem-ruido)</td>
+            <td>
+              B diz que é constante dentro de cada protocolo. A checagem mostra
+              isso no XRCE limpo, mas no Zenoh limpo o Benign é 100% TCP e o
+              DiscoveryFlood é 100% UDP. Falta saber se um Zenoh real usa
+              scouting UDP no tráfego benigno.
+            </td>
+            <td>medida e incerta</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>ip_version</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Versão do IP do fluxo (4 ou 6).</td>
+            <td>nenhum</td>
+            <td>Constante (4) nos 12 arquivos (checagem).</td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>bidirectional_first_seen_ms</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Instante do primeiro pacote nos dois sentidos do fluxo, em ms
+              desde a época Unix.
+            </td>
+            <td>nenhum</td>
+            <td>
+              A e B concordam. Timestamp absoluto que codifica o cronograma
+              usado no rótulo.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>bidirectional_last_seen_ms</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Instante do último pacote nos dois sentidos do fluxo, em ms desde
+              a época Unix.
+            </td>
+            <td>nenhum</td>
+            <td>
+              A e B concordam. Timestamp absoluto que codifica o cronograma
+              usado no rótulo.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>bidirectional_duration_ms</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Duração do fluxo nos dois sentidos do fluxo (último menos primeiro
+              pacote), em ms.
+            </td>
+            <td>DH, DL, FZ, SC</td>
+            <td>
+              A e B concordam. Ataque dura de 0 a 7 ms e o Benign cerca de 120 s
+              (B). Para o RoguePublisher a duração vem da janela da campanha, e
+              a checagem achou mediana perto de 60 s nos três cenários.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>bidirectional_packets</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>Número de pacotes nos dois sentidos do fluxo.</td>
+            <td>DH, DL, SC, DF, FZ (Zenoh)</td>
+            <td>
+              A e B concordam. Floods e sondas fazem fluxos de 1 a 3 pacotes, e
+              o DiscoveryFlood XRCE chega a cerca de 45 mil por fluxo (B). B
+              ressalva que o efeito depende da ferramenta e do extrator.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>bidirectional_bytes</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Total de bytes nos dois sentidos do fluxo, contados no quadro
+              Ethernet (accounting_mode 0 do nfstream, sem FCS).
+            </td>
+            <td>DH, DL, SC, FZ, DF</td>
+            <td>
+              A e B concordam. Anda junto com o número de pacotes, então conta
+              como evidência repetida (B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>src2dst_first_seen_ms</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Instante do primeiro pacote no sentido src2dst (de quem mandou o
+              primeiro pacote para o outro lado), em ms desde a época Unix.
+            </td>
+            <td>nenhum</td>
+            <td>
+              A e B concordam. Timestamp absoluto que codifica o cronograma
+              usado no rótulo.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>src2dst_last_seen_ms</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Instante do último pacote no sentido src2dst (de quem mandou o
+              primeiro pacote para o outro lado), em ms desde a época Unix.
+            </td>
+            <td>nenhum</td>
+            <td>
+              A e B concordam. Timestamp absoluto que codifica o cronograma
+              usado no rótulo.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_duration_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Duração do fluxo no sentido src2dst (de quem mandou o primeiro
+              pacote para o outro lado) (último menos primeiro pacote), em ms.
+            </td>
+            <td>XRCE DH,DL,FZ,SC. Zenoh DH,DL,FZ,SC (estável em A)</td>
+            <td>
+              B usa um representante por grupo porque os sentidos são quase
+              iguais no DoS e no Scan. A marca destaque. Entram só para ver se
+              melhoram o modelo além do representante.
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes no sentido src2dst (de quem mandou o primeiro
+              pacote para o outro lado).
+            </td>
+            <td>XRCE DH,DL,SC. Zenoh DH,DL,FZ,SC (estável em A)</td>
+            <td>
+              B usa um representante por grupo porque os sentidos são quase
+              iguais no DoS e no Scan. A marca destaque. Entram só para ver se
+              melhoram o modelo além do representante.
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_bytes</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Total de bytes no sentido src2dst (de quem mandou o primeiro
+              pacote para o outro lado), contados no quadro Ethernet
+              (accounting_mode 0 do nfstream, sem FCS).
+            </td>
+            <td>XRCE DH,DL,SC. Zenoh DH,DL,FZ,SC (estável em A)</td>
+            <td>
+              B usa um representante por grupo porque os sentidos são quase
+              iguais no DoS e no Scan. A marca destaque. Entram só para ver se
+              melhoram o modelo além do representante.
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>dst2src_first_seen_ms</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Instante do primeiro pacote no sentido dst2src (resposta, do lado
+              que recebeu o primeiro pacote), em ms desde a época Unix.
+            </td>
+            <td>nenhum</td>
+            <td>
+              A e B concordam. Timestamp absoluto que codifica o cronograma
+              usado no rótulo.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>dst2src_last_seen_ms</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Instante do último pacote no sentido dst2src (resposta, do lado
+              que recebeu o primeiro pacote), em ms desde a época Unix.
+            </td>
+            <td>nenhum</td>
+            <td>
+              A e B concordam. Timestamp absoluto que codifica o cronograma
+              usado no rótulo.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_duration_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Duração do fluxo no sentido dst2src (resposta, do lado que recebeu
+              o primeiro pacote) (último menos primeiro pacote), em ms.
+            </td>
+            <td>Zenoh DH,DL,FZ,SC,DF (estável em A)</td>
+            <td>
+              B usa um representante por grupo porque os sentidos são quase
+              iguais no DoS e no Scan. A marca destaque. Entram só para ver se
+              melhoram o modelo além do representante.
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>dst2src_packets</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Número de pacotes no sentido dst2src (resposta, do lado que
+              recebeu o primeiro pacote).
+            </td>
+            <td>DH, DL, FZ, SC, DF (Zenoh)</td>
+            <td>
+              A e B concordam. Mostra se o alvo respondeu. No XRCE vale pouco,
+              porque metade ou mais do Benign é descoberta sem resposta
+              (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_bytes</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Total de bytes no sentido dst2src (resposta, do lado que recebeu o
+              primeiro pacote), contados no quadro Ethernet (accounting_mode 0
+              do nfstream, sem FCS).
+            </td>
+            <td>Zenoh DH,DL,FZ,SC,DF (estável em A)</td>
+            <td>
+              B usa um representante por grupo porque os sentidos são quase
+              iguais no DoS e no Scan. A marca destaque. Entram só para ver se
+              melhoram o modelo além do representante.
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>bidirectional_min_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Menor tamanho de pacote nos dois sentidos do fluxo, em bytes do
+              quadro Ethernet (sem FCS).
+            </td>
+            <td>XRCE DH,DL,FZ,SC,RP. Zenoh MM (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>bidirectional_mean_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Média do tamanho de pacote nos dois sentidos do fluxo, em bytes do
+              quadro Ethernet (sem FCS).
+            </td>
+            <td>XRCE DH,DL,SC. Zenoh DH,DL,FZ,SC (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>bidirectional_stddev_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Desvio padrão do tamanho de pacote nos dois sentidos do fluxo, em
+              bytes do quadro Ethernet (sem FCS).
+            </td>
+            <td>XRCE FZ. Zenoh DH,DL,FZ,SC (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>bidirectional_max_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Maior tamanho de pacote nos dois sentidos do fluxo, em bytes do
+              quadro Ethernet (sem FCS).
+            </td>
+            <td>XRCE DH,DL,SC. Zenoh DH,DL,FZ,SC (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_min_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Menor tamanho de pacote no sentido src2dst (de quem mandou o
+              primeiro pacote para o outro lado), em bytes do quadro Ethernet
+              (sem FCS).
+            </td>
+            <td>XRCE DH,DL,FZ. Zenoh SC (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_mean_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Média do tamanho de pacote no sentido src2dst (de quem mandou o
+              primeiro pacote para o outro lado), em bytes do quadro Ethernet
+              (sem FCS).
+            </td>
+            <td>XRCE DH,DL,SC,MM. Zenoh DH,DL,FZ,SC (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>src2dst_stddev_ps</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Desvio padrão do tamanho de pacote no sentido src2dst (de quem
+              mandou o primeiro pacote para o outro lado), em bytes do quadro
+              Ethernet (sem FCS).
+            </td>
+            <td>FZ</td>
+            <td>
+              A e B concordam. O fuzzer manda payload de tamanho aleatório, e o
+              efeito se repete em D1, D2 e D3 nos dois protocolos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_max_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Maior tamanho de pacote no sentido src2dst (de quem mandou o
+              primeiro pacote para o outro lado), em bytes do quadro Ethernet
+              (sem FCS).
+            </td>
+            <td>XRCE DH,DL,SC,MM. Zenoh DH,DL,FZ,SC (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_min_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Menor tamanho de pacote no sentido dst2src (resposta, do lado que
+              recebeu o primeiro pacote), em bytes do quadro Ethernet (sem FCS).
+            </td>
+            <td>XRCE MM. Zenoh DF,MM (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_mean_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Média do tamanho de pacote no sentido dst2src (resposta, do lado
+              que recebeu o primeiro pacote), em bytes do quadro Ethernet (sem
+              FCS).
+            </td>
+            <td>XRCE MM. Zenoh FZ,SC,DF,MM (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_stddev_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Desvio padrão do tamanho de pacote no sentido dst2src (resposta,
+              do lado que recebeu o primeiro pacote), em bytes do quadro
+              Ethernet (sem FCS).
+            </td>
+            <td>Zenoh DH,DL,FZ,SC,DF (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_max_ps</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Maior tamanho de pacote no sentido dst2src (resposta, do lado que
+              recebeu o primeiro pacote), em bytes do quadro Ethernet (sem FCS).
+            </td>
+            <td>XRCE MM. Zenoh FZ,SC,DF (estável em A)</td>
+            <td>
+              A e B concordam. O tamanho do quadro carrega o padding Ethernet do
+              D1 e os +12 B do timestamp TCP do Zenoh emulado, e o sentido do
+              efeito se inverte entre D1 e D2 em alguns casos (A e B).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>bidirectional_min_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Menor intervalo entre chegadas de pacotes consecutivos nos dois
+              sentidos do fluxo, em ms (resolução de 1 ms).
+            </td>
+            <td>XRCE DH,DL,FZ (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>bidirectional_mean_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Média do intervalo entre chegadas de pacotes consecutivos nos dois
+              sentidos do fluxo, em ms (resolução de 1 ms).
+            </td>
+            <td>XRCE DH,DL,FZ,SC,DF. Zenoh DH,DL,FZ,SC,RP (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>bidirectional_stddev_piat_ms</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Desvio padrão do intervalo entre chegadas de pacotes consecutivos
+              nos dois sentidos do fluxo, em ms (resolução de 1 ms).
+            </td>
+            <td>DH, DL, FZ, SC, RP (Zenoh)</td>
+            <td>
+              Fica pelo efeito estável nos floods, no Fuzzing, no Scan e no
+              RoguePublisher do Zenoh (checagem no limpo com AUC 0,03, 0,01 e
+              0,00). A justificativa de B para o MitM caiu, porque no D1 a
+              separação some.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>bidirectional_max_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Maior intervalo entre chegadas de pacotes consecutivos nos dois
+              sentidos do fluxo, em ms (resolução de 1 ms).
+            </td>
+            <td>XRCE DH,DL,FZ,SC. Zenoh DH,DL,FZ,SC,RP (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_min_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Menor intervalo entre chegadas de pacotes consecutivos no sentido
+              src2dst (de quem mandou o primeiro pacote para o outro lado), em
+              ms (resolução de 1 ms).
+            </td>
+            <td>XRCE DH,DL,FZ,SC. Zenoh FZ,SC (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>src2dst_mean_piat_ms</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Média do intervalo entre chegadas de pacotes consecutivos no
+              sentido src2dst (de quem mandou o primeiro pacote para o outro
+              lado), em ms (resolução de 1 ms).
+            </td>
+            <td>DH, DL, FZ, SC, DF</td>
+            <td>
+              A e B concordam. Ritmo de envio do atacante, de 0 a 2,5 ms contra
+              97 a 3.000 ms no Benign (B). Resolução de 1 ms.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_stddev_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Desvio padrão do intervalo entre chegadas de pacotes consecutivos
+              no sentido src2dst (de quem mandou o primeiro pacote para o outro
+              lado), em ms (resolução de 1 ms).
+            </td>
+            <td>XRCE DH,DL,FZ,SC. Zenoh DH,DL,FZ,SC,RP (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_max_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Maior intervalo entre chegadas de pacotes consecutivos no sentido
+              src2dst (de quem mandou o primeiro pacote para o outro lado), em
+              ms (resolução de 1 ms).
+            </td>
+            <td>XRCE DH,DL,FZ,SC. Zenoh DH,DL,FZ,SC,RP (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_min_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Menor intervalo entre chegadas de pacotes consecutivos no sentido
+              dst2src (resposta, do lado que recebeu o primeiro pacote), em ms
+              (resolução de 1 ms).
+            </td>
+            <td>Zenoh DH,DL,FZ,SC,MM (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_mean_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Média do intervalo entre chegadas de pacotes consecutivos no
+              sentido dst2src (resposta, do lado que recebeu o primeiro pacote),
+              em ms (resolução de 1 ms).
+            </td>
+            <td>Zenoh DH,DL,FZ,SC,DF,RP (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_stddev_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Desvio padrão do intervalo entre chegadas de pacotes consecutivos
+              no sentido dst2src (resposta, do lado que recebeu o primeiro
+              pacote), em ms (resolução de 1 ms).
+            </td>
+            <td>XRCE MM. Zenoh DH,DL,FZ,SC,DF,RP (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_max_piat_ms</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Maior intervalo entre chegadas de pacotes consecutivos no sentido
+              dst2src (resposta, do lado que recebeu o primeiro pacote), em ms
+              (resolução de 1 ms).
+            </td>
+            <td>XRCE MM. Zenoh DH,DL,FZ,SC,DF,RP (estável em A)</td>
+            <td>
+              A marca destaque com ressalva, porque o jitter do Wi-Fi do D1 muda
+              os valores absolutos. B não as lista. Repetem o ritmo que os dois
+              representantes do núcleo já medem.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>bidirectional_syn_packets</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Número de pacotes TCP com a flag SYN ligada nos dois sentidos do
+              fluxo (0 em fluxos UDP e ICMP).
+            </td>
+            <td>DH, DL, SC, FZ (só Zenoh)</td>
+            <td>
+              A e B concordam. SYN flood e conexão do nmap. Só no modelo Zenoh,
+              porque no XRCE limpo vale 0 em todos os fluxos (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>bidirectional_cwr_packets</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número de pacotes TCP com a flag CWR ligada nos dois sentidos do
+              fluxo (0 em fluxos UDP e ICMP).
+            </td>
+            <td>nenhum</td>
+            <td>
+              Constante (0) nos 12 arquivos, nas duas variantes (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>bidirectional_ece_packets</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número de pacotes TCP com a flag ECE ligada nos dois sentidos do
+              fluxo (0 em fluxos UDP e ICMP).
+            </td>
+            <td>nenhum</td>
+            <td>
+              Constante (0) nos 12 arquivos, nas duas variantes (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>bidirectional_urg_packets</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número de pacotes TCP com a flag URG ligada nos dois sentidos do
+              fluxo (0 em fluxos UDP e ICMP).
+            </td>
+            <td>nenhum</td>
+            <td>
+              Constante (0) nos 12 arquivos, nas duas variantes (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>bidirectional_ack_packets</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Número de pacotes TCP com a flag ACK ligada nos dois sentidos do
+              fluxo (0 em fluxos UDP e ICMP).
+            </td>
+            <td>DH, DL, FZ, SC, DF (só Zenoh)</td>
+            <td>
+              A e B concordam. Sessão real tem cerca de 2.400 ACK e o ataque de
+              0 a 13 (B). Só no modelo Zenoh.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>bidirectional_psh_packets</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Número de pacotes TCP com a flag PSH ligada nos dois sentidos do
+              fluxo (0 em fluxos UDP e ICMP).
+            </td>
+            <td>DH, DL, FZ, DF (só Zenoh)</td>
+            <td>
+              A e B concordam. Marca a entrega de dados de aplicação. Separa
+              Fuzzing (tem PSH) de DoS (sem PSH). Só no modelo Zenoh.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-nucleo" data-nivel="nucleo">
+            <td><code>bidirectional_rst_packets</code></td>
+            <td><span class="pill nucleo">Núcleo</span></td>
+            <td>
+              Número de pacotes TCP com a flag RST ligada nos dois sentidos do
+              fluxo (0 em fluxos UDP e ICMP).
+            </td>
+            <td>DH, DL, SC, FZ (só Zenoh)</td>
+            <td>
+              A e B concordam. O alvo rejeita a conexão. Só no modelo Zenoh.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-discussao" data-nivel="discussao">
+            <td><code>bidirectional_fin_packets</code></td>
+            <td><span class="pill discussao">Em discussão</span></td>
+            <td>
+              Número de pacotes TCP com a flag FIN ligada nos dois sentidos do
+              fluxo (0 em fluxos UDP e ICMP).
+            </td>
+            <td>FZ (só Zenoh)</td>
+            <td>
+              Achado só de A, confirmado no limpo. Quase todo fluxo de Fuzzing
+              tem FIN e o Benign quase nunca tem. Falta saber se acrescenta algo
+              a SYN, RST e PSH, e se vem do jeito do fuzzer abrir uma conexão
+              por caso de teste.
+            </td>
+            <td>medida e incerta</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_syn_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag SYN ligada no sentido src2dst (de
+              quem mandou o primeiro pacote para o outro lado) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>XRCE SC. Zenoh DH,DL,FZ,SC (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>src2dst_cwr_packets</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número de pacotes TCP com a flag CWR ligada no sentido src2dst (de
+              quem mandou o primeiro pacote para o outro lado) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>nenhum</td>
+            <td>
+              Constante (0) nos 12 arquivos, nas duas variantes (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>src2dst_ece_packets</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número de pacotes TCP com a flag ECE ligada no sentido src2dst (de
+              quem mandou o primeiro pacote para o outro lado) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>nenhum</td>
+            <td>
+              Constante (0) nos 12 arquivos, nas duas variantes (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>src2dst_urg_packets</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número de pacotes TCP com a flag URG ligada no sentido src2dst (de
+              quem mandou o primeiro pacote para o outro lado) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>nenhum</td>
+            <td>
+              Constante (0) nos 12 arquivos, nas duas variantes (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_ack_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag ACK ligada no sentido src2dst (de
+              quem mandou o primeiro pacote para o outro lado) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>Zenoh DH,DL,FZ,SC,DF (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_psh_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag PSH ligada no sentido src2dst (de
+              quem mandou o primeiro pacote para o outro lado) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>Zenoh DH,DL,FZ,SC,DF (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_rst_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag RST ligada no sentido src2dst (de
+              quem mandou o primeiro pacote para o outro lado) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>Zenoh DH,DL,FZ (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>src2dst_fin_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag FIN ligada no sentido src2dst (de
+              quem mandou o primeiro pacote para o outro lado) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>Zenoh FZ (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_syn_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag SYN ligada no sentido dst2src
+              (resposta, do lado que recebeu o primeiro pacote) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>Zenoh DH,DL,FZ (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>dst2src_cwr_packets</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número de pacotes TCP com a flag CWR ligada no sentido dst2src
+              (resposta, do lado que recebeu o primeiro pacote) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>nenhum</td>
+            <td>
+              Constante (0) nos 12 arquivos, nas duas variantes (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>dst2src_ece_packets</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número de pacotes TCP com a flag ECE ligada no sentido dst2src
+              (resposta, do lado que recebeu o primeiro pacote) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>nenhum</td>
+            <td>
+              Constante (0) nos 12 arquivos, nas duas variantes (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>dst2src_urg_packets</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Número de pacotes TCP com a flag URG ligada no sentido dst2src
+              (resposta, do lado que recebeu o primeiro pacote) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>nenhum</td>
+            <td>
+              Constante (0) nos 12 arquivos, nas duas variantes (checagem).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_ack_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag ACK ligada no sentido dst2src
+              (resposta, do lado que recebeu o primeiro pacote) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>XRCE SC. Zenoh DH,DL,FZ,SC,DF (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_psh_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag PSH ligada no sentido dst2src
+              (resposta, do lado que recebeu o primeiro pacote) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>Zenoh DH,DL,FZ,SC,DF (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_rst_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag RST ligada no sentido dst2src
+              (resposta, do lado que recebeu o primeiro pacote) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>XRCE SC. Zenoh SC (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-teste" data-nivel="teste">
+            <td><code>dst2src_fin_packets</code></td>
+            <td><span class="pill teste">Teste com e sem</span></td>
+            <td>
+              Número de pacotes TCP com a flag FIN ligada no sentido dst2src
+              (resposta, do lado que recebeu o primeiro pacote) (0 em fluxos UDP
+              e ICMP).
+            </td>
+            <td>Zenoh FZ (estável em A)</td>
+            <td>
+              Versões por sentido das flags do núcleo. Só no modelo Zenoh,
+              porque são constantes no XRCE limpo (checagem).
+            </td>
+            <td>inferência</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>application_name</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Nome da aplicação que o nDPI atribuiu ao fluxo.</td>
+            <td>XRCE DH, DL, FZ, SC, DF (pelo rótulo do nDPI)</td>
+            <td>
+              A marca destaque e suspeita, B tira. A separação no XRCE vem de o
+              nDPI rotular o Benign como RTP, e no Zenoh quase tudo sai Unknown
+              (A).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>application_category_name</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Categoria da aplicação que o nDPI atribuiu ao fluxo.</td>
+            <td>XRCE DH, DL, FZ, SC, DF (pelo rótulo do nDPI)</td>
+            <td>
+              A marca destaque e suspeita, B tira. A separação no XRCE vem de o
+              nDPI rotular o Benign como RTP, e no Zenoh quase tudo sai Unknown
+              (A).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>application_is_guessed</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              1 se o nDPI adivinhou a aplicação (por porta ou heurística) em vez
+              de reconhecer o conteúdo, 0 caso contrário.
+            </td>
+            <td>nenhum</td>
+            <td>
+              Sem separação estável em A. B tira junto com o resto do nDPI.
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>application_confidence</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Nível de confiança do nDPI na aplicação (código inteiro do enum
+              ndpi_confidence_t).
+            </td>
+            <td>XRCE DH, DL, FZ, SC, DF (pelo rótulo do nDPI)</td>
+            <td>
+              A marca destaque e suspeita, B tira. A separação no XRCE vem de o
+              nDPI rotular o Benign como RTP, e no Zenoh quase tudo sai Unknown
+              (A).
+            </td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>Protocol</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Protocolo IoT do arquivo (XRCE-DDS ou Zenoh).</td>
+            <td>nenhum</td>
+            <td>Metadado constante dentro de cada arquivo.</td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>Attack_Type</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Classe do fluxo (Benign ou um dos 7 ataques com fluxo IP).</td>
+            <td>é o alvo</td>
+            <td>Rótulo.</td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>Label</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Rótulo binário (Normal ou Attack).</td>
+            <td>é o alvo</td>
+            <td>Rótulo.</td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>Scenario</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>Cenário de origem (D1, D2 ou D3).</td>
+            <td>nenhum</td>
+            <td>Metadado constante dentro de cada arquivo.</td>
+            <td>medida</td>
+          </tr>
+          <tr class="n-fora" data-nivel="fora">
+            <td><code>fatia</code></td>
+            <td><span class="pill fora">Fora</span></td>
+            <td>
+              Fatia de 3 h (1 a 12) da emulação que gerou o fluxo. Só existe no
+              D2 e no D3.
+            </td>
+            <td>nenhum</td>
+            <td>Metadado constante dentro de cada arquivo.</td>
+            <td>medida</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Concordâncias</h2>
+      <ul>
+        <li>
+          <b>Núcleo comum.</b> <code>bidirectional_packets</code>,
+          <code>bidirectional_bytes</code>,
+          <code>bidirectional_duration_ms</code>, <code>dst2src_packets</code>,
+          <code>src2dst_mean_piat_ms</code> e
+          <code>src2dst_stddev_ps</code> aparecem no núcleo de B e com marca
+          destaque em A, com os mesmos ataques.
+        </li>
+        <li>
+          <b>Flags no Zenoh.</b> SYN, RST, ACK e PSH separam DoS, Scan e Fuzzing
+          nos três cenários (A, B). No <code>limpo</code>, 100% dos fluxos de
+          DoS têm SYN, ACK e RST, e o Benign do D2 e do D3 tem zero SYN
+          (checagem).
+        </li>
+        <li>
+          <b>Tamanho de pacote é do ambiente.</b> Os dois veem o padding
+          Ethernet de 60 B no D1 e os +12 B do timestamp TCP no Zenoh emulado. A
+          mede <code>bidirectional_min_ps</code> contra DH no Zenoh com AUC 1,00
+          no D1 e 0,00 no D2 e no D3. B mede <code>src2dst_min_ps</code> no DoS
+          Zenoh com escore 0,07 no D1 e 1,00 no D2.
+        </li>
+        <li>
+          <b>Benign XRCE é quase todo descoberta.</b> A diz 62% da amostra e 79%
+          no D1. Na checagem, fluxos Benign XRCE sem resposta são 11.981 de
+          15.159 no D1, 4.205 de 7.385 no D2 e 109.605 de 217.545 no D3.
+        </li>
+        <li>
+          <b>Identificadores e timestamps saem.</b> IPs, MACs, OUIs, portas,
+          <code>id</code> e os seis <code>*_seen_ms</code> ficam fora nos dois.
+        </li>
+        <li>
+          <b>Medida univariada.</b> Os dois avisam que a AUC de uma coluna
+          sozinha ignora combinações e redundância.
+        </li>
+      </ul>
+
+      <h2>Divergências e como foram resolvidas</h2>
+
+      <div class="ex f1">
+        <div class="head">
+          <span class="tag f1">Resolvida com checagem</span>
+          <h2><code>protocol</code></h2>
+          <blockquote>
+            A marca destaque (separa SC e MM no XRCE, DF e MM no Zenoh). B tira
+            do modelo por ser "constante dentro de cada protocolo".
+          </blockquote>
+        </div>
+        <details>
+          <summary>Ver causa e resolução</summary>
+          <div class="body">
+            <div class="why">
+              <b>Causa provável.</b> Variante de dados. No
+              <code>sem-ruido</code> entram o Scan TCP e o ICMP do MitM, que não
+              existem no <code>limpo</code>. A afirmação de B vale para o XRCE e
+              falha no Zenoh.
+            </div>
+            <div class="read">
+              <div><b>XRCE limpo</b> 100% UDP em todas as classes, D1 a D3</div>
+              <div>
+                <b>Zenoh limpo</b> Benign 100% TCP, DF 100% UDP (197, 142 e 138
+                fluxos)
+              </div>
+              <div><b>Zenoh limpo, SC</b> misto, 275 TCP e 276 UDP no D1</div>
+              <div>
+                <b>sem-ruido</b> MM XRCE com 61 de 119 fluxos ICMP no D1 e 120
+                de 180 no D2 e no D3
+              </div>
+            </div>
+            <div class="ans">Vai para "em discussão".</div>
+            <div class="say">
+              <b>Lendo o resultado:</b> no Zenoh, o Benign do testbed tem zero
+              fluxo UDP, então "é UDP" já denuncia o DiscoveryFlood. Isso só
+              vale num Zenoh real se os nós benignos também deixarem o scouting
+              UDP desligado.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="ex f1">
+        <div class="head">
+          <span class="tag f1">Resolvida com checagem</span>
+          <h2>Flags TCP no XRCE</h2>
+          <blockquote>
+            A acha SYN, RST e ACK estáveis contra o Scan no XRCE. B diz que as
+            24 flags valem zero no XRCE e saem do modelo.
+          </blockquote>
+        </div>
+        <details>
+          <summary>Ver causa e resolução</summary>
+          <div class="body">
+            <div class="why">
+              <b>Causa provável.</b> Variante. O Scan do
+              <code>sem-ruido</code> varre portas TCP fora do serviço, e o
+              <code>limpo</code> guarda só UDP 8888 e multicast no XRCE.
+            </div>
+            <div class="read">
+              <div>
+                <b>XRCE limpo</b> as 24 flags são constantes (0) em D1, D2 e D3
+              </div>
+              <div>
+                <b>XRCE sem-ruido D1</b> 2.220.911 fluxos de Scan TCP com SYN,
+                ACK e RST
+              </div>
+            </div>
+            <div class="ans">
+              B está certo para o modelo XRCE. As flags ficam só no modelo
+              Zenoh.
+            </div>
+            <div class="say">
+              <b>Lendo o resultado:</b> no <code>sem-ruido</code>, as flags do
+              XRCE repetem a informação "o Scan é TCP", que
+              <code>protocol</code> já carrega.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="ex f1">
+        <div class="head">
+          <span class="tag f1">Resolvida com checagem</span>
+          <h2>
+            <code>bidirectional_stddev_piat_ms</code> no RoguePublisher e no
+            MitM
+          </h2>
+          <blockquote>
+            B põe a coluna no núcleo por causa de RP e MM, mas diz que nenhuma
+            coluna passou no critério nesses ataques. A acha RP estável no Zenoh
+            e MM estável no XRCE (sem-ruido).
+          </blockquote>
+        </div>
+        <details>
+          <summary>Ver causa e resolução</summary>
+          <div class="body">
+            <div class="why">
+              <b>Causa provável.</b> Critério de corte (A é mais permissivo) e
+              variante (o MM do <code>sem-ruido</code> é quase todo ICMP).
+            </div>
+            <h3>
+              AUC contra o Benign no <code>limpo</code> (checagem, classe
+              inteira)
+            </h3>
+            <table>
+              <tr>
+                <th>Ataque</th>
+                <th>D1</th>
+                <th>D2</th>
+                <th>D3</th>
+              </tr>
+              <tr>
+                <td>RP Zenoh</td>
+                <td class="c">0,034</td>
+                <td class="c">0,006</td>
+                <td class="c">0,000</td>
+              </tr>
+              <tr>
+                <td>RP XRCE</td>
+                <td class="c">0,487</td>
+                <td class="c">0,277</td>
+                <td class="c">0,182</td>
+              </tr>
+              <tr>
+                <td>MM Zenoh</td>
+                <td class="c">0,479</td>
+                <td class="c">0,022</td>
+                <td class="c">0,015</td>
+              </tr>
+              <tr>
+                <td>MM XRCE</td>
+                <td class="c">0,616</td>
+                <td class="c">0,973</td>
+                <td class="c">0,979</td>
+              </tr>
+            </table>
+            <div class="ans">
+              Fica no núcleo pelos floods, Fuzzing, Scan (A) e RP do Zenoh. A
+              justificativa para o MitM sai.
+            </div>
+            <div class="say">
+              <b>Lendo o resultado:</b> no MitM a coluna só separa no emulado,
+              que é o mesmo padrão que B descreve para o número de pacotes. No
+              RP do Zenoh o efeito se repete nos três cenários, mas a causa
+              (cadência do publicador falso) é hipótese de A.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="ex f1">
+        <div class="head">
+          <span class="tag f1">Resolvida com checagem</span>
+          <h2>O que as colunas de fluxo enxergam do MitM</h2>
+          <blockquote>
+            A acha o MitM separado por tamanho e intervalo. B diz que o MitM
+            Zenoh é invisível no D1 e quase perfeitamente separável no D2.
+          </blockquote>
+        </div>
+        <details>
+          <summary>Ver causa e resolução</summary>
+          <div class="body">
+            <div class="why">
+              <b>Causa provável.</b> Variante. No <code>sem-ruido</code> o MitM
+              soma o ICMP do desvio, e a mediana do MitM cai para 17 pacotes
+              (D1) e 10 (D2, D3) por fluxo (checagem). As medidas de A descrevem
+              esse ICMP, como A já avisa.
+            </div>
+            <h3>
+              <code>bidirectional_packets</code> no Zenoh
+              <code>limpo</code> (checagem)
+            </h3>
+            <table>
+              <tr>
+                <th>Cenário</th>
+                <th>Mediana MM</th>
+                <th>Mediana Benign</th>
+                <th>AUC</th>
+              </tr>
+              <tr>
+                <td>D1</td>
+                <td class="c">2.386,5</td>
+                <td class="c">2.381</td>
+                <td class="c">0,554</td>
+              </tr>
+              <tr>
+                <td>D2</td>
+                <td class="c">3.909</td>
+                <td class="c">2.480</td>
+                <td class="c">0,991</td>
+              </tr>
+              <tr>
+                <td>D3</td>
+                <td class="c">3.871</td>
+                <td class="c">2.478</td>
+                <td class="c">0,997</td>
+              </tr>
+            </table>
+            <div class="ans">
+              Os números de B se confirmam. O MitM segue sem coluna própria no
+              núcleo.
+            </div>
+            <div class="say">
+              <b>Lendo o resultado:</b> um modelo treinado no Docker aprenderia
+              um sinal de MitM que o testbed físico não produz. A causa
+              (duplicação na bridge ou retransmissão) segue sem verificação no
+              pcap.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="ex f2">
+        <div class="head">
+          <span class="tag f2">Achado só de A, confirmado</span>
+          <h2><code>bidirectional_fin_packets</code> no Fuzzing do Zenoh</h2>
+          <blockquote>
+            A mede AUC 1,00 nos três cenários. B deixa a coluna sem menção.
+          </blockquote>
+        </div>
+        <details>
+          <summary>Ver causa e resolução</summary>
+          <div class="body">
+            <div class="why">
+              <b>Causa provável.</b> Escolha de representantes. B ficou com
+              quatro flags e o FIN não entrou.
+            </div>
+            <div class="read">
+              <div>
+                <b>FZ com FIN</b> 25.281 de 25.287 (D1), 26.834 de 26.834 (D2),
+                26.320 de 26.320 (D3)
+              </div>
+              <div><b>Benign com FIN</b> 3 de 3.429 (D1), 0 no D2 e no D3</div>
+              <div><b>RP com FIN</b> 60 de 120 nos três cenários</div>
+            </div>
+            <div class="ans">Vai para "em discussão".</div>
+            <div class="say">
+              <b>Lendo o resultado:</b> o Fuzzing já tem SYN, RST e PSH em quase
+              todo fluxo, então o FIN pode só repetir o que essas três dizem. O
+              efeito também pode ser marca do fuzzer, que abriria uma conexão
+              por caso de teste.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="ex f3">
+        <div class="head">
+          <span class="tag f3">Resolvida por critério</span>
+          <h2>
+            <code>expiration_id</code>, nDPI, <code>dst_port</code> e colunas
+            por sentido
+          </h2>
+          <blockquote>
+            A marca destaque em todas. B tira <code>expiration_id</code> para
+            ablação, tira nDPI e porta crua, e usa um representante por grupo.
+          </blockquote>
+        </div>
+        <details>
+          <summary>Ver causa e resolução</summary>
+          <div class="body">
+            <div class="why">
+              <b>Causa provável.</b> Método. A mede todas as colunas e marca a
+              fragilidade como "suspeita". B corta antes da medida o que depende
+              do extrator ou do testbed.
+            </div>
+            <ul>
+              <li>
+                <code>expiration_id</code>. Os dois dizem que depende dos
+                timeouts de 15 s e 120 s. No XRCE <code>limpo</code> do D1, 100%
+                do DoS termina por inatividade e 10.869 de 15.159 fluxos Benign
+                terminam pelo limite (checagem). Fica em teste com e sem.
+              </li>
+              <li>
+                <code>application_*</code>. A própria A mostra que a separação
+                vem de o nDPI chamar o XRCE de RTP, e que no Zenoh quase tudo
+                sai Unknown. Fica fora.
+              </li>
+              <li>
+                <code>dst_port</code>. Separa o Scan, mas a porta muda entre
+                implantações. Fica fora. O papel da porta (serviço, descoberta,
+                efêmera) seria uma coluna nova.
+              </li>
+              <li>
+                <code>src2dst_*</code> e <code>dst2src_*</code> de pacotes,
+                bytes e duração. Ficam em teste com e sem, para medir se ajudam
+                além do representante bidirecional.
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="ex f3">
+        <div class="head">
+          <span class="tag f3">Confirmações de B</span>
+          <h2>Contagens do D3 e duração do RoguePublisher</h2>
+          <blockquote>
+            B (v2) diz que todas as classes têm pelo menos 55 fluxos e que o RP
+            faz 2 fluxos de cerca de 60 s por janela.
+          </blockquote>
+        </div>
+        <details>
+          <summary>Ver checagem</summary>
+          <div class="body">
+            <table>
+              <tr>
+                <th>Classe no D3</th>
+                <th>XRCE limpo</th>
+                <th>XRCE sem-ruido</th>
+                <th>Zenoh limpo</th>
+                <th>Zenoh sem-ruido</th>
+              </tr>
+              <tr>
+                <td>DiscoveryFlood</td>
+                <td class="c">73</td>
+                <td class="c">73</td>
+                <td class="c">138</td>
+                <td class="c">138</td>
+              </tr>
+              <tr>
+                <td>RoguePublisher</td>
+                <td class="c">120</td>
+                <td class="c">120</td>
+                <td class="c">120</td>
+                <td class="c">120</td>
+              </tr>
+              <tr>
+                <td>MitM</td>
+                <td class="c">60</td>
+                <td class="c">180</td>
+                <td class="c">56</td>
+                <td class="c">176</td>
+              </tr>
+            </table>
+            <p>
+              A menor classe da v2 é o MitM Zenoh do D2 no <code>limpo</code>,
+              com 55 fluxos. A duração mediana do RP fica entre 60.008 e 60.170
+              ms nos seis arquivos <code>limpo</code>, e no XRCE do D1 metade
+              dos 120 fluxos termina por inatividade e metade pelo limite de 120
+              s (checagem). O número de fluxos por janela ficou sem checagem.
+            </p>
+            <div class="ans">
+              As contagens e a duração batem com B (v2) e com o LEIA-ME.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <h2>Achados exclusivos</h2>
+      <div class="card">
+        <table class="wide">
+          <tr>
+            <th>Só em A</th>
+            <th>Só em B</th>
+          </tr>
+          <tr>
+            <td>
+              <ul>
+                <li>
+                  FIN separa o Fuzzing do Zenoh (confirmado no
+                  <code>limpo</code>).
+                </li>
+                <li>
+                  Intervalos separam o RP do Zenoh (confirmado no
+                  <code>limpo</code>).
+                </li>
+                <li>
+                  ACK e PSH separam o DF do Zenoh porque o DF é UDP e o Benign é
+                  TCP.
+                </li>
+                <li>
+                  <code>src_port</code> separa DH e DL pela faixa de portas do
+                  hping3.
+                </li>
+                <li>
+                  <code>dst2src_first_seen_ms</code> vale 0 sem resposta e vira
+                  um indicador escondido de "houve resposta".
+                </li>
+                <li>
+                  63% do MitM do <code>sem-ruido</code> é ICMP (A, amostra).
+                </li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li>
+                  MitM Zenoh invisível no D1 e separável no D2 (confirmado).
+                </li>
+                <li>
+                  Spearman do ranking entre cenários e o alerta de que o "top-10
+                  igual" vem do DoS saturado.
+                </li>
+                <li>
+                  D3 roda o software do D2, então só mostra estabilidade sob
+                  escala.
+                </li>
+                <li>
+                  Duração do RP vem da janela da campanha (mediana confirmada).
+                </li>
+                <li>
+                  Lista do que pode e do que não pode ser afirmado no artigo.
+                </li>
+                <li>
+                  DoS-Heavy e DoS-Light só diferem na taxa
+                  (<code>CONTEXTO-AGENTES.md</code>, sem checagem aqui).
+                </li>
+              </ul>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>Todas as checagens feitas nos dados</h2>
+      <p>
+        Leitura direta dos 12 CSVs (<code>limpo</code> e <code>sem-ruido</code>,
+        D1 a D3, XRCE e Zenoh) de dentro dos zips
+        <code>datasets/v2/*_v2.zip</code>, arquivo inteiro, sem extrair. As AUCs
+        usam a classe inteira contra o Benign inteiro. A checagem só lê e conta,
+        sem treinar modelo.
+      </p>
+      <div class="card">
+        <table class="wide">
+          <tr>
+            <th>Pergunta</th>
+            <th>Resultado</th>
+          </tr>
+          <tr>
+            <td>Contagem por classe bate com o LEIA-ME?</td>
+            <td>
+              Sim nos 12 arquivos, com o Benign já sem os fluxos rerrotulados
+              para MitM (ex.: D1 XRCE 15.159).
+            </td>
+          </tr>
+          <tr>
+            <td>Valores de <code>protocol</code> por classe</td>
+            <td>
+              XRCE <code>limpo</code> só UDP. Zenoh <code>limpo</code> com
+              Benign TCP e DF UDP. <code>sem-ruido</code> com Scan TCP, MitM e
+              parte do Fuzzing em ICMP.
+            </td>
+          </tr>
+          <tr>
+            <td>Colunas constantes nos 12 arquivos</td>
+            <td><code>ip_version</code> e as 9 colunas de CWR, ECE e URG.</td>
+          </tr>
+          <tr>
+            <td>Colunas constantes no XRCE <code>limpo</code></td>
+            <td>as 24 flags e <code>protocol</code>, em D1, D2 e D3.</td>
+          </tr>
+          <tr>
+            <td>Benign XRCE sem resposta</td>
+            <td>79% (D1), 57% (D2), 50% (D3).</td>
+          </tr>
+          <tr>
+            <td>MitM Zenoh no <code>limpo</code></td>
+            <td>
+              mediana de pacotes igual ao Benign no D1 e 1,6 vez maior no D2 e
+              no D3.
+            </td>
+          </tr>
+          <tr>
+            <td>FIN no Fuzzing do Zenoh</td>
+            <td>
+              presente em quase todo fluxo de FZ e em 3 fluxos Benign no total.
+            </td>
+          </tr>
+          <tr>
+            <td>RP e DF no D3</td>
+            <td>120 RP e 73 ou 138 DF nas duas variantes.</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>O que ainda precisa ser verificado</h2>
+      <p>
+        Os nomes na coluna "quem" seguem a divisão de tarefas do doc B quando
+        ela existe. Nos outros casos são sugestões para o grupo decidir.
+      </p>
+      <div class="card">
+        <table class="wide">
+          <tr>
+            <th>Pendência</th>
+            <th>O que decide</th>
+            <th>Quem</th>
+          </tr>
+          <tr>
+            <td>MitM Zenoh separável só no emulado</td>
+            <td>pcap do D2 mostra pacotes duplicados ou retransmissões?</td>
+            <td>Douglas (doc B)</td>
+          </tr>
+          <tr>
+            <td>
+              RoguePublisher com 2 fluxos por janela e intervalos regulares no
+              Zenoh
+            </td>
+            <td>
+              contagem de fluxos por janela e cadência do script do publicador
+              falso
+            </td>
+            <td>Douglas (doc B), cadência sugerida</td>
+          </tr>
+          <tr>
+            <td><code>protocol</code> no Zenoh</td>
+            <td>
+              os nós benignos usam scouting UDP fora do testbed? Se usam, a
+              coluna perde valor
+            </td>
+            <td>Douglas, que conhece a configuração dos nós (sugestão)</td>
+          </tr>
+          <tr>
+            <td><code>bidirectional_fin_packets</code></td>
+            <td>
+              código do fuzzer (uma conexão por caso de teste?) e treino com e
+              sem a coluna
+            </td>
+            <td>Douglas e Kimberly (sugestão)</td>
+          </tr>
+          <tr>
+            <td>Grupo "teste com e sem"</td>
+            <td>F1 e PR-AUC de D1 → D2 e D2 → D1 com e sem cada grupo</td>
+            <td>Kimberly (doc B)</td>
+          </tr>
+          <tr>
+            <td>Benign XRCE misturado com descoberta</td>
+            <td>separar telemetria e anúncio do Agent e refazer as medidas</td>
+            <td>Gustavo (doc B)</td>
+          </tr>
+          <tr>
+            <td>Spearman do XRCE no doc v2</td>
+            <td>trocar "≥ 0,95" pelos valores sem as flags constantes</td>
+            <td>Douglas</td>
+          </tr>
+          <tr>
+            <td>Medida univariada</td>
+            <td>
+              redundância entre colunas do núcleo (ex.:
+              <code>bidirectional_packets</code> e
+              <code>bidirectional_bytes</code>) num teste multivariado
+            </td>
+            <td>Amanda, junto do ranking por ataque (sugestão)</td>
+          </tr>
+        </table>
+      </div>
+
+      <footer>
+        <p>
+          <b>Relatório A.</b>
+          <code>xai/analise/features-analise-independente.md</code>
+          (25/11/2026), dados em
+          <code>xai/analise/features-analise-independente.csv</code>, script
+          <code>xai/scripts/features_independente.py</code>.
+        </p>
+        <p>
+          <b>Relatório B.</b> Google Doc "Features do dataset D1/D2/D3: quais
+          usar e por quê (v2)", Douglas Fideles, 24/11/2026, id
+          <code>1_zcrxzbqXzQTKN15pj5yBrKCf2cgOdVgITbXxs3FP_Y</code>. Comparado
+          com "[ANTIGO - D3 de 3 h] Features do dataset D1/D2/D3: quais usar e
+          por quê", 23/11/2026, id
+          <code>16vUtp4AHA7jTgv5vrG1ugumzOPequkU3ztvNTeFmFww</code>. Contexto em
+          <code>CONTEXTO-AGENTES.md</code> (Drive, 24/11/2026). Pasta
+          <code>1o1L13FosWLls3nlxm-EtSV1xPNw5MQBk</code>.
+        </p>
+        <p>
+          <b>Dados.</b> <code>datasets/v2/limpo_D{1,2,3}_v2.zip</code> e
+          <code>datasets/v2/sem-ruido_D{1,2,3}_v2.zip</code>, com
+          <code>datasets/v2/LEIA-ME.md</code> e
+          <code>datasets/v2/CHANGELOG.md</code>.
+        </p>
+        <p>
+          <b>O que foi recalculado.</b> Contagens por classe,
+          <code>protocol</code> por classe, colunas constantes, presença de
+          flags por classe, fluxos Benign sem resposta, medianas e AUCs de RP,
+          DF e MM contra o Benign para quatro colunas, nas duas variantes. Os
+          números de escore, Spearman e top-10 de B vêm do doc e não foram
+          refeitos.
+        </p>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var rotulos = [
+          "Coluna",
+          "Nível",
+          "Significado",
+          "Ataques ligados",
+          "Justificativa",
+          "Evidência",
+        ];
+        var linhas = document.querySelectorAll(".lista tbody tr");
+        linhas.forEach(function (tr) {
+          tr.querySelectorAll("td").forEach(function (td, i) {
+            td.setAttribute("data-r", rotulos[i]);
+          });
+        });
+        var botoes = document.querySelectorAll(".filtros button");
+        botoes.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var f = b.getAttribute("data-f");
+            botoes.forEach(function (x) {
+              x.setAttribute("aria-pressed", x === b ? "true" : "false");
+            });
+            linhas.forEach(function (tr) {
+              tr.hidden = f !== "todos" && tr.getAttribute("data-nivel") !== f;
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

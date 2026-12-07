@@ -1,0 +1,4595 @@
+<!doctype html>
+<!-- Guia do grupo XAIID e TRAP-IoT, atualizado em 06/12/2026: cenário, datasets (D1, D1-r2, D2-wifi v4, D3-wifi), resultados consolidados do Douglas (transferência, controles, SHAP por classe) e o estudo de SHAP da Amanda com modelo de brinquedo interativo. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>D1, D2 e D3 | Guia do grupo</title>
+    <style>
+      :root {
+        --ink: #1f2433;
+        --muted: #5f6675;
+        --paper: #fffdf7;
+        --line: #1f2433;
+        --coral: #ff6b57;
+        --coral-bg: #ffe3dd;
+        --sun: #ffc531;
+        --sun-bg: #fff3c7;
+        --teal: #15a39a;
+        --teal-bg: #d4f3ef;
+        --grape: #7b4fd6;
+        --grape-bg: #e9dffb;
+        --sky: #2f80ed;
+        --sky-bg: #dbe9ff;
+        --leaf: #2e9e4f;
+        --leaf-bg: #dcf5e3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          17px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 28px 18px 80px;
+      }
+      header {
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 22px 24px;
+        background: #fff;
+        box-shadow: 6px 6px 0 var(--teal);
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin: 0 0 8px;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+        margin: 40px 0 12px;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: 1.1rem;
+        margin: 18px 0 6px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 10px;
+        margin: 0 6px 8px 0;
+        background: #fff;
+      }
+      .tag.f1 {
+        background: var(--sky-bg);
+      }
+      .tag.f2 {
+        background: var(--teal-bg);
+      }
+      .tag.f3 {
+        background: var(--grape-bg);
+      }
+      .card {
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        background: #fff;
+        margin: 14px 0;
+        overflow-x: auto;
+      }
+      .card.sun {
+        background: var(--sun-bg);
+      }
+      .calc {
+        font-family: Georgia, serif;
+        font-size: 1.1rem;
+        line-height: 1.3;
+        background: var(--paper);
+        border: 2px dashed var(--line);
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin: 6px 0;
+        overflow-x: auto;
+      }
+      .var {
+        font-family: Georgia, serif;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 10px 0;
+        background: #fff;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        border: 2px solid var(--line);
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--sun-bg);
+      }
+      .pendente {
+        border: 2px dashed var(--line);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 12px 0;
+        background: #fff;
+        color: var(--muted);
+      }
+      .area-head {
+        border: 3px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 40px 0 16px;
+        box-shadow: 8px 8px 0 var(--line);
+      }
+      .area-head.f1 {
+        background: var(--sky-bg);
+        box-shadow: 8px 8px 0 var(--sky);
+      }
+      .area-head.f2 {
+        background: var(--teal-bg);
+        box-shadow: 8px 8px 0 var(--teal);
+      }
+      .area-head.f3 {
+        background: var(--grape-bg);
+        box-shadow: 8px 8px 0 var(--grape);
+      }
+      .area-head.f4 {
+        background: var(--sun-bg);
+        box-shadow: 8px 8px 0 var(--sun);
+      }
+      .area-head h2 {
+        margin: 0 0 6px;
+      }
+      .area-head .pergunta {
+        margin: 0;
+        font-weight: 700;
+      }
+      .titulo-areas {
+        margin-top: 56px;
+      }
+      .barra .abas {
+        flex-basis: 100%;
+        order: 3;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .barra .abas button {
+        flex: none;
+        padding: 4px 10px;
+      }
+      .area,
+      .titulo-areas {
+        scroll-margin-top: 190px;
+      }
+      .ex {
+        border: 3px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        margin: 26px 0;
+        overflow: hidden;
+      }
+      .ex.f1 {
+        box-shadow: 8px 8px 0 var(--sky);
+      }
+      .ex.f2 {
+        box-shadow: 8px 8px 0 var(--teal);
+      }
+      .ex.f3 {
+        box-shadow: 8px 8px 0 var(--grape);
+      }
+      .ex .head {
+        padding: 14px 18px;
+        border-bottom: 2px solid var(--line);
+      }
+      .ex.f1 .head {
+        background: var(--sky-bg);
+      }
+      .ex.f2 .head {
+        background: var(--teal-bg);
+      }
+      .ex.f3 .head {
+        background: var(--grape-bg);
+      }
+      .ex .head h2 {
+        margin: 0 0 6px;
+        font-size: 1.35rem;
+      }
+      .body {
+        padding: 14px 18px 18px;
+      }
+      .lista-features {
+        table-layout: fixed;
+      }
+      td.nomes {
+        width: 48%;
+        overflow-wrap: anywhere;
+      }
+      td.nomes code {
+        white-space: normal;
+      }
+      td.nomes {
+        font-size: 0.85rem;
+      }
+      details {
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        margin: 8px 0;
+        background: #fff;
+      }
+      summary {
+        cursor: pointer;
+        padding: 10px 14px;
+        font-weight: 800;
+        background: var(--sun-bg);
+        list-style: none;
+      }
+      summary::before {
+        content: "▸ ";
+      }
+      details[open] summary::before {
+        content: "▾ ";
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details > div {
+        padding: 10px 14px;
+      }
+      .why {
+        border: 2px solid var(--line);
+        border-left: 10px solid var(--sun);
+        background: var(--sun-bg);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 10px 0;
+      }
+      .ans {
+        border: 2px solid var(--line);
+        border-left: 10px solid var(--leaf);
+        background: var(--leaf-bg);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 12px 0 6px;
+        font-weight: 700;
+      }
+      .check {
+        border: 2px solid var(--line);
+        border-left: 10px solid var(--coral);
+        background: var(--coral-bg);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 8px 0;
+      }
+      .steps {
+        counter-reset: s;
+        padding: 0;
+        margin: 10px 0;
+        list-style: none;
+      }
+      .steps li {
+        counter-increment: s;
+        position: relative;
+        padding: 6px 0 6px 44px;
+        margin: 4px 0;
+      }
+      .steps li::before {
+        content: counter(s);
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 30px;
+        height: 30px;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: var(--sun);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* controles interativos */
+      .slider {
+        display: grid;
+        grid-template-columns: 1fr 70px;
+        gap: 4px 10px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      .slider label {
+        grid-column: 1 / -1;
+        font-weight: 700;
+      }
+      .slider input {
+        width: 100%;
+        accent-color: var(--sky);
+      }
+      .slider output {
+        font-family: Georgia, serif;
+        text-align: right;
+      }
+      .toggle {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .toggle button {
+        font: inherit;
+        font-weight: 800;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 14px;
+        background: #fff;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--line);
+      }
+      .toggle button[aria-pressed="true"] {
+        background: var(--sun);
+      }
+      body.resumo .det,
+      body:not(.resumo) .res {
+        display: none;
+      }
+      .barra {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        margin-bottom: 14px;
+        background: var(--paper);
+        border-bottom: 3px solid var(--line);
+      }
+      .barra .toggle {
+        margin: 0;
+      }
+      .busca {
+        position: relative;
+        flex: 1 1 140px;
+      }
+      .busca input {
+        width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+        padding: 6px 12px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 3px 3px 0 var(--line);
+      }
+      .busca-resultados {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        display: grid;
+        gap: 8px;
+        max-height: 60vh;
+        overflow-y: auto;
+      }
+      .definicao {
+        background: #fff;
+        border: 2px solid var(--line);
+        border-left: 8px solid var(--sun);
+        border-radius: 8px;
+        padding: 10px 14px;
+        box-shadow: 4px 4px 0 var(--sun);
+      }
+      .definicao b {
+        display: block;
+      }
+      .termo {
+        border-bottom: 2px dotted var(--sky);
+        cursor: help;
+      }
+      tspan.termo {
+        text-decoration: underline dotted var(--sky);
+        text-decoration-thickness: 2px;
+        cursor: help;
+      }
+      tspan.termo:hover {
+        fill: var(--sky);
+      }
+      .termo:hover,
+      .termo:focus {
+        background: var(--sky-bg);
+        outline: none;
+      }
+      .dica {
+        position: fixed;
+        z-index: 20;
+        max-width: min(320px, calc(100vw - 24px));
+        box-sizing: border-box;
+        pointer-events: none;
+      }
+      .bars {
+        display: grid;
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: minmax(120px, 210px) 1fr;
+        gap: 10px;
+        align-items: center;
+        font-size: 0.92rem;
+      }
+      .bar-name {
+        font-family: Georgia, serif;
+        overflow-wrap: anywhere;
+      }
+      .track {
+        position: relative;
+        height: 26px;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        background: var(--paper);
+        overflow: hidden;
+      }
+      .track.center::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        border-left: 2px dashed var(--line);
+      }
+      .fill {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        transition:
+          width 0.25s,
+          left 0.25s;
+      }
+      .fill.up {
+        background: var(--coral);
+      }
+      .fill.down {
+        background: var(--teal);
+      }
+      .num {
+        position: absolute;
+        right: 6px;
+        top: 0;
+        font-family: Georgia, serif;
+        font-weight: 700;
+        line-height: 22px;
+      }
+      .group .track {
+        height: 18px;
+        margin: 2px 0;
+      }
+      .group .num {
+        line-height: 14px;
+        font-size: 0.85rem;
+        background: #fff;
+        padding: 0 4px;
+      }
+      .fill.d1 {
+        background: var(--sky);
+      }
+      .fill.d2 {
+        background: var(--teal);
+      }
+      .fill.d3 {
+        background: var(--grape);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 0.9rem;
+      }
+      .legend span::before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--line);
+        margin-right: 6px;
+        vertical-align: -2px;
+        background: var(--c);
+      }
+      .ico {
+        display: block;
+        width: 64px;
+        max-height: 64px;
+        margin-bottom: 4px;
+      }
+      .verdict {
+        font-family: Georgia, serif;
+        font-size: 1.1rem;
+      }
+      .sumario ul {
+        margin: 6px 0 0;
+        padding-left: 20px;
+        columns: 2 240px;
+      }
+      .sumario a {
+        color: var(--ink);
+      }
+      h2[id] {
+        scroll-margin-top: 190px;
+      }
+      .barra > * {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .rolar {
+        overflow-x: auto;
+      }
+      tr.piso td {
+        background: var(--leaf-bg);
+      }
+      footer {
+        margin-top: 50px;
+        font-size: 0.85rem;
+        color: var(--muted);
+        border-top: 2px solid var(--line);
+        padding-top: 12px;
+      }
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 1.6rem;
+        }
+        .bar-row {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body class="resumo">
+    <div class="wrap">
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <defs>
+          <symbol id="ico-placa" viewBox="0 0 178 112">
+            <rect
+              x="1"
+              y="1"
+              width="160"
+              height="110"
+              rx="8"
+              stroke="#1f2433"
+              stroke-width="2"
+            />
+            <g fill="#fffdf7" stroke="#1f2433" stroke-width="1.5">
+              <circle cx="11" cy="11" r="4" />
+              <circle cx="11" cy="101" r="4" />
+              <circle cx="128" cy="11" r="4" />
+              <circle cx="128" cy="101" r="4" />
+            </g>
+            <rect x="22" y="4" width="98" height="14" rx="2" fill="#1f2433" />
+            <line
+              x1="25"
+              y1="8"
+              x2="118"
+              y2="8"
+              stroke="#f4c542"
+              stroke-width="3"
+              stroke-dasharray="3 2"
+            />
+            <line
+              x1="25"
+              y1="14"
+              x2="118"
+              y2="14"
+              stroke="#f4c542"
+              stroke-width="3"
+              stroke-dasharray="3 2"
+            />
+            <rect
+              x="34"
+              y="40"
+              width="38"
+              height="38"
+              rx="3"
+              fill="#c9ced6"
+              stroke="#1f2433"
+              stroke-width="1.5"
+            />
+            <text
+              x="53"
+              y="63"
+              font-size="10"
+              font-weight="800"
+              text-anchor="middle"
+              fill="#1f2433"
+            >
+              CPU
+            </text>
+            <rect x="82" y="44" width="22" height="30" rx="2" fill="#1f2433" />
+            <text x="93" y="62" font-size="7" text-anchor="middle" fill="#fff">
+              RAM
+            </text>
+            <g fill="#c9ced6" stroke="#1f2433" stroke-width="1.5">
+              <rect x="138" y="20" width="38" height="24" rx="2" />
+              <rect x="138" y="48" width="38" height="24" rx="2" />
+              <rect x="136" y="76" width="40" height="30" rx="2" />
+              <rect x="22" y="100" width="16" height="11" rx="2" />
+              <rect x="46" y="100" width="16" height="11" rx="2" />
+              <rect x="70" y="100" width="16" height="11" rx="2" />
+            </g>
+            <g fill="#1f2433">
+              <rect x="146" y="28" width="26" height="8" />
+              <rect x="146" y="56" width="26" height="8" />
+              <rect x="144" y="84" width="28" height="16" />
+            </g>
+          </symbol>
+          <symbol id="ico-esp32" viewBox="0 0 64 124">
+            <rect
+              x="4"
+              y="2"
+              width="56"
+              height="114"
+              rx="5"
+              fill="#2b3446"
+              stroke="#1f2433"
+              stroke-width="2"
+            />
+            <line
+              x1="10"
+              y1="30"
+              x2="10"
+              y2="110"
+              stroke="#f4c542"
+              stroke-width="4"
+              stroke-dasharray="3 3"
+            />
+            <line
+              x1="54"
+              y1="30"
+              x2="54"
+              y2="110"
+              stroke="#f4c542"
+              stroke-width="4"
+              stroke-dasharray="3 3"
+            />
+            <rect
+              x="15"
+              y="6"
+              width="34"
+              height="56"
+              rx="2"
+              fill="#2e7d4f"
+              stroke="#1f2433"
+              stroke-width="1.5"
+            />
+            <polyline
+              points="19,12 19,18 25,18 25,12 31,12 31,18 37,18 37,12 43,12 43,18"
+              fill="none"
+              stroke="#f4c542"
+              stroke-width="1.8"
+            />
+            <rect
+              x="17"
+              y="24"
+              width="30"
+              height="35"
+              rx="2"
+              fill="#d9dde3"
+              stroke="#1f2433"
+              stroke-width="1.5"
+            />
+            <text
+              x="32"
+              y="45"
+              font-size="7.5"
+              font-weight="800"
+              text-anchor="middle"
+              fill="#1f2433"
+            >
+              ESP32
+            </text>
+            <g fill="#1f2433" stroke="#c9ced6" stroke-width="1">
+              <rect x="15" y="90" width="10" height="10" rx="1" />
+              <rect x="39" y="90" width="10" height="10" rx="1" />
+            </g>
+            <rect
+              x="23"
+              y="110"
+              width="18"
+              height="13"
+              rx="2"
+              fill="#c9ced6"
+              stroke="#1f2433"
+              stroke-width="1.5"
+            />
+          </symbol>
+          <symbol id="ico-conteiner" viewBox="0 0 60 36">
+            <rect
+              x="1"
+              y="1"
+              width="58"
+              height="34"
+              rx="3"
+              stroke="#1f2433"
+              stroke-width="2"
+            />
+            <g stroke="#1f2433" stroke-width="1.3" opacity="0.55">
+              <line x1="11" y1="6" x2="11" y2="30" />
+              <line x1="19" y1="6" x2="19" y2="30" />
+              <line x1="27" y1="6" x2="27" y2="30" />
+              <line x1="35" y1="6" x2="35" y2="30" />
+              <line x1="43" y1="6" x2="43" y2="30" />
+              <line x1="51" y1="6" x2="51" y2="30" />
+            </g>
+          </symbol>
+          <symbol id="ico-wifi" viewBox="0 0 30 24">
+            <g
+              fill="none"
+              stroke="#1f2433"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            >
+              <path d="M3 9 Q15 -1 27 9" />
+              <path d="M8 14 Q15 8 22 14" />
+            </g>
+            <circle cx="15" cy="19" r="2.6" fill="#1f2433" />
+          </symbol>
+          <marker
+            id="seta"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path d="M0 0 L10 5 L0 10 z" fill="#1f2433" />
+          </marker>
+          <marker
+            id="seta-ataque"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path d="M0 0 L10 5 L0 10 z" fill="#ff6b57" />
+          </marker>
+        </defs>
+      </svg>
+      <nav class="barra" aria-label="Menu da página">
+        <div class="toggle" role="group" aria-label="Nível de detalhe">
+          <button type="button" data-modo="resumo" aria-pressed="true">
+            Resumo
+          </button>
+          <button type="button" data-modo="completo" aria-pressed="false">
+            Completo
+          </button>
+        </div>
+        <div class="toggle abas" role="group" aria-label="Área">
+          <button type="button" data-area-aba="todas" aria-pressed="true">
+            Todas
+          </button>
+          <button type="button" data-area-aba="desempenho" aria-pressed="false">
+            Desempenho
+          </button>
+          <button type="button" data-area-aba="features" aria-pressed="false">
+            Features
+          </button>
+          <button type="button" data-area-aba="distancia" aria-pressed="false">
+            Distância
+          </button>
+          <button type="button" data-area-aba="xai" aria-pressed="false">
+            XAI
+          </button>
+        </div>
+        <div class="busca">
+          <input
+            type="search"
+            id="busca-termo"
+            placeholder="Buscar termo, como broker"
+            autocomplete="off"
+            aria-label="Buscar termo no glossário"
+          />
+          <div
+            class="busca-resultados"
+            id="busca-resultados"
+            aria-live="polite"
+          ></div>
+        </div>
+      </nav>
+      <header>
+        <h1>Físico ou emulado? As quatro análises de D1, D2 e D3</h1>
+        <p class="lead res">
+          A base comum do projeto, os resultados já consolidados e as quatro
+          áreas de análise do grupo. Atualizado em 06/12/2026. Use Completo para
+          ver os detalhes.
+        </p>
+        <p class="lead det">
+          Primeiro a base comum, com o cenário, a emulação, os dados e a
+          pergunta do projeto. Depois uma seção por área, com pergunta, método,
+          entrega e status. Por último, a conclusão conjunta. As abas do menu
+          mostram uma área por vez.
+        </p>
+      </header>
+
+      <div class="card sun" id="novidades">
+        <h2>O que mudou até 06/12/2026</h2>
+        <ol class="steps">
+          <li>
+            <b>O D2 virou D2-wifi v4.</b> A emulação saiu do Docker e foi para o
+            Mininet-WiFi, com Wi-Fi 802.11g emulado. A versão 4 é de 04/12/2026
+            e passou nas 26 checagens de qualidade.
+          </li>
+          <li>
+            <b>O D3 virou D3-wifi, com 10 nós.</b> O D3 antigo tinha 100 nós no
+            Docker. O novo segue a receita do D2-wifi v4 com 10 nós e foi
+            entregue em 06/12/2026.
+          </li>
+          <li>
+            <b>Entrou o piso D1-r2.</b> É uma segunda gravação física, com os
+            mesmos aparelhos. A diferença entre D1 e D1-r2 mostra quanto o
+            físico varia sozinho. Uma emulação só preocupa quando se afasta do
+            D1 mais que isso.
+          </li>
+          <li>
+            <b>O portão do Douglas aprovou o D3-wifi e o NetSecBed-wifi.</b>
+            Ficaram dois limites conhecidos, o Scan do D3-wifi em cerca de 0,8×
+            e as classes com menos de 100 fluxos, julgadas pela assinatura.
+          </li>
+          <li>
+            <b>Transferência e SHAP por classe já têm números.</b> Estão na
+            Parte 5. O estudo SHAP da área XAI, mais abaixo, ainda usa o D2 e o
+            D3 antigos do Docker.
+          </li>
+        </ol>
+      </div>
+
+      <nav class="card sumario" aria-label="Sumário">
+        <b>Ir para</b>
+        <ul>
+          <li><a href="#parte-1">Parte 1. O cenário</a></li>
+          <li><a href="#parte-2">Parte 2. Hardware real e emulação</a></li>
+          <li><a href="#parte-3">Parte 3. Dos pacotes ao dataset</a></li>
+          <li><a href="#parte-4">Parte 4. A pergunta e as áreas</a></li>
+          <li><a href="#parte-5">Parte 5. Resultados consolidados</a></li>
+          <li><a href="#areas">As quatro áreas</a></li>
+          <li><a href="#conclusao">Conclusão conjunta</a></li>
+          <li><a href="#proximos">Próximos passos</a></li>
+        </ul>
+      </nav>
+
+      <details class="glossario">
+        <summary>
+          Glossário rápido (abra quando um termo não ficar claro)
+        </summary>
+        <div>
+          <table>
+            <tr>
+              <th>Termo</th>
+              <th>O que quer dizer</th>
+            </tr>
+            <tr>
+              <td><b>D1</b></td>
+              <td>
+                O dataset do físico. Tráfego gravado numa rede com aparelhos de
+                verdade, durante 72 horas (36 por protocolo).
+              </td>
+            </tr>
+            <tr>
+              <td><b>D2</b></td>
+              <td>
+                O dataset da cópia emulada com 3 nós. Hoje quer dizer o D2-wifi
+                v4. O D2 antigo era uma cópia 1 para 1 em contêineres Docker.
+              </td>
+            </tr>
+            <tr>
+              <td><b>D3</b></td>
+              <td>
+                O dataset emulado maior. Hoje quer dizer o D3-wifi, com 10 nós.
+                O D3 antigo tinha 100 nós no Docker.
+              </td>
+            </tr>
+            <tr>
+              <td><b>D1-r2</b></td>
+              <td>
+                A réplica física. Os mesmos aparelhos do D1, gravados de novo em
+                outros dias (XRCE de 26/11 a 28/11, Zenoh de 28/11 a 29/11).
+                Serve de piso.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Piso</b></td>
+              <td>
+                O resultado de D1 contra D1-r2. Mostra quanto o físico muda só
+                por trocar o dia da gravação. Uma emulação passa quando fica
+                perto do piso.
+              </td>
+            </tr>
+            <tr>
+              <td><b>D2-wifi v4 e D2-wifi</b></td>
+              <td>
+                A emulação atual com 3 nós, no Mininet-WiFi, em 12 fatias de 3
+                horas por protocolo. A versão 4, de 04/12/2026, junta seis
+                calibrações que aproximam o tráfego do D1.
+              </td>
+            </tr>
+            <tr>
+              <td><b>D3-wifi</b></td>
+              <td>
+                A emulação atual com 10 nós, na mesma receita do D2-wifi v4.
+                Entregue em 06/12/2026.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Docker antigo</b></td>
+              <td>
+                As primeiras emulações, D2 com 3 nós e D3 com 100 nós, em
+                contêineres ligados por uma bridge. Ficam aqui como histórico e
+                como comparação.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Mininet-WiFi</b></td>
+              <td>
+                Emulador que cria estações e pontos de acesso Wi-Fi virtuais
+                dentro de um computador Linux, com o módulo mac80211_hwsim.
+              </td>
+            </tr>
+            <tr>
+              <td><b>NetSecBed-wifi</b></td>
+              <td>
+                Dataset extra com 13 ataques próprios dos protocolos, 7 do XRCE
+                e 6 do Zenoh, emulado no Mininet-WiFi e comparado com uma
+                captura física de referência.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Portão</b></td>
+              <td>
+                A conferência do Douglas antes de entregar um dataset. Cada
+                checagem tem um alvo fixado antes de medir, o valor medido e um
+                veredito.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Assinatura</b></td>
+              <td>
+                O jeito como um ataque aparece no tráfego, como quantas portas
+                usa, quantos pacotes por segundo manda e o tamanho deles. Classe
+                com menos de 100 fluxos é julgada por ela, porque o F1 de poucos
+                fluxos oscila demais.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Transferência</b></td>
+              <td>
+                Treinar o modelo num dataset e testar em outro, como D2-wifi→D1.
+                Se o resultado cai pouco, o que o modelo aprendeu vale nos dois.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Macro-F1</b></td>
+              <td>
+                A média simples do F1 de cada classe. Uma classe pequena pesa o
+                mesmo que uma grande.
+              </td>
+            </tr>
+            <tr>
+              <td><b>DoS unido</b></td>
+              <td>
+                DoS-Heavy e DoS-Light contados como uma classe só, com 7 classes
+                no total. Os dois mandam o mesmo pacote e só mudam a taxa, então
+                por fluxo são iguais.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Conjunto A</b></td>
+              <td>
+                As features que o Douglas usa. Entra tudo que descreve o fluxo e
+                saem IDs, IPs, MACs, portas e horários, que contariam o cenário
+                em vez do ataque.
+              </td>
+            </tr>
+            <tr>
+              <td><b>A-perm e A+SP</b></td>
+              <td>
+                Dois controles de vazamento. O A-perm treina com rótulos
+                embaralhados e precisa errar. O A+SP põe a porta de origem de
+                volta para ver se ela entrega o rótulo.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Limpo e sem-ruído</b></td>
+              <td>
+                Duas variantes do CSV. O limpo guarda só o tráfego do protocolo,
+                com 33 features no XRCE. O sem-ruído guarda também as sondas do
+                Scan e o ICMP e usa as 57 features do notebook do grupo.
+              </td>
+            </tr>
+            <tr>
+              <td><b>ESP32</b></td>
+              <td>
+                Placa pequena e barata com Wi-Fi, feita em torno de um
+                microcontrolador. Aqui, cada ESP32 é um nó.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Nó</b></td>
+              <td>
+                Um aparelho da rede que manda e recebe mensagens. Aqui, cada
+                ESP32 é um nó.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Broker</b></td>
+              <td>
+                O intermediário. Recebe a mensagem de um nó e entrega a quem
+                pediu, como uma central de correio.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Microcontrolador</b></td>
+              <td>
+                Um chip pequeno e barato que roda um único programa, sem sistema
+                operacional. O ESP32 é um.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Raspberry Pi e Orange Pi</b></td>
+              <td>
+                Computadores completos do tamanho de um cartão, com Linux.
+              </td>
+            </tr>
+            <tr>
+              <td><b>IoT</b></td>
+              <td>
+                Internet das Coisas. Aparelhos simples, como sensores, ligados à
+                rede.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Testbed</b></td>
+              <td>
+                Um laboratório montado com aparelhos de verdade para fazer
+                testes.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Emulação</b></td>
+              <td>Imitar os aparelhos com software, num computador comum.</td>
+            </tr>
+            <tr>
+              <td><b>Docker e contêiner</b></td>
+              <td>
+                O Docker roda programas em caixas isoladas, os contêineres. Cada
+                contêiner faz o papel de um aparelho.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Tráfego</b></td>
+              <td>Todas as mensagens que passam pela rede.</td>
+            </tr>
+            <tr>
+              <td><b>Fluxo</b></td>
+              <td>Uma conversa entre dois aparelhos, resumida em números.</td>
+            </tr>
+            <tr>
+              <td><b>Feature</b></td>
+              <td>Um desses números, como duração ou bytes.</td>
+            </tr>
+            <tr>
+              <td><b>Benign</b></td>
+              <td>Rótulo do tráfego normal, sem ataque.</td>
+            </tr>
+            <tr>
+              <td><b>DoS</b></td>
+              <td>
+                Denial of Service (negação de serviço). Uma enxurrada de
+                mensagens que sobrecarrega o alvo.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Scan</b></td>
+              <td>
+                O atacante testa portas para descobrir quais serviços estão
+                abertos.
+              </td>
+            </tr>
+            <tr>
+              <td><b>MitM</b></td>
+              <td>
+                Man in the Middle (homem no meio). O atacante se põe no meio da
+                conversa e todo o tráfego da vítima passa por ele.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Dataset</b></td>
+              <td>
+                O conjunto de dados. Aqui, a tabela de fluxos de cada cenário.
+              </td>
+            </tr>
+            <tr>
+              <td><b>XGBoost</b></td>
+              <td>
+                O modelo de aprendizado de máquina usado. Aprende com exemplos a
+                separar Benign de ataque.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Margem</b></td>
+              <td>
+                O placar do XGBoost. Positivo puxa para ataque, negativo para
+                Benign.
+              </td>
+            </tr>
+            <tr>
+              <td><b>SHAP</b></td>
+              <td>
+                Mede quanto cada feature somou ou tirou do placar de um fluxo.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Média de |SHAP|</b></td>
+              <td>
+                O peso médio de uma feature em muitos fluxos, para qualquer
+                lado. É a barra do gráfico.
+              </td>
+            </tr>
+            <tr>
+              <td><b>v1 e v2</b></td>
+              <td>
+                Duas versões dos dados. A v2 passa para MitM os fluxos desviados
+                pelo atacante que a v1 marcava como Benign, e é a principal.
+              </td>
+            </tr>
+            <tr>
+              <td><b>IC</b></td>
+              <td>Iniciação científica.</td>
+            </tr>
+            <tr>
+              <td><b>Desvio padrão</b></td>
+              <td>
+                Mede o quanto os valores variam em torno da média. Zero quer
+                dizer todos iguais.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Físico</b></td>
+              <td>Feito com aparelhos de verdade. Aqui, o D1.</td>
+            </tr>
+            <tr>
+              <td><b>Hardware</b></td>
+              <td>A parte física, os aparelhos e as placas.</td>
+            </tr>
+            <tr>
+              <td><b>Cliente</b></td>
+              <td>
+                O programa que pede ou manda dados a um serviço. Aqui, o
+                programa que roda no ESP32.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Rede local</b></td>
+              <td>
+                A rede de uma casa ou laboratório, onde os aparelhos se falam
+                sem passar pela internet.
+              </td>
+            </tr>
+            <tr>
+              <td><b>IP</b></td>
+              <td>O endereço de um aparelho na rede, como 192.168.0.101.</td>
+            </tr>
+            <tr>
+              <td><b>Porta</b></td>
+              <td>
+                Um número que diz qual programa do aparelho recebe a mensagem,
+                como 8888.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Pacote</b></td>
+              <td>
+                Um pedaço de dados que viaja pela rede. Uma mensagem vira um ou
+                mais pacotes.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Quadro</b></td>
+              <td>
+                O pacote como ele viaja no cabo ou no Wi-Fi, com os cabeçalhos
+                da rede. O menor quadro Ethernet tem 60 bytes no D1, e o Docker
+                antigo gerava quadros menores. O D2-wifi v4 completa o quadro
+                até 60 bytes.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Protocolo</b></td>
+              <td>As regras combinadas para dois programas conversarem.</td>
+            </tr>
+            <tr>
+              <td><b>Publish/subscribe</b></td>
+              <td>
+                Modelo de troca de mensagens. Quem publica manda para um tópico,
+                e o broker entrega a quem assinou o tópico.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Tópico</b></td>
+              <td>
+                O assunto de uma mensagem, como o nome de um canal. Quem assina
+                o tópico recebe o que é publicado nele.
+              </td>
+            </tr>
+            <tr>
+              <td><b>XRCE-DDS</b></td>
+              <td>
+                Versão do DDS feita para aparelhos pequenos como o ESP32. Um dos
+                dois protocolos testados.
+              </td>
+            </tr>
+            <tr>
+              <td><b>DDS</b></td>
+              <td>Um padrão de troca de mensagens publish/subscribe.</td>
+            </tr>
+            <tr>
+              <td><b>Agent</b></td>
+              <td>
+                O programa no Raspberry Pi que atende os clientes XRCE-DDS. Faz
+                o papel do broker.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Zenoh</b></td>
+              <td>
+                Outro protocolo publish/subscribe. O segundo protocolo testado.
+              </td>
+            </tr>
+            <tr>
+              <td><b>TCP</b></td>
+              <td>
+                Jeito de mandar dados que confirma a entrega e reenvia o que se
+                perdeu.
+              </td>
+            </tr>
+            <tr>
+              <td><b>UDP</b></td>
+              <td>Jeito de mandar dados mais leve, sem confirmar a entrega.</td>
+            </tr>
+            <tr>
+              <td><b>Multicast</b></td>
+              <td>
+                Uma mensagem mandada de uma vez para todos os aparelhos de um
+                grupo na rede.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Janela</b></td>
+              <td>
+                Um intervalo de tempo da coleta em que um ataque acontece.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Classe</b></td>
+              <td>A categoria de um fluxo, como Benign, DoS ou MitM.</td>
+            </tr>
+            <tr>
+              <td><b>Rótulo</b></td>
+              <td>
+                A classe gravada junto de cada fluxo, que diz o que ele é de
+                verdade.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Fuzzing</b></td>
+              <td>
+                Ataque que manda mensagens malformadas para ver se o serviço
+                quebra.
+              </td>
+            </tr>
+            <tr>
+              <td><b>DiscoveryFlood</b></td>
+              <td>
+                Enxurrada de anúncios de descoberta, as mensagens que os nós
+                usam para se achar na rede.
+              </td>
+            </tr>
+            <tr>
+              <td><b>RoguePublisher</b></td>
+              <td>
+                Um publicador estranho que entra na rede e publica mensagens.
+              </td>
+            </tr>
+            <tr>
+              <td><b>nmap</b></td>
+              <td>
+                Programa que testa portas de outros aparelhos. É a ferramenta do
+                ataque Scan.
+              </td>
+            </tr>
+            <tr>
+              <td><b>arpspoof</b></td>
+              <td>
+                Programa que engana a vítima sobre quem é quem na rede. É a
+                ferramenta do ataque MitM.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Bridge</b></td>
+              <td>
+                Uma rede virtual que o Docker cria para os contêineres
+                conversarem entre si.
+              </td>
+            </tr>
+            <tr>
+              <td><b>pcap</b></td>
+              <td>
+                Formato de arquivo que guarda os pacotes capturados da rede.
+              </td>
+            </tr>
+            <tr>
+              <td><b>nfstream</b></td>
+              <td>
+                Programa que lê os pacotes e junta os da mesma conversa em
+                fluxos.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Bidirecional</b></td>
+              <td>Que conta os dois sentidos da conversa, a ida e a volta.</td>
+            </tr>
+            <tr>
+              <td><b>CSV</b></td>
+              <td>
+                Arquivo de tabela em texto, com os valores separados por
+                vírgula.
+              </td>
+            </tr>
+            <tr>
+              <td><b>DHCP</b></td>
+              <td>
+                Serviço que dá um endereço IP a cada aparelho que entra na rede.
+              </td>
+            </tr>
+            <tr>
+              <td><b>DNS</b></td>
+              <td>Serviço que traduz nomes, como um site, em endereços IP.</td>
+            </tr>
+            <tr>
+              <td><b>NTP</b></td>
+              <td>Serviço que acerta o relógio dos aparelhos pela rede.</td>
+            </tr>
+            <tr>
+              <td><b>Amostra</b></td>
+              <td>
+                Uma parte dos fluxos sorteada para a análise, no lugar do
+                dataset inteiro.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Bloco</b></td>
+              <td>
+                Um pedaço de 3 horas da linha do tempo. A coleta tem 12 blocos.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Split</b></td>
+              <td>A divisão dos blocos em treino, validação e teste.</td>
+            </tr>
+            <tr>
+              <td><b>Treino e teste</b></td>
+              <td>
+                O modelo aprende com o treino e é avaliado no teste, com fluxos
+                que ele nunca viu.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Notebook</b></td>
+              <td>
+                Um arquivo que mistura código, texto e resultados, rodado bloco
+                a bloco no Jupyter.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Árvore</b></td>
+              <td>
+                Uma sequência de perguntas sim ou não sobre as features. O
+                XGBoost soma o voto de centenas delas.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Módulo</b></td>
+              <td>O valor sem o sinal. O módulo de −2 é 2.</td>
+            </tr>
+            <tr>
+              <td><b>ms</b></td>
+              <td>Milissegundo, a milésima parte de um segundo.</td>
+            </tr>
+            <tr>
+              <td><b>Random Forest</b></td>
+              <td>
+                Outro modelo de aprendizado de máquina, feito de muitas árvores
+                que votam.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Informação mútua</b></td>
+              <td>Mede quanto saber uma feature ajuda a adivinhar a classe.</td>
+            </tr>
+            <tr>
+              <td><b>Importância por permutação</b></td>
+              <td>
+                Embaralha uma feature e mede quanto o modelo piora. Quanto mais
+                piora, mais importante a feature.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Jensen-Shannon</b></td>
+              <td>
+                Mede a distância entre duas distribuições de valores. Zero quer
+                dizer iguais.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Distância de Fréchet</b></td>
+              <td>Outra medida de distância entre dois conjuntos de dados.</td>
+            </tr>
+            <tr>
+              <td><b>Spearman</b></td>
+              <td>
+                Correlação que compara só a ordem de duas listas. 1 quer dizer
+                ordem idêntica.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Top 10</b></td>
+              <td>As 10 features com as barras mais altas.</td>
+            </tr>
+            <tr>
+              <td><b>Semente</b></td>
+              <td>
+                O número que fixa o sorteio aleatório, para a execução se
+                repetir igual.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Intervalo de confiança</b></td>
+              <td>
+                A faixa onde o valor verdadeiro deve estar, calculada a partir
+                de várias execuções.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Ruído</b></td>
+              <td>Variação ao acaso, que não vem de uma causa real.</td>
+            </tr>
+            <tr>
+              <td><b>Cache</b></td>
+              <td>
+                Uma cópia guardada para não precisar refazer um cálculo
+                demorado.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Repositório</b></td>
+              <td>
+                A pasta do projeto, com o histórico de mudanças guardado pelo
+                git.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Git</b></td>
+              <td>Programa que guarda o histórico de mudanças dos arquivos.</td>
+            </tr>
+            <tr>
+              <td><b>Multiclasse</b></td>
+              <td>
+                Modelo que escolhe entre várias classes, como Benign, DoS ou
+                Scan, e não só entre normal e ataque.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Um-contra-resto</b></td>
+              <td>
+                Transforma várias classes em perguntas de sim ou não, uma classe
+                contra todas as outras.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Matriz de confusão</b></td>
+              <td>
+                Tabela que cruza a classe verdadeira com a classe prevista e
+                mostra onde o modelo confunde uma com outra.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Precision</b></td>
+              <td>
+                Dos fluxos que o modelo chamou de uma classe, a fração que era
+                mesmo dessa classe.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Recall</b></td>
+              <td>
+                Dos fluxos que eram de uma classe, a fração que o modelo
+                encontrou.
+              </td>
+            </tr>
+            <tr>
+              <td><b>F1-score</b></td>
+              <td>
+                Média que junta precision e recall num número só. 1 é o melhor
+                valor.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Average precision</b></td>
+              <td>
+                Resume a precision em todos os limiares de decisão do modelo.
+                Útil quando uma classe é rara.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Jaccard</b></td>
+              <td>
+                Mede quanto duas listas têm em comum. 1 quer dizer as mesmas
+                features nas duas.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Histograma</b></td>
+              <td>
+                Conta quantos valores caem em cada faixa, como as barras de uma
+                distribuição.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Mapa de calor</b></td>
+              <td>
+                Tabela colorida em que a cor mostra o tamanho de cada valor.
+              </td>
+            </tr>
+          </table>
+        </div>
+      </details>
+
+      <div class="card sun res">
+        <h2>O experimento em um minuto</h2>
+        <ol class="steps">
+          <li>
+            <b>D1, o físico.</b> Uma rede com aparelhos de verdade, atacada de
+            propósito. O tráfego gravado é a referência.
+          </li>
+          <li>
+            <b>D1-r2, o físico de novo.</b> Os mesmos aparelhos, gravados outra
+            vez em outros dias. Mostra quanto o físico muda sozinho e vira o
+            piso da comparação.
+          </li>
+          <li>
+            <b>D2-wifi v4, a cópia emulada.</b> A mesma rede com 3 nós, dentro
+            de um computador, com Wi-Fi emulado no Mininet-WiFi. A pergunta é se
+            a emulação representa bem o físico.
+          </li>
+          <li>
+            <b>D3-wifi, a emulação maior.</b> A mesma receita com 10 nós. A
+            pergunta é se crescer mantém o que o D2-wifi mostrou.
+          </li>
+          <li>
+            <b>Para que serve.</b> Se as respostas forem sim, dá para gerar
+            dados de IoT em escala sem comprar aparelhos.
+          </li>
+          <li>
+            <b>As quatro áreas.</b> Quatro alunos de IC testam essa pergunta por
+            ângulos diferentes, com o mesmo notebook e a mesma divisão dos
+            dados.
+          </li>
+        </ol>
+      </div>
+
+      <h2 id="parte-1">Parte 1. O cenário: quem conversa com quem</h2>
+      <p>
+        O projeto monta uma pequena rede de Internet das Coisas (IoT), ataca
+        essa rede e grava o tráfego. São três tipos de aparelho.
+      </p>
+      <table>
+        <tr>
+          <th>Aparelho</th>
+          <th>O que é</th>
+          <th>Papel</th>
+        </tr>
+        <tr>
+          <td>
+            <svg class="ico" viewBox="0 0 64 124" aria-hidden="true">
+              <use href="#ico-esp32" width="64" height="124" /></svg
+            >3 × ESP32
+          </td>
+          <td>
+            Microcontrolador (chip pequeno que roda um único programa) barato
+            com Wi-Fi
+          </td>
+          <td>Os nós IoT, que publicam e recebem mensagens</td>
+        </tr>
+        <tr>
+          <td>
+            <svg class="ico" viewBox="0 0 178 112" aria-hidden="true">
+              <use
+                href="#ico-placa"
+                width="178"
+                height="112"
+                fill="#3a9d5d"
+              /></svg
+            >Raspberry Pi
+          </td>
+          <td>Computador do tamanho de um cartão</td>
+          <td>O broker, que recebe as mensagens e entrega a quem pediu</td>
+        </tr>
+        <tr>
+          <td>
+            <svg class="ico" viewBox="0 0 178 112" aria-hidden="true">
+              <use
+                href="#ico-placa"
+                width="178"
+                height="112"
+                fill="#e07b39"
+              /></svg
+            >Orange Pi
+          </td>
+          <td>
+            Outro computador do tamanho de um cartão, parecido com o Raspberry
+            Pi. As cores dos desenhos só ajudam a diferenciar as placas.
+          </td>
+          <td>O atacante</td>
+        </tr>
+      </table>
+
+      <svg
+        viewBox="0 0 600 560"
+        role="img"
+        aria-label="Topologia do D1: três placas ESP32 em Wi-Fi ligadas à rede local, com o broker num Raspberry Pi e o atacante num Orange Pi"
+        style="width: 100%; max-width: 640px; display: block; margin: 16px auto"
+        font-family="system-ui, sans-serif"
+        font-size="17"
+        fill="#1f2433"
+      >
+        <use href="#ico-esp32" x="84" y="38" width="52" height="101" />
+        <use href="#ico-wifi" x="140" y="34" width="28" height="22" />
+        <text x="110" y="162" font-weight="800" text-anchor="middle">
+          ESP32 nó 1
+        </text>
+        <text x="110" y="182" font-size="14" text-anchor="middle">
+          cliente IoT
+        </text>
+        <use href="#ico-esp32" x="274" y="38" width="52" height="101" />
+        <use href="#ico-wifi" x="330" y="34" width="28" height="22" />
+        <text x="300" y="162" font-weight="800" text-anchor="middle">
+          ESP32 nó 2
+        </text>
+        <text x="300" y="182" font-size="14" text-anchor="middle">
+          cliente IoT
+        </text>
+        <use href="#ico-esp32" x="464" y="38" width="52" height="101" />
+        <use href="#ico-wifi" x="520" y="34" width="28" height="22" />
+        <text x="490" y="162" font-weight="800" text-anchor="middle">
+          ESP32 nó 3
+        </text>
+        <text x="490" y="182" font-size="14" text-anchor="middle">
+          cliente IoT
+        </text>
+        <g stroke="#1f2433" stroke-width="2.5">
+          <line
+            x1="110"
+            y1="190"
+            x2="110"
+            y2="238"
+            marker-start="url(#seta)"
+            marker-end="url(#seta)"
+          />
+          <line
+            x1="300"
+            y1="190"
+            x2="300"
+            y2="238"
+            marker-start="url(#seta)"
+            marker-end="url(#seta)"
+          />
+          <line
+            x1="490"
+            y1="190"
+            x2="490"
+            y2="238"
+            marker-start="url(#seta)"
+            marker-end="url(#seta)"
+          />
+          <rect
+            x="20"
+            y="240"
+            width="560"
+            height="66"
+            rx="10"
+            fill="#fffdf7"
+            stroke-dasharray="8 6"
+          />
+          <line
+            x1="150"
+            y1="308"
+            x2="150"
+            y2="348"
+            marker-start="url(#seta)"
+            marker-end="url(#seta)"
+          />
+        </g>
+        <use href="#ico-wifi" x="168" y="258" width="36" height="29" />
+        <text x="320" y="268" font-weight="800" text-anchor="middle">
+          Wi-Fi e rede local
+        </text>
+        <text x="320" y="292" font-size="14" text-anchor="middle">
+          192.168.0.0/24
+        </text>
+        <text x="312" y="220" font-size="13">publica e recebe</text>
+        <line
+          x1="450"
+          y1="348"
+          x2="450"
+          y2="312"
+          stroke="#ff6b57"
+          stroke-width="3"
+          stroke-dasharray="7 5"
+          marker-end="url(#seta-ataque)"
+        />
+        <text x="462" y="336" font-size="13" fill="#c0392b">ataca</text>
+        <use
+          href="#ico-placa"
+          x="61"
+          y="352"
+          width="178"
+          height="112"
+          fill="#3a9d5d"
+        />
+        <use
+          href="#ico-placa"
+          x="361"
+          y="352"
+          width="178"
+          height="112"
+          fill="#e07b39"
+        />
+        <text x="150" y="494" font-weight="800" text-anchor="middle">
+          Raspberry Pi
+        </text>
+        <text x="150" y="516" font-size="14" text-anchor="middle">
+          broker · IP final .101
+        </text>
+        <text x="450" y="494" font-weight="800" text-anchor="middle">
+          Orange Pi
+        </text>
+        <text x="450" y="516" font-size="14" text-anchor="middle">
+          atacante · IP final .102
+        </text>
+        <text
+          x="300"
+          y="550"
+          text-anchor="middle"
+          font-size="13"
+          fill="#5f6675"
+        >
+          D1. Setas pretas são o tráfego normal. A tracejada vermelha é o
+          ataque.
+        </text>
+      </svg>
+
+      <p class="res">
+        Cada conversa gravada recebe um rótulo, Benign (normal) ou o nome do
+        ataque, como DoS (enxurrada de mensagens) ou Scan (varredura de portas).
+      </p>
+      <div class="det">
+        <h3>Os dois protocolos</h3>
+        <p>
+          Os nós conversam no modelo <i>publish/subscribe</i>. Um nó publica uma
+          mensagem num tópico e o broker entrega a mensagem a quem assinou esse
+          tópico. O projeto testa dois protocolos que fazem isso, cada um numa
+          coleta separada de 36 horas.
+        </p>
+        <table>
+          <tr>
+            <th>Protocolo</th>
+            <th>Como funciona no projeto</th>
+          </tr>
+          <tr>
+            <td>XRCE-DDS</td>
+            <td>
+              Versão do DDS (um padrão de mensagens) para aparelhos pequenos. O
+              ESP32 roda um cliente que fala com um <i>Agent</i> no Raspberry Pi
+              por UDP na porta 8888.
+            </td>
+          </tr>
+          <tr>
+            <td>Zenoh</td>
+            <td>
+              Outro protocolo publish/subscribe. A sessão usa TCP na porta 7447
+              e a descoberta de vizinhos usa UDP na porta 7446.
+            </td>
+          </tr>
+        </table>
+        <p>
+          A amostra do notebook usa só o XRCE-DDS. Nos dois protocolos, os nós
+          primeiro se anunciam por multicast (uma mensagem para todos da rede) e
+          depois trocam mensagens com o broker.
+        </p>
+
+        <h3>Os ataques</h3>
+        <p>
+          O atacante segue o mesmo cronograma nos três cenários, com 279 janelas
+          de ataque por protocolo. Cada fluxo leva uma das oito classes.
+        </p>
+        <table>
+          <tr>
+            <th>Classe</th>
+            <th>O que acontece</th>
+          </tr>
+          <tr>
+            <td>Benign</td>
+            <td>Tráfego normal dos nós</td>
+          </tr>
+          <tr>
+            <td>DoS-Heavy e DoS-Light</td>
+            <td>
+              Enxurrada de mensagens do protocolo. Os dois geram fluxos iguais e
+              só a taxa muda
+            </td>
+          </tr>
+          <tr>
+            <td>Fuzzing</td>
+            <td>Mensagens malformadas para ver se o serviço quebra</td>
+          </tr>
+          <tr>
+            <td>Scan</td>
+            <td>O nmap testa portas para descobrir serviços abertos</td>
+          </tr>
+          <tr>
+            <td>DiscoveryFlood</td>
+            <td>
+              Enxurrada de anúncios de descoberta. No D1, derruba os ESP32 do
+              Wi-Fi por 90 a 120 s
+            </td>
+          </tr>
+          <tr>
+            <td>RoguePublisher</td>
+            <td>Um publicador estranho entra na rede e publica mensagens</td>
+          </tr>
+          <tr>
+            <td>MitM (Man in the Middle)</td>
+            <td>
+              O arpspoof engana a vítima, e o tráfego dela passa pelo atacante
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <h2 id="parte-2">Parte 2. Hardware real e emulação</h2>
+      <p>
+        Emular é rodar o mesmo software dentro de um computador, no lugar dos
+        aparelhos. A primeira tentativa usou contêineres Docker. A atual usa o
+        Mininet-WiFi, que cria estações Wi-Fi virtuais, como o Wi-Fi dos ESP32
+        no D1.
+      </p>
+      <svg
+        viewBox="0 0 600 486"
+        role="img"
+        aria-label="Os cenários atuais: D1 e D1-r2 com aparelhos reais, D2-wifi v4 com 3 nós em Wi-Fi emulado num computador e D3-wifi com 10 nós em Wi-Fi emulado num computador"
+        style="width: 100%; max-width: 640px; display: block; margin: 16px auto"
+        font-family="system-ui, sans-serif"
+        font-size="17"
+        fill="#1f2433"
+      >
+        <g stroke="#1f2433" stroke-width="2.5">
+          <rect x="10" y="10" width="580" height="140" rx="12" fill="#dbe9ff" />
+          <rect
+            x="10"
+            y="164"
+            width="580"
+            height="140"
+            rx="12"
+            fill="#d4f3ef"
+          />
+          <rect
+            x="10"
+            y="318"
+            width="580"
+            height="140"
+            rx="12"
+            fill="#e9dffb"
+          />
+        </g>
+        <text x="26" y="48" font-weight="800">
+          D1 e D1-r2 · aparelhos reais
+        </text>
+        <text x="26" y="74" font-size="14">
+          3 ESP32, Raspberry Pi, Orange Pi
+        </text>
+        <text x="26" y="96" font-size="14">
+          72 h em tempo real, gravadas duas vezes
+        </text>
+        <use href="#ico-esp32" x="296" y="38" width="34" height="66" />
+        <use href="#ico-esp32" x="334" y="38" width="34" height="66" />
+        <use href="#ico-esp32" x="372" y="38" width="34" height="66" />
+        <use
+          href="#ico-placa"
+          x="414"
+          y="46"
+          width="80"
+          height="50"
+          fill="#3a9d5d"
+        />
+        <use
+          href="#ico-placa"
+          x="502"
+          y="46"
+          width="80"
+          height="50"
+          fill="#e07b39"
+        />
+        <text x="352" y="128" font-size="11" text-anchor="middle">nós</text>
+        <text x="454" y="128" font-size="11" text-anchor="middle">broker</text>
+        <text x="542" y="128" font-size="11" text-anchor="middle">
+          atacante
+        </text>
+        <text x="26" y="202" font-weight="800">D2-wifi v4 · 3 nós</text>
+        <text x="26" y="228" font-size="14">mesmo software do D1</text>
+        <text x="26" y="250" font-size="14">
+          12 fatias de 3 h por protocolo
+        </text>
+        <rect
+          x="286"
+          y="178"
+          width="298"
+          height="112"
+          rx="10"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2.5"
+        />
+        <path
+          d="M286 202 V188 a10 10 0 0 1 10 -10 H574 a10 10 0 0 1 10 10 V202 Z"
+          fill="#1f2433"
+        />
+        <g fill="#fff">
+          <circle cx="298" cy="190" r="3.5" />
+          <circle cx="310" cy="190" r="3.5" />
+          <circle cx="322" cy="190" r="3.5" />
+        </g>
+        <text x="334" y="195" font-size="12" fill="#fff">
+          1 computador · Mininet-WiFi
+        </text>
+        <rect
+          x="298"
+          y="214"
+          width="46"
+          height="30"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="308.35" y="220" width="25.3" height="18" />
+        <text x="321" y="260" font-size="11" text-anchor="middle">nó</text>
+        <rect
+          x="352"
+          y="214"
+          width="46"
+          height="30"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="362.35" y="220" width="25.3" height="18" />
+        <text x="375" y="260" font-size="11" text-anchor="middle">nó</text>
+        <rect
+          x="406"
+          y="214"
+          width="46"
+          height="30"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="416.35" y="220" width="25.3" height="18" />
+        <text x="429" y="260" font-size="11" text-anchor="middle">nó</text>
+        <rect
+          x="464"
+          y="214"
+          width="46"
+          height="30"
+          rx="5"
+          fill="#fff3c7"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <text x="487" y="260" font-size="11" text-anchor="middle">broker</text>
+        <rect
+          x="522"
+          y="214"
+          width="46"
+          height="30"
+          rx="5"
+          fill="#ffe3dd"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <text x="545" y="260" font-size="11" text-anchor="middle">
+          atacante
+        </text>
+        <text
+          x="435"
+          y="282"
+          font-size="11"
+          fill="#5f6675"
+          text-anchor="middle"
+        >
+          Wi-Fi 802.11g emulado (mac80211_hwsim)
+        </text>
+        <text x="26" y="356" font-weight="800">D3-wifi · 10 nós</text>
+        <text x="26" y="382" font-size="14">mesma receita do D2-wifi v4</text>
+        <text x="26" y="404" font-size="14">entregue em 06/12/2026</text>
+        <rect
+          x="286"
+          y="332"
+          width="298"
+          height="112"
+          rx="10"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2.5"
+        />
+        <path
+          d="M286 356 V342 a10 10 0 0 1 10 -10 H574 a10 10 0 0 1 10 10 V356 Z"
+          fill="#1f2433"
+        />
+        <g fill="#fff">
+          <circle cx="298" cy="344" r="3.5" />
+          <circle cx="310" cy="344" r="3.5" />
+          <circle cx="322" cy="344" r="3.5" />
+        </g>
+        <text x="334" y="349" font-size="12" fill="#fff">
+          1 computador · Mininet-WiFi
+        </text>
+        <rect
+          x="298"
+          y="364"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="304.75" y="368.4" width="16.5" height="13.2" />
+        <rect
+          x="334"
+          y="364"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="340.75" y="368.4" width="16.5" height="13.2" />
+        <rect
+          x="370"
+          y="364"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="376.75" y="368.4" width="16.5" height="13.2" />
+        <rect
+          x="406"
+          y="364"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="412.75" y="368.4" width="16.5" height="13.2" />
+        <rect
+          x="442"
+          y="364"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="448.75" y="368.4" width="16.5" height="13.2" />
+        <rect
+          x="298"
+          y="394"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="304.75" y="398.4" width="16.5" height="13.2" />
+        <rect
+          x="334"
+          y="394"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="340.75" y="398.4" width="16.5" height="13.2" />
+        <rect
+          x="370"
+          y="394"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="376.75" y="398.4" width="16.5" height="13.2" />
+        <rect
+          x="406"
+          y="394"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="412.75" y="398.4" width="16.5" height="13.2" />
+        <rect
+          x="442"
+          y="394"
+          width="30"
+          height="22"
+          rx="5"
+          fill="#fff"
+          stroke="#1f2433"
+          stroke-width="2"
+        />
+        <use href="#ico-wifi" x="448.75" y="398.4" width="16.5" height="13.2" />
+        <text x="496" y="388" font-size="16" font-weight="800">10 nós</text>
+        <text x="496" y="408" font-size="11" fill="#5f6675">+ broker</text>
+        <text x="496" y="422" font-size="11" fill="#5f6675">+ atacante</text>
+        <text
+          x="435"
+          y="436"
+          font-size="11"
+          fill="#5f6675"
+          text-anchor="middle"
+        >
+          Wi-Fi 802.11g emulado
+        </text>
+        <text
+          x="300"
+          y="478"
+          text-anchor="middle"
+          font-size="13"
+          fill="#5f6675"
+        >
+          Cada estação virtual faz o papel de um aparelho, com o mesmo software.
+        </text>
+      </svg>
+      <div class="why res">
+        <b>Por que emular.</b> A emulação gera os mesmos ataques num computador
+        só, com mais nós, sem comprar aparelhos.
+      </div>
+      <div class="check res">
+        <b>O risco.</b> A emulação deixa marcas próprias, como pacotes de
+        tamanho diferente. O modelo pode aprender essas marcas no lugar do
+        ataque. O D2-wifi v4 corrigiu as marcas já conhecidas.
+      </div>
+      <div class="check det">
+        <b>As seis calibrações do D2-wifi v4.</b> Cada uma aproxima uma marca do
+        D1.
+        <ul>
+          <li>Quadros completados até 60 bytes, como no Ethernet do físico.</li>
+          <li>Scan recapturado com a taxa do nmap do D1.</li>
+          <li>DoS-Heavy do Zenoh recapturado sem perda de pacote.</li>
+          <li>Reconexões dos nós XRCE durante o DiscoveryFlood.</li>
+          <li>
+            Anúncio do broker XRCE igual ao do Raspberry Pi, com 592 bytes.
+          </li>
+          <li>
+            Cauda do DiscoveryFlood. No D1 a fila do Wi-Fi ainda escoa depois
+            que o atacante para, e esse resto vira um segundo fluxo curto. A v4
+            imita esse resto.
+          </li>
+        </ul>
+        O MitM continua o da captura original. A conferência da v4 passou em 26
+        de 26 itens.
+      </div>
+
+      <details>
+        <summary>Como era a emulação antiga, no Docker</summary>
+        <div>
+          <svg
+            viewBox="0 0 600 486"
+            role="img"
+            aria-label="Comparação dos três cenários: D1 com placas reais, D2 com cinco contêineres num computador e D3 com cem contêineres num computador"
+            style="
+              width: 100%;
+              max-width: 640px;
+              display: block;
+              margin: 16px auto;
+            "
+            font-family="system-ui, sans-serif"
+            font-size="17"
+            fill="#1f2433"
+          >
+            <g stroke="#1f2433" stroke-width="2.5">
+              <rect
+                x="10"
+                y="10"
+                width="580"
+                height="140"
+                rx="12"
+                fill="#dbe9ff"
+              />
+              <rect
+                x="10"
+                y="164"
+                width="580"
+                height="140"
+                rx="12"
+                fill="#d4f3ef"
+              />
+              <rect
+                x="10"
+                y="318"
+                width="580"
+                height="140"
+                rx="12"
+                fill="#e9dffb"
+              />
+            </g>
+            <text x="26" y="48" font-weight="800">D1 · aparelhos reais</text>
+            <text x="26" y="74" font-size="14">
+              3 ESP32, Raspberry Pi, Orange Pi
+            </text>
+            <text x="26" y="96" font-size="14">72 h em tempo real</text>
+            <use href="#ico-esp32" x="296" y="38" width="34" height="66" />
+            <use href="#ico-esp32" x="334" y="38" width="34" height="66" />
+            <use href="#ico-esp32" x="372" y="38" width="34" height="66" />
+            <use
+              href="#ico-placa"
+              x="414"
+              y="46"
+              width="80"
+              height="50"
+              fill="#3a9d5d"
+            />
+            <use
+              href="#ico-placa"
+              x="502"
+              y="46"
+              width="80"
+              height="50"
+              fill="#e07b39"
+            />
+            <text x="352" y="128" font-size="11" text-anchor="middle">nós</text>
+            <text x="454" y="128" font-size="11" text-anchor="middle">
+              broker
+            </text>
+            <text x="542" y="128" font-size="11" text-anchor="middle">
+              atacante
+            </text>
+            <text x="26" y="202" font-weight="800">D2 · Docker, 1 para 1</text>
+            <text x="26" y="228" font-size="14">
+              3 nós, mesmo software do D1
+            </text>
+            <text x="26" y="250" font-size="14">gerado em 5 h 18 min</text>
+            <rect
+              x="286"
+              y="178"
+              width="298"
+              height="112"
+              rx="10"
+              fill="#fff"
+              stroke="#1f2433"
+              stroke-width="2.5"
+            />
+            <path
+              d="M286 202 V188 a10 10 0 0 1 10 -10 H574 a10 10 0 0 1 10 10 V202 Z"
+              fill="#1f2433"
+            />
+            <g fill="#fff">
+              <circle cx="298" cy="190" r="3.5" />
+              <circle cx="310" cy="190" r="3.5" />
+              <circle cx="322" cy="190" r="3.5" />
+            </g>
+            <text x="334" y="195" font-size="12" fill="#fff">
+              1 computador · Docker
+            </text>
+            <use
+              href="#ico-conteiner"
+              x="298"
+              y="216"
+              width="46"
+              height="28"
+              fill="#fff"
+            />
+            <text x="321" y="262" font-size="11" text-anchor="middle">nó</text>
+            <use
+              href="#ico-conteiner"
+              x="352"
+              y="216"
+              width="46"
+              height="28"
+              fill="#fff"
+            />
+            <text x="375" y="262" font-size="11" text-anchor="middle">nó</text>
+            <use
+              href="#ico-conteiner"
+              x="406"
+              y="216"
+              width="46"
+              height="28"
+              fill="#fff"
+            />
+            <text x="429" y="262" font-size="11" text-anchor="middle">nó</text>
+            <use
+              href="#ico-conteiner"
+              x="464"
+              y="216"
+              width="46"
+              height="28"
+              fill="#fff3c7"
+            />
+            <text x="487" y="262" font-size="11" text-anchor="middle">
+              broker
+            </text>
+            <use
+              href="#ico-conteiner"
+              x="522"
+              y="216"
+              width="46"
+              height="28"
+              fill="#ffe3dd"
+            />
+            <text x="545" y="262" font-size="11" text-anchor="middle">
+              atacante
+            </text>
+            <text
+              x="435"
+              y="282"
+              font-size="11"
+              fill="#5f6675"
+              text-anchor="middle"
+            >
+              rede virtual (bridge do Docker)
+            </text>
+            <text x="26" y="356" font-weight="800">D3 · Docker em escala</text>
+            <text x="26" y="382" font-size="14">100 nós por protocolo</text>
+            <text x="26" y="404" font-size="14">gerado em 49 h 54 min</text>
+            <rect
+              x="286"
+              y="332"
+              width="298"
+              height="112"
+              rx="10"
+              fill="#fff"
+              stroke="#1f2433"
+              stroke-width="2.5"
+            />
+            <path
+              d="M286 356 V342 a10 10 0 0 1 10 -10 H574 a10 10 0 0 1 10 10 V356 Z"
+              fill="#1f2433"
+            />
+            <g fill="#fff">
+              <circle cx="298" cy="344" r="3.5" />
+              <circle cx="310" cy="344" r="3.5" />
+              <circle cx="322" cy="344" r="3.5" />
+            </g>
+            <text x="334" y="349" font-size="12" fill="#fff">
+              1 computador · Docker
+            </text>
+            <use
+              href="#ico-conteiner"
+              x="298"
+              y="366"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="322"
+              y="366"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="346"
+              y="366"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="370"
+              y="366"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="394"
+              y="366"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="418"
+              y="366"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="442"
+              y="366"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="466"
+              y="366"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="298"
+              y="384"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="322"
+              y="384"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="346"
+              y="384"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="370"
+              y="384"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="394"
+              y="384"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="418"
+              y="384"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="442"
+              y="384"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="466"
+              y="384"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="298"
+              y="402"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="322"
+              y="402"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="346"
+              y="402"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="370"
+              y="402"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="394"
+              y="402"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="418"
+              y="402"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="442"
+              y="402"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <use
+              href="#ico-conteiner"
+              x="466"
+              y="402"
+              width="20"
+              height="12"
+              fill="#fff"
+            />
+            <text x="496" y="388" font-size="16" font-weight="800">
+              … × 100
+            </text>
+            <text x="496" y="408" font-size="11" fill="#5f6675">+ broker</text>
+            <text x="496" y="422" font-size="11" fill="#5f6675">
+              + atacante
+            </text>
+            <text
+              x="300"
+              y="478"
+              text-anchor="middle"
+              font-size="13"
+              fill="#5f6675"
+            >
+              Cada contêiner faz o papel de um aparelho, com o mesmo software.
+            </text>
+          </svg>
+          <div class="why">
+            <b>Por que emular.</b> Aparelho real custa dinheiro e tempo. O D1
+            levou 72 horas de relógio. O D2 gerou as mesmas 72 horas em 5 h 18
+            min, e o D3 colocou 100 nós sem comprar 100 ESP32. O D2 e o D3 usam
+            a mesma linha do tempo do D1, então dá para comparar janela por
+            janela.
+          </div>
+          <div class="check det">
+            <b>O risco.</b> A emulação deixa marcas que o hardware real não tem.
+            O menor quadro Ethernet tem 60 bytes no D1 e 42 ou 54 bytes no
+            Docker. O Zenoh emulado soma 12 bytes por pacote TCP. E o
+            DiscoveryFlood derruba o Wi-Fi do ESP32 só no D1. Um modelo pode
+            aprender essas marcas no lugar do ataque.
+          </div>
+        </div>
+      </details>
+
+      <h2 id="parte-3">Parte 3. Dos pacotes ao dataset</h2>
+      <p class="res">
+        O tráfego gravado vira uma tabela. Cada linha é um fluxo, uma conversa
+        entre dois aparelhos resumida em números como duração e bytes, com o
+        rótulo Benign ou ataque.
+      </p>
+      <ol class="steps det">
+        <li>
+          <b>Captura.</b> Os pacotes que passam pela rede são gravados em
+          arquivos pcap.
+        </li>
+        <li>
+          <b>Fluxos.</b> O nfstream junta os pacotes da mesma conversa num
+          <i>fluxo</i> bidirecional. O fluxo fecha depois de 15 s sem pacote ou
+          de 120 s aberto.
+        </li>
+        <li>
+          <b>Features.</b> Cada fluxo vira uma linha do CSV com 80 números
+          estatísticos, como duração, bytes, tamanho de pacote e intervalo entre
+          pacotes. O notebook usa 57 deles.
+        </li>
+        <li>
+          <b>Rótulo.</b> A coluna <span class="var">Attack_Type</span> guarda a
+          classe do fluxo. Para a análise SHAP, ela vira Benign contra ataque.
+        </li>
+        <li>
+          <b>Limpeza.</b> Sai o tráfego de infraestrutura, como DHCP, DNS e NTP.
+          A variante <span class="var">limpo</span> guarda só o protocolo. A
+          <span class="var">sem-ruido</span> guarda também ataques fora do
+          protocolo e é a usada aqui.
+        </li>
+        <li>
+          <b>Amostra e split.</b> O notebook corta a linha do tempo em 12 blocos
+          de 3 horas, pega até 150 fluxos por cenário, bloco e classe, treina
+          nos blocos 1, 3, 5, 6, 7, 8 e 10 e testa nos blocos 4, 9 e 11.
+        </li>
+        <li>
+          <b>Split do Douglas.</b> O pipeline de transferência (<span
+            class="var"
+            >processing/transfer_xai.py</span
+          >) separa 70% das janelas de ataque para treino e 30% para teste, com
+          a semente 20261123. Os fluxos de uma janela ficam todos do mesmo lado.
+          Ele usa o dataset limpo, com 33 features no XRCE.
+        </li>
+      </ol>
+
+      <div class="card">
+        <h3>Quais features usar: o consenso de 26/11/2026</h3>
+        <p>
+          A análise de features da Amanda foi cruzada com o documento de
+          features do Douglas. O resultado é uma lista única de 84 colunas em
+          quatro níveis. A tabela completa, com o motivo de cada coluna, está em
+          <a href="features-consenso.html">features-consenso.html</a>.
+        </p>
+        <div class="rolar">
+          <table>
+            <tr>
+              <th>Nível</th>
+              <th>Colunas</th>
+              <th>O que fazer</th>
+            </tr>
+            <tr>
+              <td>Núcleo</td>
+              <td>11</td>
+              <td>Manter no modelo e interpretar</td>
+            </tr>
+            <tr>
+              <td>Em discussão</td>
+              <td>2</td>
+              <td>Decidir com o grupo</td>
+            </tr>
+            <tr>
+              <td>Testar com e sem</td>
+              <td>37</td>
+              <td>Rodar ablação, com e sem a coluna</td>
+            </tr>
+            <tr>
+              <td>Fora do modelo</td>
+              <td>34</td>
+              <td>
+                Tirar, porque identificam ambiente, horário, atacante ou rótulo,
+                ou são constantes
+              </td>
+            </tr>
+          </table>
+        </div>
+        <p class="det">
+          O núcleo tem 7 features gerais (<span class="var"
+            >bidirectional_duration_ms</span
+          >, <span class="var">bidirectional_packets</span>,
+          <span class="var">bidirectional_bytes</span>,
+          <span class="var">dst2src_packets</span>,
+          <span class="var">src2dst_stddev_ps</span>,
+          <span class="var">bidirectional_stddev_piat_ms</span>,
+          <span class="var">src2dst_mean_piat_ms</span>) e 4 flags TCP que só
+          valem no Zenoh (<span class="var">bidirectional_syn_packets</span>,
+          <span class="var">bidirectional_ack_packets</span>,
+          <span class="var">bidirectional_psh_packets</span>,
+          <span class="var">bidirectional_rst_packets</span>). Em discussão
+          ficam <span class="var">protocol</span> e
+          <span class="var">bidirectional_fin_packets</span>.
+        </p>
+      </div>
+
+      <h2 id="parte-4">Parte 4. A pergunta do projeto e as quatro áreas</h2>
+      <p>
+        A pergunta do projeto é se o dataset físico difere da emulação
+        equivalente. Se D2 se comporta como D1, a emulação serve para gerar
+        dados de IoT mais rápido e em escala. O orientador escreve o artigo do
+        dataset e quatro alunos de IC olham a mesma pergunta por ângulos
+        diferentes, com o mesmo notebook e a mesma divisão dos dados.
+      </p>
+      <div class="rolar">
+        <table>
+          <tr>
+            <th>Área</th>
+            <th>Quem</th>
+            <th>Pergunta</th>
+            <th>Ferramenta</th>
+          </tr>
+          <tr>
+            <td>Desempenho</td>
+            <td>Kimberlim</td>
+            <td>
+              Quanto o desempenho muda ao trocar o cenário de treino ou teste?
+            </td>
+            <td>Random Forest e XGBoost</td>
+          </tr>
+          <tr>
+            <td>Features</td>
+            <td>Arthur</td>
+            <td>
+              As features relevantes em D1 continuam relevantes em D2 e D3?
+            </td>
+            <td>Informação mútua e importância por permutação</td>
+          </tr>
+          <tr>
+            <td>Distância</td>
+            <td>Mirieli</td>
+            <td>Em quais classes a distância entre os cenários é maior?</td>
+            <td>Jensen-Shannon e distância de Fréchet</td>
+          </tr>
+          <tr>
+            <td>XAI</td>
+            <td>Amanda</td>
+            <td>As explicações do mesmo modelo mudam quando muda o dataset?</td>
+            <td>XGBoost e SHAP</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2 id="parte-5">Parte 5. Resultados consolidados até 06/12/2026</h2>
+      <p class="res">
+        O Douglas rodou o mesmo pipeline nos datasets novos. Treinar no Wi-Fi
+        emulado e testar no físico perde quase o mesmo que trocar só o dia da
+        gravação física. O portão aprovou as rodadas.
+      </p>
+      <p class="det">
+        Tudo aqui vem de
+        <span class="var">dataset/wifi-2026-12-06/</span> (<span class="var"
+          >PORTAO.md</span
+        >, <span class="var">LEIA-ME.txt</span> e o
+        <span class="var">RESUMO.md</span> de cada pasta). Os números usam o
+        pipeline <span class="var">processing/transfer_xai.py</span>, o conjunto
+        A de features e o dataset limpo, salvo quando a linha diz outra coisa.
+      </p>
+
+      <div class="ex f1">
+        <div class="head">
+          <span class="tag f1">Portão</span>
+          <h3>O portão aprovou o D3-wifi e o NetSecBed-wifi</h3>
+        </div>
+        <div class="body">
+          <ul>
+            <li>
+              <b>Integridade.</b> Nenhum pacote descartado nas fatias, e os 10
+              nós do D3-wifi publicavam até o fim.
+            </li>
+            <li>
+              <b>Contagens do D3-wifi.</b> Cada classe ficou entre 0,92× e 1,02×
+              do D2-wifi v4, com uma exceção, o Scan.
+            </li>
+            <li>
+              <b>Limite 1, Scan do D3-wifi.</b> Ficou em 0,81× no XRCE e 0,76×
+              no Zenoh. Uma recaptura deu o mesmo valor. A explicação mais
+              provável é o teto do meio Wi-Fi emulado com 10 nós, que não foi
+              medido diretamente. O portão aceitou como limite estrutural.
+            </li>
+            <li>
+              <b>Limite 2, classes raras.</b> Classe com menos de 100 fluxos é
+              julgada pela assinatura, porque o F1 de poucos fluxos oscila
+              demais.
+            </li>
+          </ul>
+          <div class="ans">
+            <b>Veredito.</b> Aprovado para entrega, com esses dois limites
+            documentados e sem reprovação aberta.
+          </div>
+        </div>
+      </div>
+
+      <div class="ex f2">
+        <div class="head">
+          <span class="tag f2">Transferência</span>
+          <h3>Treinar num dataset e testar no outro</h3>
+        </div>
+        <div class="body">
+          <div class="why">
+            <b>Como ler.</b> D1→D1 é o teto, treino e teste no físico. X→D1
+            treina no outro dataset e testa no físico. A queda é o teto menos
+            X→D1. A linha verde, D1-r2, é o piso, a queda causada só por gravar
+            o físico em outro dia. Macro-F1 com DoS unido (7 classes).
+          </div>
+          <p><b>XGBoost, rodada do D2-wifi v4</b></p>
+          <div class="rolar">
+            <table>
+              <tr>
+                <th>Protocolo</th>
+                <th>X</th>
+                <th>D1→D1</th>
+                <th>X→X</th>
+                <th>D1→X</th>
+                <th>X→D1</th>
+                <th>Queda</th>
+              </tr>
+              <tr>
+                <td>XRCE</td>
+                <td>D2-wifi v4</td>
+                <td>0,61</td>
+                <td>0,71</td>
+                <td>0,54</td>
+                <td>0,71</td>
+                <td>−0,11</td>
+              </tr>
+              <tr class="piso">
+                <td>XRCE</td>
+                <td>D1-r2 (piso)</td>
+                <td>0,61</td>
+                <td>0,59</td>
+                <td>0,57</td>
+                <td>0,59</td>
+                <td>0,02</td>
+              </tr>
+              <tr>
+                <td>XRCE</td>
+                <td>D2 Docker antigo</td>
+                <td>0,61</td>
+                <td>0,80</td>
+                <td>0,56</td>
+                <td>0,46</td>
+                <td>0,15</td>
+              </tr>
+              <tr>
+                <td>Zenoh</td>
+                <td>D2-wifi v4</td>
+                <td>0,86</td>
+                <td>0,86</td>
+                <td>0,84</td>
+                <td>0,85</td>
+                <td>0,01</td>
+              </tr>
+              <tr class="piso">
+                <td>Zenoh</td>
+                <td>D1-r2 (piso)</td>
+                <td>0,86</td>
+                <td>0,85</td>
+                <td>0,86</td>
+                <td>0,86</td>
+                <td>0,00</td>
+              </tr>
+              <tr>
+                <td>Zenoh</td>
+                <td>D2 Docker antigo</td>
+                <td>0,86</td>
+                <td>0,98</td>
+                <td>0,53</td>
+                <td>0,68</td>
+                <td>0,19</td>
+              </tr>
+            </table>
+          </div>
+          <div class="ans">
+            <b>Resultado.</b> No Zenoh, o D2-wifi v4 cai 0,01, quase o mesmo que
+            o piso, e o D2 Docker antigo caía 0,19. No XRCE, o modelo treinado
+            no D2-wifi v4 acerta o D1 pelo menos tão bem quanto o treinado no
+            próprio D1 (0,71 contra 0,61). A queda negativa quer dizer isso.
+          </div>
+          <p><b>D3-wifi, rodada própria</b></p>
+          <div class="rolar">
+            <table>
+              <tr>
+                <th>Protocolo</th>
+                <th>Modelo</th>
+                <th>D1→D1</th>
+                <th>X→X</th>
+                <th>D1→X</th>
+                <th>X→D1</th>
+                <th>Queda</th>
+              </tr>
+              <tr>
+                <td>XRCE</td>
+                <td>XGBoost</td>
+                <td>0,75</td>
+                <td>0,73</td>
+                <td>0,45</td>
+                <td>0,71</td>
+                <td>0,03</td>
+              </tr>
+              <tr>
+                <td>XRCE</td>
+                <td>RandomForest</td>
+                <td>0,72</td>
+                <td>0,72</td>
+                <td>0,53</td>
+                <td>0,72</td>
+                <td>0,01</td>
+              </tr>
+              <tr>
+                <td>Zenoh</td>
+                <td>XGBoost</td>
+                <td>0,87</td>
+                <td>0,86</td>
+                <td>0,85</td>
+                <td>0,85</td>
+                <td>0,01</td>
+              </tr>
+              <tr>
+                <td>Zenoh</td>
+                <td>RandomForest</td>
+                <td>0,87</td>
+                <td>0,85</td>
+                <td>0,85</td>
+                <td>0,85</td>
+                <td>0,01</td>
+              </tr>
+            </table>
+          </div>
+          <div class="ans">
+            <b>Resultado.</b> O Zenoh transfere quase perfeito, com queda de
+            0,01. No XRCE, o sentido D3-wifi→D1 cai 0,01 a 0,03. O sentido
+            D1→D3-wifi fica baixo (0,45 e 0,53) por causa de quatro classes com
+            menos de 100 fluxos no teste (RoguePublisher 36, MitM 18,
+            DiscoveryFlood 34, Scan 88), julgadas pela assinatura.
+          </div>
+          <details>
+            <summary>RandomForest na rodada do D2-wifi v4</summary>
+            <div>
+              <div class="rolar">
+                <table>
+                  <tr>
+                    <th>Protocolo</th>
+                    <th>X</th>
+                    <th>D1→D1</th>
+                    <th>X→X</th>
+                    <th>D1→X</th>
+                    <th>X→D1</th>
+                    <th>Queda</th>
+                  </tr>
+                  <tr>
+                    <td>XRCE</td>
+                    <td>D2-wifi v4</td>
+                    <td>0,72</td>
+                    <td>0,72</td>
+                    <td>0,70</td>
+                    <td>0,71</td>
+                    <td>0,01</td>
+                  </tr>
+                  <tr class="piso">
+                    <td>XRCE</td>
+                    <td>D1-r2 (piso)</td>
+                    <td>0,72</td>
+                    <td>0,72</td>
+                    <td>0,71</td>
+                    <td>0,72</td>
+                    <td>0,00</td>
+                  </tr>
+                  <tr>
+                    <td>XRCE</td>
+                    <td>D2 Docker antigo</td>
+                    <td>0,72</td>
+                    <td>0,81</td>
+                    <td>0,65</td>
+                    <td>0,68</td>
+                    <td>0,04</td>
+                  </tr>
+                  <tr>
+                    <td>Zenoh</td>
+                    <td>D2-wifi v4</td>
+                    <td>0,87</td>
+                    <td>0,86</td>
+                    <td>0,85</td>
+                    <td>0,85</td>
+                    <td>0,02</td>
+                  </tr>
+                  <tr class="piso">
+                    <td>Zenoh</td>
+                    <td>D1-r2 (piso)</td>
+                    <td>0,87</td>
+                    <td>0,86</td>
+                    <td>0,85</td>
+                    <td>0,85</td>
+                    <td>0,02</td>
+                  </tr>
+                  <tr>
+                    <td>Zenoh</td>
+                    <td>D2 Docker antigo</td>
+                    <td>0,87</td>
+                    <td>0,98</td>
+                    <td>0,59</td>
+                    <td>0,71</td>
+                    <td>0,16</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Configuração do notebook do grupo (XRCE, sem-ruído, 57 features)
+            </summary>
+            <div>
+              <p>
+                Aqui DoS-Heavy e DoS-Light já entram unidos no treino. O piso é
+                a mesma conta trocando o D2-wifi pelo D1-r2.
+              </p>
+              <div class="rolar">
+                <table>
+                  <tr>
+                    <th>Modelo</th>
+                    <th>Sentido</th>
+                    <th>Macro-F1</th>
+                    <th>Piso</th>
+                  </tr>
+                  <tr>
+                    <td>XGBoost</td>
+                    <td>D2-wifi→D1</td>
+                    <td>0,87</td>
+                    <td>0,95</td>
+                  </tr>
+                  <tr>
+                    <td>XGBoost</td>
+                    <td>D1→D2-wifi</td>
+                    <td>0,88</td>
+                    <td>0,93</td>
+                  </tr>
+                  <tr>
+                    <td>RandomForest</td>
+                    <td>D2-wifi→D1</td>
+                    <td>0,95</td>
+                    <td>0,90</td>
+                  </tr>
+                  <tr>
+                    <td>RandomForest</td>
+                    <td>D1→D2-wifi</td>
+                    <td>0,85</td>
+                    <td>0,91</td>
+                  </tr>
+                </table>
+              </div>
+              <div class="check">
+                <b>Dois pontos abaixo do piso.</b>
+                <ul>
+                  <li>
+                    MitM no sentido D2-wifi→D1 com XGBoost dá F1 0,10, contra
+                    0,67 no piso. No D1, o ping de vigilância do atacante cai no
+                    mesmo fluxo do MitM, e esse ping não foi emulado. O
+                    RandomForest dá 0,72 nos mesmos fluxos, então o método pesa
+                    tanto quanto o dado nessa classe pequena.
+                  </li>
+                  <li>
+                    DiscoveryFlood no sentido D1→D2-wifi dá F1 0,69, contra 1,00
+                    no piso. O modelo acerta os 34 fluxos de DiscoveryFlood e
+                    chama 30 fluxos de Fuzzing emulado de DiscoveryFlood. A
+                    causa está no Fuzzing emulado e ainda não foi investigada.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <div class="check">
+            <b>Compare só dentro da mesma rodada.</b> O D1→D1 do XRCE com
+            XGBoost deu 0,61 numa rodada e 0,75 na outra. As rodadas usaram
+            versões diferentes das bibliotecas, e o Douglas mediu que só a troca
+            de versão muda o macro-F1 em até 0,1193 (média 0,0253).
+          </div>
+        </div>
+      </div>
+
+      <div class="ex f2">
+        <div class="head">
+          <span class="tag f2">Controles</span>
+          <h3>O modelo aprende o ataque ou o cenário?</h3>
+        </div>
+        <div class="body">
+          <ul>
+            <li>
+              <b>A-perm, rótulos embaralhados.</b> O modelo precisa cair perto
+              do acaso (macro-F1 até 0,25). Passou em 16 de 16 avaliações na
+              rodada do D2-wifi v4 e em 12 de 12 na do D3-wifi. O sinal
+              aprendido vem do ataque.
+            </li>
+            <li>
+              <b>A+SP, porta de origem de volta.</b> Passou em 13 de 28 na
+              rodada do D2-wifi v4 e em 8 de 20 na do D3-wifi. A porta melhora
+              até o D1→D1-r2, que é físico contra físico. Ela entrega a
+              ferramenta de ataque, por isso as portas ficam fora do conjunto A.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ex f3">
+        <div class="head">
+          <span class="tag f3">SHAP por classe</span>
+          <h3>O modelo de cada dataset usa as mesmas features que o do D1?</h3>
+        </div>
+        <div class="body">
+          <div class="why">
+            <b>Como ler.</b> Cada dataset treina seu XGBoost. O SHAP explica
+            todos nos mesmos fluxos, uma amostra do teste do D1 com até 400
+            fluxos por classe. O número é quantas das 10 features de maior
+            |SHAP| médio coincidem com as do modelo do D1. Entre parênteses vem
+            o Jaccard, em comum dividido por 20 menos em comum. Com 5 em comum,
+            5 ÷ 15 = 0,33.
+          </div>
+          <p><b>XRCE, DoS unido, rodada do D2-wifi v4</b></p>
+          <div class="rolar">
+            <table>
+              <tr>
+                <th>Classe</th>
+                <th>D1 × D2-wifi v4</th>
+                <th>D1 × D2 Docker</th>
+                <th>D1 × D1-r2 (piso)</th>
+              </tr>
+              <tr>
+                <td>Benign</td>
+                <td>5 (0,33)</td>
+                <td>5 (0,33)</td>
+                <td>6 (0,43)</td>
+              </tr>
+              <tr>
+                <td>DiscoveryFlood</td>
+                <td>7 (0,54)</td>
+                <td>2 (0,11)</td>
+                <td>8 (0,67)</td>
+              </tr>
+              <tr>
+                <td>DoS</td>
+                <td>5 (0,33)</td>
+                <td>5 (0,33)</td>
+                <td>7 (0,54)</td>
+              </tr>
+              <tr>
+                <td>Fuzzing</td>
+                <td>6 (0,43)</td>
+                <td>7 (0,54)</td>
+                <td>8 (0,67)</td>
+              </tr>
+              <tr>
+                <td>MitM</td>
+                <td>7 (0,54)</td>
+                <td>4 (0,25)</td>
+                <td>6 (0,43)</td>
+              </tr>
+              <tr>
+                <td>RoguePublisher</td>
+                <td>8 (0,67)</td>
+                <td>7 (0,54)</td>
+                <td>8 (0,67)</td>
+              </tr>
+              <tr>
+                <td>Scan</td>
+                <td>5 (0,33)</td>
+                <td>8 (0,67)</td>
+                <td>6 (0,43)</td>
+              </tr>
+              <tr>
+                <td><b>Média do Jaccard</b></td>
+                <td><b>0,45</b></td>
+                <td><b>0,40</b></td>
+                <td><b>0,55</b></td>
+              </tr>
+            </table>
+          </div>
+          <p><b>Zenoh, DoS unido, rodada do D2-wifi v4</b></p>
+          <div class="rolar">
+            <table>
+              <tr>
+                <th>Classe</th>
+                <th>D1 × D2-wifi v4</th>
+                <th>D1 × D2 Docker</th>
+                <th>D1 × D1-r2 (piso)</th>
+              </tr>
+              <tr>
+                <td>Benign</td>
+                <td>6 (0,43)</td>
+                <td>4 (0,25)</td>
+                <td>5 (0,33)</td>
+              </tr>
+              <tr>
+                <td>DiscoveryFlood</td>
+                <td>7 (0,54)</td>
+                <td>5 (0,33)</td>
+                <td>8 (0,67)</td>
+              </tr>
+              <tr>
+                <td>DoS</td>
+                <td>6 (0,43)</td>
+                <td>5 (0,33)</td>
+                <td>6 (0,43)</td>
+              </tr>
+              <tr>
+                <td>Fuzzing</td>
+                <td>6 (0,43)</td>
+                <td>6 (0,43)</td>
+                <td>6 (0,43)</td>
+              </tr>
+              <tr>
+                <td>MitM</td>
+                <td>7 (0,54)</td>
+                <td>4 (0,25)</td>
+                <td>7 (0,54)</td>
+              </tr>
+              <tr>
+                <td>RoguePublisher</td>
+                <td>6 (0,43)</td>
+                <td>4 (0,25)</td>
+                <td>8 (0,67)</td>
+              </tr>
+              <tr>
+                <td>Scan</td>
+                <td>7 (0,54)</td>
+                <td>5 (0,33)</td>
+                <td>7 (0,54)</td>
+              </tr>
+              <tr>
+                <td><b>Média do Jaccard</b></td>
+                <td><b>0,48</b></td>
+                <td><b>0,31</b></td>
+                <td><b>0,51</b></td>
+              </tr>
+            </table>
+          </div>
+          <div class="ans">
+            <b>Resultado.</b> No Zenoh, o D2-wifi v4 fica perto do piso (0,48
+            contra 0,51) e acima do Docker antigo (0,31). No XRCE, fica entre os
+            dois (0,45, contra 0,55 do piso e 0,40 do Docker).
+          </div>
+          <p class="det">
+            Na rodada do D3-wifi, com 8 classes, a média do Jaccard de D1 ×
+            D3-wifi foi 0,49 no XRCE e 0,49 no Zenoh. Na mesma rodada, D1 ×
+            D2-wifi deu 0,63 e 0,53.
+          </p>
+          <div class="check">
+            <b>O Jaccard do top 10 muda entre rodadas.</b> O mesmo par D1 ×
+            D2-wifi no XRCE, com 8 classes, deu 0,52 na rodada do D2-wifi v4 e
+            0,63 na do D3-wifi. Compare só números da mesma rodada e sempre com
+            o piso ao lado.
+          </div>
+        </div>
+      </div>
+
+      <div class="ex f1">
+        <div class="head">
+          <span class="tag f1">NetSecBed-wifi</span>
+          <h3>Ataques próprios dos protocolos</h3>
+        </div>
+        <div class="body">
+          <p>
+            Treze ataques de protocolo, 7 do XRCE e 6 do Zenoh, comparados com a
+            captura física de referência. Macro-F1 com o conjunto A.
+          </p>
+          <div class="rolar">
+            <table>
+              <tr>
+                <th>Protocolo</th>
+                <th>Modelo</th>
+                <th>físico→físico</th>
+                <th>físico→wifi</th>
+                <th>wifi→físico</th>
+              </tr>
+              <tr>
+                <td>XRCE</td>
+                <td>XGBoost</td>
+                <td>0,714</td>
+                <td>0,607</td>
+                <td>0,736</td>
+              </tr>
+              <tr>
+                <td>XRCE</td>
+                <td>RandomForest</td>
+                <td>0,714</td>
+                <td>0,697</td>
+                <td>0,725</td>
+              </tr>
+              <tr>
+                <td>Zenoh</td>
+                <td>XGBoost</td>
+                <td>0,975</td>
+                <td>0,614</td>
+                <td>0,492</td>
+              </tr>
+              <tr>
+                <td>Zenoh</td>
+                <td>RandomForest</td>
+                <td>0,975</td>
+                <td>0,637</td>
+                <td>0,392</td>
+              </tr>
+            </table>
+          </div>
+          <div class="ans">
+            <b>Resultado.</b> O XRCE transfere bem. As quatro classes grandes
+            (Benign, UdpDos, TimeDesync e MalformedInject) ficam entre 0,998 e
+            1,000 nos dois cenários. As classes Zenoh têm de 39 a 192 fluxos e
+            são julgadas pela assinatura, que o portão conferiu. A média do
+            Jaccard do SHAP foi 0,46 no XRCE e 0,37 no Zenoh.
+          </div>
+        </div>
+      </div>
+
+      <h2 class="titulo-areas" id="areas">As quatro áreas</h2>
+
+      <section class="area" data-area="desempenho" id="area-desempenho">
+        <div class="area-head f1">
+          <span class="tag">Área 1 · Kimberlim</span>
+          <h2>Desempenho com treino e teste cruzados</h2>
+          <p class="pergunta">
+            Quanto muda o desempenho ao trocar o cenário de treino ou de teste?
+          </p>
+        </div>
+        <div class="why">
+          <b>Método.</b> Treina Random Forest e XGBoost multiclasse em D1 e em
+          D2 e avalia as quatro combinações, D1→D1, D1→D2, D2→D1 e D2→D2. Depois
+          inclui o D3. Mede F1-score, precision e recall, no geral e por classe,
+          e aponta as classes que mais perdem recall na troca de cenário.
+        </div>
+        <p class="det">
+          <b>Entrega.</b> Matrizes de confusão, CSV das métricas com suporte e
+          síntese das diferenças entre treino interno e cruzado.
+        </p>
+        <div class="why">
+          <b>O que já existe.</b> A transferência do Douglas, com XGBoost e
+          RandomForest, D1 contra D2-wifi v4, D3-wifi e o piso D1-r2, está na
+          <a href="#parte-5">Parte 5</a>.
+        </div>
+        <div class="pendente">
+          <b>Status.</b> Aguardando o resultado da Kimberlim. Ainda não foi
+          adicionado a esta página.
+        </div>
+      </section>
+
+      <section class="area" data-area="features" id="area-features">
+        <div class="area-head f2">
+          <span class="tag">Área 2 · Arthur</span>
+          <h2>Importância das features por classe</h2>
+          <p class="pergunta">
+            As features relevantes em D1 continuam relevantes em D2 e D3?
+          </p>
+        </div>
+        <div class="why">
+          <b>Método.</b> Para cada cenário, monta alvos um-contra-resto para as
+          oito classes e calcula a informação mútua entre features e alvo no
+          treino. Ajusta um Random Forest por classe e calcula a importância por
+          permutação na validação, com average precision. Compara os rankings
+          entre cenários com Jaccard no top 10 e Spearman.
+        </div>
+        <p class="det">
+          <b>Entrega.</b> Rankings com suporte, mapa de calor da concordância e
+          interpretação para D1 × D2 e D3.
+        </p>
+        <div class="why">
+          <b>O que já existe.</b> O consenso de features de 26/11 está na
+          <a href="#parte-3">Parte 3</a>, e o SHAP por classe do Douglas, com
+          Jaccard do top 10, está na <a href="#parte-5">Parte 5</a>.
+        </div>
+        <div class="pendente">
+          <b>Status.</b> Aguardando o resultado do Arthur. Ainda não foi
+          adicionado a esta página.
+        </div>
+      </section>
+
+      <section class="area" data-area="distancia" id="area-distancia">
+        <div class="area-head f3">
+          <span class="tag">Área 3 · Mirieli</span>
+          <h2>Similaridade das distribuições</h2>
+          <p class="pergunta">
+            Em quais classes a distância entre os cenários é maior?
+          </p>
+        </div>
+        <div class="why">
+          <b>Método.</b> Usa os blocos de teste e pareia o número de fluxos por
+          classe e bloco. Mede a distância de Jensen-Shannon em histogramas com
+          bordas comuns e a distância de Fréchet nas features de fluxo,
+          começando por duração, volume de pacotes e intervalos. Compara D1 ×
+          D2, D1 × D3 e D2 × D3 com a distância entre blocos do próprio D1.
+        </div>
+        <p class="det">
+          <b>Entrega.</b> Mapas de calor, CSV por classe e par de cenários,
+          suporte por bloco e interpretação das maiores distâncias.
+        </p>
+        <div class="pendente">
+          <b>Status.</b> Aguardando resultado. Ainda não foi adicionado a esta
+          página.
+        </div>
+      </section>
+
+      <section class="area" data-area="xai" id="area-xai">
+        <div class="area-head f4">
+          <span class="tag">Área 4 · Amanda</span>
+          <h2>Explicações do modelo com SHAP</h2>
+          <p class="pergunta">
+            As explicações do mesmo modelo mudam quando muda o dataset?
+          </p>
+        </div>
+        <div class="why">
+          <b>Método.</b> Treina um XGBoost binário (Benign contra ataque) só em
+          D1, congela esse modelo e calcula a média de |SHAP| nos testes de D1,
+          D2 e D3. Se as explicações mudam, o modelo enxerga o cenário de outro
+          jeito, mesmo quando acerta.
+        </div>
+        <div class="ans">
+          <b>Status.</b> Concluído para a v2 (principal) e a v1, com o D2 e o D3
+          antigos do Docker. O resultado está abaixo.
+        </div>
+        <div class="check">
+          <b>Atenção aos datasets.</b> Os gráficos desta área usam o D2 Docker
+          antigo (3 nós) e o D3 Docker antigo (100 nós). O SHAP por classe com o
+          D2-wifi v4, o D3-wifi e o piso D1-r2 está na
+          <a href="#parte-5">Parte 5</a>.
+        </div>
+        <h2>Quatro perguntas antes do gráfico</h2>
+        <div class="card sun">
+          <ol class="steps">
+            <li>
+              <b>O que o modelo vê?</b> Um fluxo de rede, ou seja, uma conversa
+              entre dois endereços resumida em números como duração, bytes e
+              intervalo entre pacotes. Cada número é uma <i>feature</i>.
+            </li>
+            <li>
+              <b>O que o modelo decide?</b> Se o fluxo é Benign ou ataque. O
+              XGBoost devolve uma <i>margem</i>, um placar em que número
+              positivo puxa para ataque e negativo puxa para Benign.
+            </li>
+            <li>
+              <b>O que o SHAP mede?</b> Quanto cada feature somou ou tirou desse
+              placar, para um fluxo específico.
+            </li>
+            <li>
+              <b>Por que o modelo fica fixo?</b> O mesmo modelo, treinado só em
+              D1, explica os testes de D1, D2 e D3. Se o gráfico muda, a mudança
+              veio dos dados, porque o modelo é o mesmo.
+            </li>
+          </ol>
+        </div>
+
+        <div class="ex f1 det">
+          <div class="head">
+            <span class="tag f1">Bloco 1</span>
+            <h2>Um valor SHAP na mão</h2>
+            <p>
+              Um modelo de brinquedo com três features. Mexa nos controles e
+              veja cada feature empurrar o placar.
+            </p>
+          </div>
+          <div class="body">
+            <div class="slider">
+              <label for="piat">Intervalo médio entre pacotes (ms)</label>
+              <input id="piat" type="range" min="1" max="200" value="10" />
+              <output id="piat-out">10</output>
+            </div>
+            <div class="slider">
+              <label for="minps">Menor pacote do fluxo (bytes)</label>
+              <input id="minps" type="range" min="40" max="200" value="120" />
+              <output id="minps-out">120</output>
+            </div>
+            <div class="slider">
+              <label for="dur">Duração do fluxo (ms)</label>
+              <input
+                id="dur"
+                type="range"
+                min="0"
+                max="2000"
+                step="10"
+                value="1000"
+              />
+              <output id="dur-out">1000</output>
+            </div>
+
+            <div class="legend">
+              <span style="--c: var(--coral)">puxa para ataque</span>
+              <span style="--c: var(--teal)">puxa para Benign</span>
+            </div>
+            <div class="bars" id="toy-bars"></div>
+            <div class="calc" id="toy-sum"></div>
+            <div class="ans" id="toy-verdict"></div>
+
+            <div class="why">
+              <b>Por que somar.</b> O SHAP reparte o placar entre as features.
+              Placar médio mais as contribuições dá o placar do fluxo. Um DoS
+              manda pacotes colados, então intervalo curto puxa para ataque.
+            </div>
+            <div class="check">
+              <b>Modelo de brinquedo.</b> Os pesos desta caixa foram inventados
+              para ensinar. O XGBoost real tem 57 features e centenas de
+              árvores, mas a soma funciona do mesmo jeito.
+            </div>
+          </div>
+        </div>
+
+        <div class="ex f2 det">
+          <div class="head">
+            <span class="tag f2">Bloco 2</span>
+            <h2>Da explicação de um fluxo ao gráfico de barras</h2>
+            <p>
+              O gráfico do projeto resume milhares de fluxos numa barra por
+              feature.
+            </p>
+          </div>
+          <div class="body">
+            <p>
+              Imagine dois fluxos. No primeiro, uma feature soma +2 ao placar.
+              No segundo, a mesma feature tira 2.
+            </p>
+            <div class="calc">média do SHAP = (+2 + (−2)) / 2 = 0</div>
+            <div class="calc">média do |SHAP| = (2 + 2) / 2 = 2</div>
+            <div class="why">
+              <b>Por que usar o módulo.</b> A média simples apagaria uma feature
+              que decide muito nos dois sentidos. Com o módulo, a barra mostra
+              quanto a feature pesa, para qualquer lado.
+            </div>
+          </div>
+        </div>
+
+        <div class="ex f3">
+          <div class="head">
+            <span class="tag f3 det">Bloco 3</span>
+            <h2>O gráfico real: modelo fixo em D1, três testes</h2>
+            <p>
+              Média de |SHAP| das cinco features que mais pesam. Troque a versão
+              do dataset.
+            </p>
+          </div>
+          <div class="body">
+            <div class="toggle" role="group" aria-label="Versão do dataset">
+              <button type="button" data-version="v2" aria-pressed="true">
+                v2 (principal)
+              </button>
+              <button type="button" data-version="v1" aria-pressed="false">
+                v1 (comparação)
+              </button>
+            </div>
+            <div class="legend">
+              <span style="--c: var(--sky)">D1 físico</span>
+              <span style="--c: var(--teal)">D2 Docker antigo, 3 nós</span>
+              <span style="--c: var(--grape)">D3 Docker antigo, 100 nós</span>
+            </div>
+            <div class="bars" id="real-bars"></div>
+            <p id="real-note"></p>
+            <div class="why">
+              <b>O que as cinco features da v2 medem.</b>
+              <details>
+                <summary>Como ler os nomes</summary>
+                <table>
+                  <tr>
+                    <th>Parte do nome</th>
+                    <th>Quer dizer</th>
+                  </tr>
+                  <tr>
+                    <td><i>src2dst</i></td>
+                    <td>
+                      Ida, de quem mandou o primeiro pacote para o outro lado
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><i>dst2src</i></td>
+                    <td>Volta, a resposta do outro lado</td>
+                  </tr>
+                  <tr>
+                    <td><i>bidirectional</i></td>
+                    <td>Ida e volta juntas</td>
+                  </tr>
+                  <tr>
+                    <td><i>mean</i>, <i>min</i>, <i>stddev</i></td>
+                    <td>Média, menor valor e desvio padrão</td>
+                  </tr>
+                  <tr>
+                    <td><i>piat</i></td>
+                    <td>
+                      Intervalo entre a chegada de um pacote e a do próximo
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><i>ps</i></td>
+                    <td>Tamanho do pacote, em bytes</td>
+                  </tr>
+                  <tr>
+                    <td><i>duration</i>, <i>bytes</i></td>
+                    <td>Duração da conversa e total de bytes</td>
+                  </tr>
+                  <tr>
+                    <td><i>_ms</i></td>
+                    <td>Medido em milissegundos</td>
+                  </tr>
+                </table>
+              </details>
+              <ol class="steps">
+                <li>
+                  <b>src2dst_mean_piat_ms.</b> Tempo médio entre pacotes, na
+                  ida. Um DoS manda pacotes colados.
+                </li>
+                <li>
+                  <b>dst2src_duration_ms.</b> Por quanto tempo o outro lado
+                  respondeu.
+                </li>
+                <li>
+                  <b>bidirectional_min_ps.</b> O menor pacote da conversa. Muda
+                  entre físico e Docker (60 contra 42 bytes no DoS).
+                </li>
+                <li>
+                  <b>bidirectional_bytes.</b> Total de bytes, ida e volta.
+                </li>
+                <li>
+                  <b>dst2src_stddev_piat_ms.</b> O quanto o ritmo da volta
+                  varia. Baixo quer dizer ritmo regular.
+                </li>
+              </ol>
+              O SHAP prova o uso. O motivo de cada uma é leitura nossa, não
+              testada.
+            </div>
+            <details class="det">
+              <summary>Todas as 57 features do modelo</summary>
+              <p>
+                São 19 medidas, cada uma contada em três sentidos: ida e volta
+                juntas (bidirectional), só a ida (src2dst) e só a volta
+                (dst2src). As flags são marcas do TCP, então só aparecem em
+                conversas TCP. A coluna de ataque é leitura nossa, ainda não
+                testada.
+              </p>
+              <table class="lista-features">
+                <tr>
+                  <th>Features</th>
+                  <th>O que mede</th>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />duration_<wbr />ms</code
+                    ><br /><code>src2dst_duration_ms</code><br /><code
+                      >dst2src_<wbr />duration_<wbr />ms</code
+                    >
+                  </td>
+                  <td>
+                    Duração da conversa, do primeiro ao último pacote.
+                    <i>Pode marcar: Scan (conversas curtas), MitM.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />packets</code><br /><code
+                      >src2dst_packets</code
+                    ><br /><code>dst2src_<wbr />packets</code>
+                  </td>
+                  <td>
+                    Quantos pacotes passaram.
+                    <i>Pode marcar: DoS, DiscoveryFlood.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />bytes</code><br /><code
+                      >src2dst_bytes</code
+                    ><br /><code>dst2src_<wbr />bytes</code>
+                  </td>
+                  <td>Total de bytes trocados. <i>Pode marcar: DoS.</i></td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />min_<wbr />ps</code><br /><code
+                      >src2dst_min_ps</code
+                    ><br /><code>dst2src_<wbr />min_<wbr />ps</code>
+                  </td>
+                  <td>
+                    Tamanho do menor pacote.
+                    <i
+                      >Pode marcar: Nenhum. Muda com o ambiente (60 B no físico,
+                      42 B no Docker).</i
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />mean_<wbr />ps</code><br /><code
+                      >src2dst_mean_ps</code
+                    ><br /><code>dst2src_<wbr />mean_<wbr />ps</code>
+                  </td>
+                  <td>
+                    Tamanho médio dos pacotes. <i>Pode marcar: Fuzzing.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />stddev_<wbr />ps</code
+                    ><br /><code>src2dst_stddev_ps</code><br /><code
+                      >dst2src_<wbr />stddev_<wbr />ps</code
+                    >
+                  </td>
+                  <td>
+                    O quanto o tamanho dos pacotes varia.
+                    <i>Pode marcar: Fuzzing.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />max_<wbr />ps</code><br /><code
+                      >src2dst_max_ps</code
+                    ><br /><code>dst2src_<wbr />max_<wbr />ps</code>
+                  </td>
+                  <td>Tamanho do maior pacote. <i>Pode marcar: Fuzzing.</i></td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />min_<wbr />piat_<wbr />ms</code
+                    ><br /><code>src2dst_min_piat_ms</code><br /><code
+                      >dst2src_<wbr />min_<wbr />piat_<wbr />ms</code
+                    >
+                  </td>
+                  <td>
+                    Menor intervalo entre dois pacotes seguidos.
+                    <i>Pode marcar: DoS.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />mean_<wbr />piat_<wbr />ms</code
+                    ><br /><code>src2dst_mean_piat_ms</code><br /><code
+                      >dst2src_<wbr />mean_<wbr />piat_<wbr />ms</code
+                    >
+                  </td>
+                  <td>
+                    Intervalo médio entre pacotes.
+                    <i>Pode marcar: DoS, DiscoveryFlood.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code
+                      >bidirectional_<wbr />stddev_<wbr />piat_<wbr />ms</code
+                    ><br /><code>src2dst_stddev_piat_ms</code><br /><code
+                      >dst2src_<wbr />stddev_<wbr />piat_<wbr />ms</code
+                    >
+                  </td>
+                  <td>
+                    O quanto o intervalo entre pacotes varia. Baixo quer dizer
+                    ritmo regular.
+                    <i
+                      >Pode marcar: Ataques feitos por ferramenta automática.</i
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />max_<wbr />piat_<wbr />ms</code
+                    ><br /><code>src2dst_max_piat_ms</code><br /><code
+                      >dst2src_<wbr />max_<wbr />piat_<wbr />ms</code
+                    >
+                  </td>
+                  <td>
+                    Maior pausa entre dois pacotes.
+                    <i>Pode marcar: MitM (atraso no meio do caminho).</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />syn_<wbr />packets</code
+                    ><br /><code>src2dst_syn_packets</code><br /><code
+                      >dst2src_<wbr />syn_<wbr />packets</code
+                    >
+                  </td>
+                  <td>
+                    Pacotes com a flag SYN, que pede para abrir uma conexão TCP.
+                    <i>Pode marcar: Scan.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />ack_<wbr />packets</code
+                    ><br /><code>src2dst_ack_packets</code><br /><code
+                      >dst2src_<wbr />ack_<wbr />packets</code
+                    >
+                  </td>
+                  <td>
+                    Pacotes com a flag ACK, que confirma o que chegou.
+                    <i>Pode marcar: Volume de tráfego TCP.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />psh_<wbr />packets</code
+                    ><br /><code>src2dst_psh_packets</code><br /><code
+                      >dst2src_<wbr />psh_<wbr />packets</code
+                    >
+                  </td>
+                  <td>
+                    Pacotes com a flag PSH, que pede entrega imediata do dado.
+                    <i>Pode marcar: Volume de tráfego TCP.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />rst_<wbr />packets</code
+                    ><br /><code>src2dst_rst_packets</code><br /><code
+                      >dst2src_<wbr />rst_<wbr />packets</code
+                    >
+                  </td>
+                  <td>
+                    Pacotes com a flag RST, que corta ou recusa uma conexão.
+                    <i>Pode marcar: Scan (porta fechada responde RST).</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />fin_<wbr />packets</code
+                    ><br /><code>src2dst_fin_packets</code><br /><code
+                      >dst2src_<wbr />fin_<wbr />packets</code
+                    >
+                  </td>
+                  <td>
+                    Pacotes com a flag FIN, que fecha a conexão.
+                    <i>Pode marcar: Pouca ligação.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />urg_<wbr />packets</code
+                    ><br /><code>src2dst_urg_packets</code><br /><code
+                      >dst2src_<wbr />urg_<wbr />packets</code
+                    >
+                  </td>
+                  <td>
+                    Pacotes com a flag URG, de dado urgente. Quase nunca usada.
+                    <i>Pode marcar: Pouca ligação.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />cwr_<wbr />packets</code
+                    ><br /><code>src2dst_cwr_packets</code><br /><code
+                      >dst2src_<wbr />cwr_<wbr />packets</code
+                    >
+                  </td>
+                  <td>
+                    Pacotes com a flag CWR, que avisa que o envio foi reduzido
+                    por congestionamento. <i>Pode marcar: Pouca ligação.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="nomes">
+                    <code>bidirectional_<wbr />ece_<wbr />packets</code
+                    ><br /><code>src2dst_ece_packets</code><br /><code
+                      >dst2src_<wbr />ece_<wbr />packets</code
+                    >
+                  </td>
+                  <td>
+                    Pacotes com a flag ECE, que avisa que a rede está
+                    congestionada. <i>Pode marcar: Pouca ligação.</i>
+                  </td>
+                </tr>
+              </table>
+            </details>
+            <div class="why res">
+              <b>Por que a v2.</b> Na v1, os fluxos da vítima desviados pelo
+              MitM ficaram como Benign, porque a regra só olhava o IP do
+              atacante. A v2 também confere o MAC (endereço da placa de rede) e
+              passa de 55 a 60 fluxos por dataset para MitM. O resto dos dados
+              ficou igual.
+            </div>
+            <div class="why det">
+              <b>Por que a v2 é a principal.</b> No ataque MitM (Man in the
+              Middle, o atacante no meio da conversa), o
+              <span class="var">arpspoof</span> engana a rede para que a
+              telemetria da vítima (nó 1) passe pelo atacante. Ele não cria
+              fluxo próprio. Os fluxos desviados chegam à captura com o IP da
+              vítima e o MAC do atacante (MAC é o endereço físico da placa de
+              rede).
+              <ul>
+                <li>
+                  <b>Regra da v1.</b> Só marcava como ataque o fluxo com o IP do
+                  atacante. Os fluxos desviados ficaram como Benign, e a
+                  variante <span class="var">limpo</span> não tinha nenhum fluxo
+                  MitM.
+                </li>
+                <li>
+                  <b>Regra da v2.</b> Um fluxo sem o IP do atacante vira MitM
+                  quando um dos lados tem o MAC do atacante junto de um IP que
+                  pertence a outro aparelho.
+                </li>
+                <li>
+                  <b>O que mudou.</b> Só o rótulo. Passaram de Benign para MitM
+                  58, 60 e 60 fluxos no XRCE (D1, D2, D3) e 60, 55 e 56 no
+                  Zenoh. O total de fluxos, as outras classes e as colunas
+                  ficaram iguais.
+                </li>
+                <li>
+                  <b>Limite.</b> O nfstream (programa que monta os fluxos)
+                  guarda o MAC do primeiro pacote. Um fluxo aberto antes do
+                  desvio continua Benign, então o MitM marca cerca de um fluxo
+                  por janela de ataque.
+                </li>
+              </ul>
+              A orientação é que quem usa o Benign como referência troque a v1
+              pela v2. Como o alvo é Benign contra ataque, esse é o caso desta
+              análise. A v1 fica para comparação. Fonte:
+              <span class="var">datasets/v2/CHANGELOG.md</span>.
+            </div>
+          </div>
+        </div>
+
+        <h2>O que a comparação mostrou</h2>
+        <div class="det">
+          <p>
+            Números de <span class="var">make comparar</span>. A correlação de
+            Spearman compara só a ordem das barras, e 1 quer dizer ordem
+            idêntica.
+          </p>
+          <table>
+            <tr>
+              <th>Medida (D1 contra D2)</th>
+              <th>v2</th>
+              <th>v1</th>
+            </tr>
+            <tr>
+              <td>Spearman</td>
+              <td>0,9994</td>
+              <td>0,9999</td>
+            </tr>
+            <tr>
+              <td>Top 10 igual</td>
+              <td>sim</td>
+              <td>sim</td>
+            </tr>
+            <tr>
+              <td>Queda de <span class="var">bidirectional_min_ps</span></td>
+              <td>13%</td>
+              <td>6%</td>
+            </tr>
+          </table>
+          <p>
+            Para ver quem fica mais perto de quem, some, em todas as features, a
+            diferença absoluta de |SHAP| entre dois cenários. Quanto menor a
+            soma, mais parecidos os gráficos.
+          </p>
+          <table>
+            <tr>
+              <th>Par</th>
+              <th>v2</th>
+              <th>v1</th>
+            </tr>
+            <tr>
+              <td>D1 contra D2</td>
+              <td>0,39</td>
+              <td>0,35</td>
+            </tr>
+            <tr>
+              <td>D1 contra D3</td>
+              <td>0,45</td>
+              <td>0,43</td>
+            </tr>
+            <tr>
+              <td>D2 contra D3</td>
+              <td>0,09</td>
+              <td>0,08</td>
+            </tr>
+          </table>
+          <p>
+            Na amostra v2, o menor pacote do ataque DoS tem 60 bytes em D1 e 42
+            bytes em D2 e D3. A mesma classe tem pacotes de tamanhos diferentes
+            no físico e no Docker.
+          </p>
+        </div>
+        <div class="ans">
+          <b>Conclusão.</b> O modelo usa as mesmas features, na mesma ordem, em
+          D1 e D2. A única queda visível é na feature de tamanho de pacote, e a
+          diferença de 60 contra 42 bytes sugere que ela vem da emulação. D3
+          fica quase igual a D2, então escalar para 100 nós mudou menos que
+          trocar o físico pelo Docker.
+        </div>
+        <div class="check res">
+          <b>Limite.</b> Cada número vem de uma única rodada, então diferenças
+          muito pequenas podem ser acaso.
+        </div>
+        <div class="check det">
+          <b>Limite.</b> Cada número vem de uma execução, com uma semente. Sem
+          intervalo de confiança, diferenças de poucos centésimos podem ser
+          ruído.
+        </div>
+
+        <div class="det">
+          <h2>Teste rápido</h2>
+          <details>
+            <summary>
+              Se as barras de D1 e D2 ficam iguais, o que isso diz?
+            </summary>
+            <div>
+              O modelo treinado no físico usa as mesmas features, com o mesmo
+              peso, para decidir no emulado. Nesse ponto, a emulação imita bem o
+              físico.
+            </div>
+          </details>
+          <details>
+            <summary>Por que treinar só em D1 e não em cada cenário?</summary>
+            <div>
+              Com três modelos, uma diferença no gráfico poderia vir do modelo
+              ou dos dados. Com um modelo só, ela vem dos dados.
+            </div>
+          </details>
+          <details>
+            <summary>
+              Uma feature de tamanho de pacote cai de D1 para D2. Qual suspeita
+              checar?
+            </summary>
+            <div>
+              O LEIA-ME dos datasets diz que o menor quadro tem 60 bytes no
+              físico e 42 bytes no Docker. A queda pode vir desse detalhe da
+              emulação.
+            </div>
+          </details>
+        </div>
+
+        <h2>Resumo e armadilhas</h2>
+        <p>
+          Armadilha aqui é um erro comum ao ler um gráfico SHAP, uma conclusão
+          que parece certa e passa do que o gráfico prova.
+        </p>
+        <table class="det">
+          <tr>
+            <th>Termo</th>
+            <th>Em uma linha</th>
+          </tr>
+          <tr>
+            <td>Feature</td>
+            <td>Um número que resume o fluxo, como duração ou bytes</td>
+          </tr>
+          <tr>
+            <td>Margem</td>
+            <td>Placar do XGBoost. Positivo puxa para ataque</td>
+          </tr>
+          <tr>
+            <td>SHAP</td>
+            <td>Quanto uma feature somou ou tirou do placar de um fluxo</td>
+          </tr>
+          <tr>
+            <td>Média de |SHAP|</td>
+            <td>Peso médio da feature em muitos fluxos, para qualquer lado</td>
+          </tr>
+        </table>
+        <div class="check">
+          <b
+            >Armadilha 1. Barra alta quer dizer que o modelo usa a feature, e só
+            isso.</b
+          >
+          A causa do ataque pode ser outra. No D1, o menor pacote de DoS tem 60
+          bytes, e o modelo pode reconhecer o DoS por isso. O ataque em si é a
+          enxurrada de mensagens. Se o Docker muda o tamanho, o modelo pode
+          errar.
+        </div>
+        <div class="check det">
+          <b>Armadilha 2.</b> Features parecidas, como duas durações, podem
+          trocar o crédito entre si de uma amostra para outra. Na v2, a duração
+          total quase some e a duração de volta cresce.
+        </div>
+
+        <div class="det">
+          <h3>Onde fica cada coisa no repositório da área XAI</h3>
+          <table>
+            <tr>
+              <th>Pasta ou arquivo</th>
+              <th>O que guarda</th>
+            </tr>
+            <tr>
+              <td><span class="var">datasets/</span> (raiz)</td>
+              <td>
+                Zips e LEIA-ME da v1, da v2 e do NetSecBed. O NetSecBed é outra
+                campanha e fica fora da análise
+              </td>
+            </tr>
+            <tr>
+              <td><span class="var">xai/notebooks/</span></td>
+              <td>
+                O notebook da equipe, sem mudança, e o
+                <span class="var">xai-amanda.ipynb</span>, gerado a partir dele
+              </td>
+            </tr>
+            <tr>
+              <td><span class="var">xai/scripts/</span></td>
+              <td>
+                O gerador do notebook e o
+                <span class="var">comparar_shap.py</span>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="var">xai/amostras/</span></td>
+              <td>
+                Cache da amostra v2, criado pelo
+                <span class="var">make run</span>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="var">xai/resultados/</span></td>
+              <td>
+                Figuras, CSVs, manifestos e notebook executado de cada versão,
+                mais a comparação. Apagado e refeito a cada
+                <span class="var">make run</span>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="var">xai/analise/</span></td>
+              <td>O texto da comparação D1, D2 e D3</td>
+            </tr>
+            <tr>
+              <td><span class="var">dev-docs/</span></td>
+              <td>Plano, visão geral e esta página. Fica fora do git</td>
+            </tr>
+            <tr>
+              <td><span class="var">Makefile</span></td>
+              <td>
+                Os comandos. <span class="var">make todas</span> roda v2 e v1, e
+                <span class="var">make comparar</span> compara os cenários
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <h2 id="conclusao">Conclusão conjunta</h2>
+      <p>
+        A resposta à pergunta do projeto junta as quatro áreas. Cada linha
+        resume o que já se achou para o D2 e para o D3. As duas primeiras linhas
+        usam os datasets novos.
+      </p>
+      <div class="rolar">
+        <table>
+          <tr>
+            <th>Área</th>
+            <th>D1 × D2</th>
+            <th>D3</th>
+          </tr>
+          <tr>
+            <td>Transferência (Douglas)</td>
+            <td>
+              D2-wifi v4. No Zenoh cai 0,01, quase o mesmo que o piso. No XRCE,
+              treinar no D2-wifi v4 e testar no D1 empata com treinar no D1.
+            </td>
+            <td>
+              D3-wifi. No Zenoh cai 0,01. No XRCE, D3-wifi→D1 fica perto do
+              teto, e D1→D3-wifi cai por classes raras.
+            </td>
+          </tr>
+          <tr>
+            <td>SHAP por classe (Douglas)</td>
+            <td>
+              D2-wifi v4. Top 10 em comum perto do piso no Zenoh (0,48 contra
+              0,51) e entre o Docker e o piso no XRCE (0,45 contra 0,55).
+            </td>
+            <td>
+              D3-wifi. Média 0,49 nos dois protocolos, numa rodada à parte.
+            </td>
+          </tr>
+          <tr>
+            <td>Desempenho</td>
+            <td>Aguardando resultado</td>
+            <td>Aguardando resultado</td>
+          </tr>
+          <tr>
+            <td>Features</td>
+            <td>Aguardando resultado</td>
+            <td>Aguardando resultado</td>
+          </tr>
+          <tr>
+            <td>Distância</td>
+            <td>Aguardando resultado</td>
+            <td>Aguardando resultado</td>
+          </tr>
+          <tr>
+            <td>XAI (Amanda, Docker antigo)</td>
+            <td>
+              Mesmas features, na mesma ordem. Só o menor pacote cai (1,78 para
+              1,55), e a diferença de 60 contra 42 bytes sugere efeito da
+              emulação.
+            </td>
+            <td>
+              Quase igual ao D2. Escalar para 100 nós mudou menos que trocar o
+              físico pelo Docker.
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <h2 id="proximos">Próximos passos</h2>
+      <div class="card sun">
+        <ol class="steps">
+          <li>
+            <b>Tarefa 3, binário por ataque.</b> Um modelo por ataque contra
+            Benign. Falta confirmar com o Silvio se ela continua, porque o SHAP
+            por classe do Douglas já cobre parte dela.
+          </li>
+          <li>
+            <b>Tarefa 4, top 10 do SHAP contra o ranking univariado.</b> Cruzar
+            as features que o SHAP aponta com o ranking de cada feature sozinha.
+            Falta o CSV do ranking para o D2-wifi.
+          </li>
+          <li>
+            <b>Artigo.</b> A Tabela XV ainda marca transferência e SHAP como
+            bloqueados, e o texto ainda descreve o D2 Docker e o D3 com 100 nós.
+          </li>
+          <li>
+            <b>Áreas pendentes.</b> Desempenho, Features e Distância entram
+            nesta página quando os resultados chegarem.
+          </li>
+        </ol>
+      </div>
+
+      <footer class="det">
+        Cenário, protocolos, ataques e emulação tirados de
+        <span class="var">datasets/v2/LEIA-ME.md</span> e da Visão Geral. Papel
+        de cada aluno tirado do Plano Semanal (slides 06 a 09). Fontes do
+        gráfico: <span class="var">xai/resultados/v1/amanda_shap_D1.csv</span> e
+        <span class="var">xai/resultados/v2/amanda_shap_D1.csv</span>, gerados
+        por <span class="var">make todas</span> em 23/11/2026, com valores
+        arredondados para duas casas. Diferença de quadro entre físico e Docker
+        tirada do LEIA-ME.md dos datasets e conferida em
+        <span class="var">xai/amostras/v2/*.csv.xz</span>. Comparação em
+        <span class="var">xai/resultados/comparacao_shap_resumo.csv</span>. Os
+        pesos do Bloco 1 são inventados. Novidades de 06/12/2026, Parte 5 e
+        calibrações do D2-wifi v4 tiradas de
+        <span class="var">dataset/wifi-2026-12-06/</span> (<span class="var"
+          >PORTAO.md</span
+        >, <span class="var">LEIA-ME.txt</span>,
+        <span class="var">D2-wifi-v4/RESUMO.md</span>,
+        <span class="var">D3-wifi/RESUMO.md</span>,
+        <span class="var">NetSecBed-wifi/RESUMO.md</span> e o
+        <span class="var">LEIA-ME.md</span> e o
+        <span class="var">dos-unido/shap_jaccard.csv</span> de
+        <span class="var">D2-wifi-v4/dados-brutos.zip</span>). Médias do Jaccard
+        recalculadas desses CSVs. Consenso das features tirado de
+        <span class="var">features-consenso.html</span>.
+      </footer>
+    </div>
+
+    <script>
+      // Montando o modelo de brinquedo: cada feature vira uma contribuição na margem.
+      const toyFeatures = [
+        {
+          id: "piat",
+          name: "intervalo entre pacotes",
+          contribution: (value) => (100 - value) / 30,
+        },
+        {
+          id: "minps",
+          name: "menor pacote",
+          contribution: (value) => (value - 120) / 60,
+        },
+        {
+          id: "dur",
+          name: "duração",
+          contribution: (value) => (1000 - value) / 700,
+        },
+      ];
+      const baseMargin = -0.5;
+
+      function bar(name, value, limit) {
+        const width = (Math.min(Math.abs(value), limit) / limit) * 50;
+        const direction = value >= 0 ? "up" : "down";
+        const left = value >= 0 ? 50 : 50 - width;
+        const sign = value >= 0 ? "+" : "−";
+        return `<div class="bar-row"><div class="bar-name">${name}</div><div class="track center"><div class="fill ${direction}" style="left:${left}%;width:${width}%"></div><span class="num">${sign}${Math.abs(value).toFixed(2)}</span></div></div>`;
+      }
+
+      function renderToy() {
+        let margin = baseMargin;
+        let rows = "";
+        const parts = [];
+        for (const feature of toyFeatures) {
+          const value = Number(document.getElementById(feature.id).value);
+          document.getElementById(`${feature.id}-out`).textContent = value;
+          const shap = feature.contribution(value);
+          margin += shap;
+          rows += bar(feature.name, shap, 3.5);
+          parts.push(`${shap >= 0 ? "+" : "−"} ${Math.abs(shap).toFixed(2)}`);
+        }
+        document.getElementById("toy-bars").innerHTML = rows;
+        document.getElementById("toy-sum").textContent =
+          `margem = ${baseMargin.toFixed(2)} (placar médio) ${parts.join(" ")} = ${margin.toFixed(2)}`;
+        const probability = 1 / (1 + Math.exp(-margin));
+        const label = margin >= 0 ? "ataque" : "Benign";
+        document.getElementById("toy-verdict").textContent =
+          `Decisão: ${label} (chance de ataque ${(probability * 100).toFixed(0)}%)`;
+      }
+
+      for (const feature of toyFeatures) {
+        document
+          .getElementById(feature.id)
+          .addEventListener("input", renderToy);
+      }
+      renderToy();
+
+      // Guardando os valores reais de média de |SHAP| por versão, feature e cenário.
+      const realShap = {
+        v1: {
+          src2dst_mean_piat_ms: [2.68, 2.69, 2.7],
+          bidirectional_min_ps: [2.09, 1.96, 1.93],
+          bidirectional_duration_ms: [1.31, 1.34, 1.34],
+          dst2src_duration_ms: [0.71, 0.82, 0.84],
+          bidirectional_bytes: [0.43, 0.41, 0.41],
+        },
+        v2: {
+          src2dst_mean_piat_ms: [2.93, 2.93, 2.93],
+          dst2src_duration_ms: [1.9, 1.88, 1.87],
+          bidirectional_min_ps: [1.78, 1.55, 1.5],
+          bidirectional_bytes: [0.43, 0.42, 0.42],
+          dst2src_stddev_piat_ms: [0.3, 0.31, 0.31],
+        },
+      };
+      const realNotes = {
+        v1: "As barras de D1, D2 e D3 quase coincidem, e só o menor pacote cai um pouco no D2 (2,09 para 1,96).",
+        v2: "O modelo usa as mesmas features nos três cenários, e só o menor pacote cai de forma visível no D2 (1,78 para 1,55).",
+      };
+      const scenarioClasses = ["d1", "d2", "d3"];
+      const scenarioNames = ["D1", "D2", "D3"];
+
+      function renderReal(version) {
+        let rows = "";
+        for (const [feature, values] of Object.entries(realShap[version])) {
+          const tracks = values
+            .map(
+              (value, index) =>
+                `<div class="track" title="${scenarioNames[index]}"><div class="fill ${scenarioClasses[index]}" style="left:0;width:${(value / 3) * 80}%"></div><span class="num">${scenarioNames[index]} ${value.toFixed(2)}</span></div>`,
+            )
+            .join("");
+          rows += `<div class="bar-row group"><div class="bar-name">${feature}</div><div>${tracks}</div></div>`;
+        }
+        document.getElementById("real-bars").innerHTML = rows;
+        document.getElementById("real-note").textContent = realNotes[version];
+        for (const button of document.querySelectorAll("[data-version]")) {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.version === version),
+          );
+        }
+      }
+
+      for (const button of document.querySelectorAll("[data-version]")) {
+        button.addEventListener("click", () =>
+          renderReal(button.dataset.version),
+        );
+      }
+      renderReal("v2");
+
+      // Trocando entre o modo Resumo e o modo Completo da página.
+      for (const button of document.querySelectorAll("[data-modo]")) {
+        button.addEventListener("click", () => {
+          document.body.classList.toggle(
+            "resumo",
+            button.dataset.modo === "resumo",
+          );
+          for (const other of document.querySelectorAll("[data-modo]")) {
+            other.setAttribute("aria-pressed", String(other === button));
+          }
+        });
+      }
+
+      // Mostrando só a área escolhida nas abas, ou todas.
+      for (const button of document.querySelectorAll("[data-area-aba]")) {
+        button.addEventListener("click", () => {
+          const chosen = button.dataset.areaAba;
+          for (const area of document.querySelectorAll(".area")) {
+            area.hidden = chosen !== "todas" && area.dataset.area !== chosen;
+          }
+          for (const other of document.querySelectorAll("[data-area-aba]")) {
+            other.setAttribute("aria-pressed", String(other === button));
+          }
+          const target =
+            chosen === "todas" ? ".titulo-areas" : `#area-${chosen}`;
+          document.querySelector(target).scrollIntoView();
+        });
+      }
+
+      // Montando a lista de termos a partir da tabela do glossário.
+      const normalize = (value) =>
+        value
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim();
+      const glossaryEntries = [...document.querySelectorAll(".glossario tr")]
+        .slice(1)
+        .map((row) => ({
+          term: row.cells[0].textContent.trim(),
+          meaning: row.cells[1].textContent.trim(),
+        }));
+      const searchField = document.getElementById("busca-termo");
+      const searchResults = document.getElementById("busca-resultados");
+
+      // Mostrando primeiro os termos cujo nome bate com a busca e depois os que só citam a busca na definição.
+      function showDefinitions() {
+        const query = normalize(searchField.value);
+        searchResults.replaceChildren();
+        if (!query) return;
+        const byName = glossaryEntries.filter((entry) =>
+          normalize(entry.term).includes(query),
+        );
+        const byMeaning = glossaryEntries.filter(
+          (entry) =>
+            !byName.includes(entry) && normalize(entry.meaning).includes(query),
+        );
+        const matches = [...byName, ...byMeaning].slice(0, 4);
+        if (matches.length === 0) {
+          matches.push({
+            term: searchField.value,
+            meaning: "Este termo ainda não está no glossário.",
+          });
+        }
+        for (const entry of matches) {
+          const card = document.createElement("div");
+          card.className = "definicao";
+          const title = document.createElement("b");
+          title.textContent = entry.term;
+          card.append(title, entry.meaning);
+          searchResults.append(card);
+        }
+      }
+
+      searchField.addEventListener("input", showDefinitions);
+      searchField.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          searchField.value = "";
+          showDefinitions();
+        }
+      });
+
+      // Montando uma expressão que acha qualquer termo do glossário, com plural e com a primeira letra maiúscula ou minúscula.
+      const entryByAlias = new Map();
+      for (const entry of glossaryEntries) {
+        for (const alias of entry.term.split(" e ")) {
+          entryByAlias.set(alias.toLowerCase(), entry);
+        }
+      }
+      const escapeRegex = (value) =>
+        value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const aliasVariants = [...entryByAlias.keys()].flatMap((alias) => {
+        const original = glossaryEntries
+          .flatMap((entry) => entry.term.split(" e "))
+          .find((name) => name.toLowerCase() === alias);
+        return [
+          original,
+          original[0].toLowerCase() + original.slice(1),
+          original[0].toUpperCase() + original.slice(1),
+        ];
+      });
+      const termPattern = new RegExp(
+        `(?<![\\p{L}\\d])(${[...new Set(aliasVariants)]
+          .sort((first, second) => second.length - first.length)
+          .map(escapeRegex)
+          .join("|")})(es|s)?(?![\\p{L}\\d])`,
+        "gu",
+      );
+
+      // Percorrendo o texto da página, fora de menus, gráficos e do próprio glossário.
+      const skippedAreas =
+        "script, style, symbol, nav, button, .tag, .glossario, #real-bars, #real-note, .busca-resultados, .var, code, .calc";
+      const walker = document.createTreeWalker(
+        document.querySelector(".wrap"),
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode: (node) =>
+            node.parentElement.closest(skippedAreas)
+              ? NodeFilter.FILTER_REJECT
+              : NodeFilter.FILTER_ACCEPT,
+        },
+      );
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+      // Marcando todas as vezes que um termo do glossário aparece no texto.
+      for (const node of textNodes) {
+        const pieces = [];
+        let lastIndex = 0;
+        for (const match of node.textContent.matchAll(termPattern)) {
+          const entry = entryByAlias.get(match[1].toLowerCase());
+          // Usando tspan dentro dos desenhos, porque o SVG não aceita span.
+          const marker = node.parentElement.closest("svg")
+            ? document.createElementNS("http://www.w3.org/2000/svg", "tspan")
+            : document.createElement("span");
+          marker.setAttribute("class", "termo");
+          marker.setAttribute("tabindex", "0");
+          marker.textContent = match[0];
+          marker.glossaryEntry = entry;
+          pieces.push(node.textContent.slice(lastIndex, match.index), marker);
+          lastIndex = match.index + match[0].length;
+        }
+        if (pieces.length > 0)
+          node.replaceWith(...pieces, node.textContent.slice(lastIndex));
+      }
+
+      // Criando um único cartão de definição, que segue o termo apontado.
+      const tooltip = document.createElement("div");
+      tooltip.className = "definicao dica";
+      tooltip.setAttribute("role", "tooltip");
+      tooltip.hidden = true;
+      document.body.append(tooltip);
+
+      // Mostrando o cartão logo abaixo do termo, sem deixar que ele saia da tela.
+      function showTooltip(marker) {
+        const title = document.createElement("b");
+        title.textContent = marker.glossaryEntry.term;
+        tooltip.replaceChildren(title, marker.glossaryEntry.meaning);
+        tooltip.hidden = false;
+        const box = marker.getBoundingClientRect();
+        const left = Math.min(box.left, innerWidth - tooltip.offsetWidth - 12);
+        const below = box.bottom + 8;
+        const top =
+          below + tooltip.offsetHeight > innerHeight
+            ? box.top - tooltip.offsetHeight - 8
+            : below;
+        tooltip.style.left = `${Math.max(12, left)}px`;
+        tooltip.style.top = `${top}px`;
+      }
+
+      for (const marker of document.querySelectorAll(".termo")) {
+        marker.addEventListener("mouseenter", () => showTooltip(marker));
+        marker.addEventListener("focus", () => showTooltip(marker));
+        marker.addEventListener("mouseleave", () => (tooltip.hidden = true));
+        marker.addEventListener("blur", () => (tooltip.hidden = true));
+      }
+      addEventListener("scroll", () => (tooltip.hidden = true), {
+        passive: true,
+      });
+    </script>
+  </body>
+</html>

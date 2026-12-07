@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect width="860" height="410" rx="14" fill="#fffdf7"/>
+<text x="430.0" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2433">Uma campanha, três capturas pareadas</text>
+<text x="430.0" y="56" text-anchor="middle" font-size="14" fill="#5f6675">36 h por protocolo · 8 ataques clássicos no mesmo cronograma · Zenoh e XRCE-DDS</text>
+<rect x="26" y="86" width="260" height="230" rx="12" fill="#2f80ed"/>
+<rect x="20" y="80" width="260" height="230" rx="12" fill="#fff" stroke="#1f2433" stroke-width="2.5"/>
+<rect x="20" y="80" width="260" height="40" rx="12" fill="#dbe9ff" stroke="#1f2433" stroke-width="2.5"/>
+<rect x="22" y="108" width="256" height="11" fill="#dbe9ff"/>
+<line x1="20" y1="120" x2="280" y2="120" stroke="#1f2433" stroke-width="2.5"/>
+<text x="150.0" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2433">D1 · físico</text>
+<text x="150.0" y="296" text-anchor="middle" font-size="13" fill="#5f6675">3 ESP32 em Wi-Fi</text>
+<circle cx="246" cy="255" r="13" fill="#ffe3dd" stroke="#1f2433" stroke-width="2.5"/>
+<text x="246" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2433">A</text>
+<circle cx="246" cy="255" r="13" fill="none" stroke="#ff6b57" stroke-width="3"><animate attributeName="r" values="13;13;30;13" keyTimes="0;0.5;0.75;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.5;0.6;1" dur="6s" repeatCount="indefinite"/></circle>
+<circle r="4.5" fill="#ff6b57" stroke="#1f2433" stroke-width="1.5" opacity="0"><animateMotion path="M246,255 L170.0,210" dur="6s" begin="0.0s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5;0.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.51;0.7;0.71" dur="6s" begin="0.0s" repeatCount="indefinite"/></circle>
+<circle r="4.5" fill="#ff6b57" stroke="#1f2433" stroke-width="1.5" opacity="0"><animateMotion path="M246,255 L170.0,210" dur="6s" begin="0.25s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5;0.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.51;0.7;0.71" dur="6s" begin="0.25s" repeatCount="indefinite"/></circle>
+<circle r="4.5" fill="#ff6b57" stroke="#1f2433" stroke-width="1.5" opacity="0"><animateMotion path="M246,255 L170.0,210" dur="6s" begin="0.5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5;0.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.51;0.7;0.71" dur="6s" begin="0.5s" repeatCount="indefinite"/></circle>
+<line x1="60" y1="155" x2="150.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="60" y1="250" x2="150.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="240" y1="155" x2="150.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<rect x="46.0" y="144.0" width="28" height="22" rx="4" fill="#dbe9ff" stroke="#1f2433" stroke-width="2.2"/>
+<circle r="4.5" fill="#2f80ed" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M60,155 L150.0,200" dur="1.6s" begin="0.00s" repeatCount="indefinite"/></circle>
+<rect x="46.0" y="239.0" width="28" height="22" rx="4" fill="#dbe9ff" stroke="#1f2433" stroke-width="2.2"/>
+<circle r="4.5" fill="#2f80ed" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M60,250 L150.0,200" dur="1.6s" begin="0.37s" repeatCount="indefinite"/></circle>
+<rect x="226.0" y="144.0" width="28" height="22" rx="4" fill="#dbe9ff" stroke="#1f2433" stroke-width="2.2"/>
+<circle r="4.5" fill="#2f80ed" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M240,155 L150.0,200" dur="1.6s" begin="0.74s" repeatCount="indefinite"/></circle>
+<rect x="116.0" y="184" width="68" height="32" rx="7" fill="#fff3c7" stroke="#1f2433" stroke-width="2.5"/>
+<text x="150.0" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2433">broker</text>
+<rect x="306" y="86" width="260" height="230" rx="12" fill="#15a39a"/>
+<rect x="300" y="80" width="260" height="230" rx="12" fill="#fff" stroke="#1f2433" stroke-width="2.5"/>
+<rect x="300" y="80" width="260" height="40" rx="12" fill="#d4f3ef" stroke="#1f2433" stroke-width="2.5"/>
+<rect x="302" y="108" width="256" height="11" fill="#d4f3ef"/>
+<line x1="300" y1="120" x2="560" y2="120" stroke="#1f2433" stroke-width="2.5"/>
+<text x="430.0" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2433">D2 · emulado 1:1</text>
+<text x="430.0" y="296" text-anchor="middle" font-size="13" fill="#5f6675">3 nós em Wi-Fi 802.11 emulado</text>
+<circle cx="526" cy="255" r="13" fill="#ffe3dd" stroke="#1f2433" stroke-width="2.5"/>
+<text x="526" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2433">A</text>
+<circle cx="526" cy="255" r="13" fill="none" stroke="#ff6b57" stroke-width="3"><animate attributeName="r" values="13;13;30;13" keyTimes="0;0.5;0.75;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.5;0.6;1" dur="6s" repeatCount="indefinite"/></circle>
+<circle r="4.5" fill="#ff6b57" stroke="#1f2433" stroke-width="1.5" opacity="0"><animateMotion path="M526,255 L450.0,210" dur="6s" begin="0.0s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5;0.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.51;0.7;0.71" dur="6s" begin="0.0s" repeatCount="indefinite"/></circle>
+<circle r="4.5" fill="#ff6b57" stroke="#1f2433" stroke-width="1.5" opacity="0"><animateMotion path="M526,255 L450.0,210" dur="6s" begin="0.25s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5;0.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.51;0.7;0.71" dur="6s" begin="0.25s" repeatCount="indefinite"/></circle>
+<circle r="4.5" fill="#ff6b57" stroke="#1f2433" stroke-width="1.5" opacity="0"><animateMotion path="M526,255 L450.0,210" dur="6s" begin="0.5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5;0.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.51;0.7;0.71" dur="6s" begin="0.5s" repeatCount="indefinite"/></circle>
+<line x1="340" y1="155" x2="430.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="340" y1="250" x2="430.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="520" y1="155" x2="430.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<rect x="326.0" y="144.0" width="28" height="22" rx="4" fill="#d4f3ef" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#15a39a" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M340,155 L430.0,200" dur="1.6s" begin="0.00s" repeatCount="indefinite"/></circle>
+<rect x="326.0" y="239.0" width="28" height="22" rx="4" fill="#d4f3ef" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#15a39a" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M340,250 L430.0,200" dur="1.6s" begin="0.37s" repeatCount="indefinite"/></circle>
+<rect x="506.0" y="144.0" width="28" height="22" rx="4" fill="#d4f3ef" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#15a39a" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M520,155 L430.0,200" dur="1.6s" begin="0.74s" repeatCount="indefinite"/></circle>
+<rect x="396.0" y="184" width="68" height="32" rx="7" fill="#fff3c7" stroke="#1f2433" stroke-width="2.5"/>
+<text x="430.0" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2433">broker</text>
+<rect x="586" y="86" width="260" height="230" rx="12" fill="#7b4fd6"/>
+<rect x="580" y="80" width="260" height="230" rx="12" fill="#fff" stroke="#1f2433" stroke-width="2.5"/>
+<rect x="580" y="80" width="260" height="40" rx="12" fill="#e9dffb" stroke="#1f2433" stroke-width="2.5"/>
+<rect x="582" y="108" width="256" height="11" fill="#e9dffb"/>
+<line x1="580" y1="120" x2="840" y2="120" stroke="#1f2433" stroke-width="2.5"/>
+<text x="710.0" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2433">D3 · emulado maior</text>
+<text x="710.0" y="296" text-anchor="middle" font-size="13" fill="#5f6675">10 nós em Wi-Fi 802.11 emulado</text>
+<circle cx="806" cy="255" r="13" fill="#ffe3dd" stroke="#1f2433" stroke-width="2.5"/>
+<text x="806" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2433">A</text>
+<circle cx="806" cy="255" r="13" fill="none" stroke="#ff6b57" stroke-width="3"><animate attributeName="r" values="13;13;30;13" keyTimes="0;0.5;0.75;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.5;0.6;1" dur="6s" repeatCount="indefinite"/></circle>
+<circle r="4.5" fill="#ff6b57" stroke="#1f2433" stroke-width="1.5" opacity="0"><animateMotion path="M806,255 L730.0,210" dur="6s" begin="0.0s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5;0.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.51;0.7;0.71" dur="6s" begin="0.0s" repeatCount="indefinite"/></circle>
+<circle r="4.5" fill="#ff6b57" stroke="#1f2433" stroke-width="1.5" opacity="0"><animateMotion path="M806,255 L730.0,210" dur="6s" begin="0.25s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5;0.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.51;0.7;0.71" dur="6s" begin="0.25s" repeatCount="indefinite"/></circle>
+<circle r="4.5" fill="#ff6b57" stroke="#1f2433" stroke-width="1.5" opacity="0"><animateMotion path="M806,255 L730.0,210" dur="6s" begin="0.5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5;0.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.51;0.7;0.71" dur="6s" begin="0.5s" repeatCount="indefinite"/></circle>
+<line x1="610" y1="142" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="610" y1="172" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="610" y1="202" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="610" y1="232" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="610" y1="262" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="810" y1="142" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="810" y1="172" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="810" y1="202" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="660.0" y1="146" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<line x1="760.0" y1="146" x2="710.0" y2="200" stroke="#1f2433" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+<rect x="599.0" y="133.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M610,142 L710.0,200" dur="1.6s" begin="0.00s" repeatCount="indefinite"/></circle>
+<rect x="599.0" y="163.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M610,172 L710.0,200" dur="1.6s" begin="0.37s" repeatCount="indefinite"/></circle>
+<rect x="599.0" y="193.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M610,202 L710.0,200" dur="1.6s" begin="0.74s" repeatCount="indefinite"/></circle>
+<rect x="599.0" y="223.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M610,232 L710.0,200" dur="1.6s" begin="1.11s" repeatCount="indefinite"/></circle>
+<rect x="599.0" y="253.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M610,262 L710.0,200" dur="1.6s" begin="1.48s" repeatCount="indefinite"/></circle>
+<rect x="799.0" y="133.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M810,142 L710.0,200" dur="1.6s" begin="0.25s" repeatCount="indefinite"/></circle>
+<rect x="799.0" y="163.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M810,172 L710.0,200" dur="1.6s" begin="0.62s" repeatCount="indefinite"/></circle>
+<rect x="799.0" y="193.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M810,202 L710.0,200" dur="1.6s" begin="0.99s" repeatCount="indefinite"/></circle>
+<rect x="649.0" y="137.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M660.0,146 L710.0,200" dur="1.6s" begin="1.36s" repeatCount="indefinite"/></circle>
+<rect x="749.0" y="137.5" width="22" height="17" rx="4" fill="#e9dffb" stroke="#1f2433" stroke-width="2.2" stroke-dasharray="4 3"/>
+<circle r="4.5" fill="#7b4fd6" stroke="#1f2433" stroke-width="1.5"><animateMotion path="M760.0,146 L710.0,200" dur="1.6s" begin="0.13s" repeatCount="indefinite"/></circle>
+<rect x="676.0" y="184" width="68" height="32" rx="7" fill="#fff3c7" stroke="#1f2433" stroke-width="2.5"/>
+<text x="710.0" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2433">broker</text>
+<path d="M150,326 L150,336 L420,336 L420,326" fill="none" stroke="#1f2433" stroke-width="2.5"/>
+<rect x="140.1" y="344" width="297.8" height="30" rx="8" fill="#2f80ed"/>
+<rect x="136.1" y="340" width="297.8" height="30" rx="8" fill="#dbe9ff" stroke="#1f2433" stroke-width="2.5"/>
+<text x="285.0" y="360" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2433">Fidelidade: o emulado imita o físico?</text>
+<path d="M440,326 L440,336 L710,336 L710,326" fill="none" stroke="#1f2433" stroke-width="2.5"/>
+<rect x="448.6" y="344" width="260.8" height="30" rx="8" fill="#7b4fd6"/>
+<rect x="444.6" y="340" width="260.8" height="30" rx="8" fill="#e9dffb" stroke="#1f2433" stroke-width="2.5"/>
+<text x="575.0" y="360" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2433">Escala: o que muda com mais nós?</text>
+<text x="22" y="398" font-size="12" fill="#5f6675">A = atacante. O pulso vermelho marca uma janela de ataque, no mesmo horário nos três cenários. Nós tracejados são emulados.</text>
+</svg>

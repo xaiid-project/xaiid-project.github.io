@@ -7,7 +7,8 @@
   links to the group pages, which are written in Portuguese.
   English is written in the HTML. A Portuguese dictionary in the script swaps the text,
   chosen by the EN/PT switch and stored in localStorage.
-  Chart values come from xai/results/wifi/{xrce,zenoh}/shap.csv (mean |SHAP|, TreeSHAP on
+  Chart values come from the 07/12/2026 version of xai/results/wifi/{xrce,zenoh}/shap.csv
+  (commit 1166a4c, mean |SHAP|, TreeSHAP on
   the XGBoost trained on D1). Logos load from ../assets/logos/.
 -->
 <html lang="en">
@@ -3785,6 +3786,13 @@
               D1 from 0.988 to 0.999). The detector leans on the same features
               on real boards and in emulation.
             </p>
+            <p class="chart-note" data-i18n="chartV5">
+              The analysis was redone on the v5 datasets on 14/12/2026.
+              <a href="xai-v5-resultados.html"
+                >See D1 and D2-wifi side by side, class by class (page in
+                Portuguese)</a
+              >.
+            </p>
           </div>
         </div>
       </section>
@@ -4084,6 +4092,8 @@
           sD3: "D3 · maior",
           chartNote:
             "A ordem quase não muda entre os quatro cenários (Spearman com D1 de 0,988 a 0,999). O detector se apoia nas mesmas features nas placas reais e na emulação.",
+          chartV5:
+            'A análise foi refeita na v5 dos datasets em 14/12/2026. <a href="xai-v5-resultados.html">Veja D1 e D2-wifi lado a lado, classe a classe</a>.',
           teamK: "Equipe",
           teamTitle: "As pessoas por trás do TRAP-IoT",
           teamSub:

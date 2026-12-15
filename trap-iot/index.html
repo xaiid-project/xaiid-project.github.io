@@ -4,7 +4,9 @@
   Same design as the org home (tokens, header, footer and theme switch), light theme by default.
   Sections: hero with the D1, D2 and D3 trio, the idea and the two attack campaigns, the five
   datasets, an interactive SHAP chart (protocol and scenario switches), the research tracks and
-  links to the group pages, which are written in Portuguese.
+  links to the group pages, which are written in Portuguese. The "ids" section shows the
+  top 10 SHAP overlap of XGBoost and Random Forest and the redundancy test, with numbers
+  from ids-shap/resultados/ (14/12/2026).
   English is written in the HTML. A Portuguese dictionary in the script swaps the text,
   chosen by the EN/PT switch and stored in localStorage.
   Chart values come from the 07/12/2026 version of xai/results/wifi/{xrce,zenoh}/shap.csv
@@ -3173,6 +3175,104 @@
           transition: none;
         }
       }
+
+      .ids-panel h3 {
+        font-size: 22px;
+        line-height: 1.25;
+      }
+      .ids-panel .ids-text {
+        margin-top: 8px;
+        color: var(--on-surface-variant);
+        max-width: 52em;
+      }
+      .ids-panel + .ids-panel {
+        margin-top: 24px;
+      }
+      .ids-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .ids-card {
+        padding: 18px;
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid var(--outline-variant);
+      }
+      .ids-card h4 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .ids-row {
+        display: grid;
+        grid-template-columns: 11em 1fr 3.2em;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      .ids-row b {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .ids-cells {
+        display: flex;
+        gap: 3px;
+      }
+      .ids-cells i,
+      .ids-bar {
+        height: 14px;
+        border-radius: 4px;
+        background: var(--surface-container-high);
+      }
+      .ids-cells i {
+        flex: 1;
+      }
+      .ids-xgb i.on,
+      .ids-bar.ids-xgb > span {
+        background: var(--on-surface);
+      }
+      .ids-rf i.on,
+      .ids-bar.ids-rf > span {
+        background: var(--benign);
+      }
+      .ids-bar > span {
+        display: block;
+        height: 100%;
+        border-radius: 4px;
+      }
+      .ids-bar > span.before {
+        background: var(--outline);
+      }
+      .ids-details summary {
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .ids-details h4 {
+        margin: 28px 0 10px;
+        font-size: 16px;
+      }
+      .ids-scroll {
+        overflow-x: auto;
+      }
+      .ids-table {
+        border-collapse: collapse;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .ids-table th,
+      .ids-table td {
+        padding: 6px 14px 6px 0;
+        border-bottom: 1px solid var(--outline-variant);
+        text-align: left;
+        vertical-align: top;
+      }
+      .ids-table code {
+        font-size: 13px;
+      }
     </style>
   </head>
   <body>
@@ -3797,6 +3897,705 @@
         </div>
       </section>
 
+      <section class="block" id="ids" aria-labelledby="ids-title">
+        <div class="wrap">
+          <h2 id="ids-title" data-i18n="idsTitle">
+            Do the datasets lead a detector to the same features?
+          </h2>
+          <p class="sub" data-i18n="idsSub">
+            Each dataset trains its own XGBoost and its own Random Forest. SHAP
+            ranks the 57 features by importance, and we count how many of the 10
+            most important ones two datasets share.
+          </p>
+          <div class="xai-panel ids-panel">
+            <h3 data-i18n="idsOvT">Features shared in the top 10</h3>
+            <div class="ids-grid">
+              <div class="ids-card">
+                <h4>D1 vs D2, XRCE-DDS</h4>
+                <div class="ids-row">
+                  <span>XGBoost</span
+                  ><span class="ids-cells ids-xgb" role="img" aria-label="5/10"
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i class="on"></i><i></i><i></i><i></i
+                    ><i></i><i></i></span
+                  ><b>5/10</b>
+                </div>
+                <div class="ids-row">
+                  <span>Random Forest</span
+                  ><span class="ids-cells ids-rf" role="img" aria-label="8/10"
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i class="on"></i><i></i><i></i></span
+                  ><b>8/10</b>
+                </div>
+              </div>
+              <div class="ids-card">
+                <h4>D1 vs D2, Zenoh</h4>
+                <div class="ids-row">
+                  <span>XGBoost</span
+                  ><span class="ids-cells ids-xgb" role="img" aria-label="4/10"
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i></i><i></i><i></i><i></i><i></i
+                    ><i></i></span
+                  ><b>4/10</b>
+                </div>
+                <div class="ids-row">
+                  <span>Random Forest</span
+                  ><span class="ids-cells ids-rf" role="img" aria-label="6/10"
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i></i><i></i><i></i><i></i></span
+                  ><b>6/10</b>
+                </div>
+              </div>
+              <div class="ids-card">
+                <h4>D2 vs D3, XRCE-DDS</h4>
+                <div class="ids-row">
+                  <span>XGBoost</span
+                  ><span class="ids-cells ids-xgb" role="img" aria-label="7/10"
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i></i><i></i><i></i></span
+                  ><b>7/10</b>
+                </div>
+                <div class="ids-row">
+                  <span>Random Forest</span
+                  ><span class="ids-cells ids-rf" role="img" aria-label="7/10"
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i></i><i></i><i></i></span
+                  ><b>7/10</b>
+                </div>
+              </div>
+              <div class="ids-card">
+                <h4>D2 vs D3, Zenoh</h4>
+                <div class="ids-row">
+                  <span>XGBoost</span
+                  ><span class="ids-cells ids-xgb" role="img" aria-label="4/10"
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i></i><i></i><i></i><i></i><i></i
+                    ><i></i></span
+                  ><b>4/10</b>
+                </div>
+                <div class="ids-row">
+                  <span>Random Forest</span
+                  ><span class="ids-cells ids-rf" role="img" aria-label="7/10"
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i class="on"></i><i class="on"></i
+                    ><i class="on"></i><i></i><i></i><i></i></span
+                  ><b>7/10</b>
+                </div>
+              </div>
+            </div>
+            <p class="chart-note" data-i18n="idsOvNote">
+              Two lists drawn at random would share about 1.8 of 10. Random
+              Forest shares as many features as XGBoost or more in all four
+              cases. A possible reason is that XGBoost tends to use only one of
+              two features that carry the same information, and the one it picks
+              can change from one dataset to another.
+            </p>
+          </div>
+          <div class="xai-panel ids-panel">
+            <h3 data-i18n="idsRmT">
+              What if the 3 top features of D1 are removed?
+            </h3>
+            <p class="ids-text" data-i18n="idsRmSub">
+              For each model, the 3 features at the top of D1 left the three
+              datasets, and the models were trained again. The bars show the
+              macro-F1 on D1, the mean F1 over the 7 classes, from 0 to 1. F1
+              grows when the model catches more flows of a class and raises
+              fewer false alarms.
+            </p>
+            <div class="ids-grid">
+              <div class="ids-card">
+                <h4>D1, XRCE-DDS</h4>
+                <div class="ids-row">
+                  <span>XGBoost, <span data-i18n="idsBefore">before</span></span
+                  ><span class="ids-bar ids-xgb"
+                    ><span class="before" style="width: 71%"></span></span
+                  ><b class="num" data-v="0.71">0.71</b>
+                </div>
+                <div class="ids-row">
+                  <span>XGBoost, <span data-i18n="idsAfter">after</span></span
+                  ><span class="ids-bar ids-xgb"
+                    ><span style="width: 42%"></span></span
+                  ><b class="num" data-v="0.42">0.42</b>
+                </div>
+                <div class="ids-row">
+                  <span
+                    >Random Forest,
+                    <span data-i18n="idsBefore">before</span></span
+                  ><span class="ids-bar ids-rf"
+                    ><span class="before" style="width: 71%"></span></span
+                  ><b class="num" data-v="0.71">0.71</b>
+                </div>
+                <div class="ids-row">
+                  <span
+                    >Random Forest,
+                    <span data-i18n="idsAfter">after</span></span
+                  ><span class="ids-bar ids-rf"
+                    ><span style="width: 71%"></span></span
+                  ><b class="num" data-v="0.71">0.71</b>
+                </div>
+              </div>
+              <div class="ids-card">
+                <h4>D1, Zenoh</h4>
+                <div class="ids-row">
+                  <span>XGBoost, <span data-i18n="idsBefore">before</span></span
+                  ><span class="ids-bar ids-xgb"
+                    ><span class="before" style="width: 55%"></span></span
+                  ><b class="num" data-v="0.55">0.55</b>
+                </div>
+                <div class="ids-row">
+                  <span>XGBoost, <span data-i18n="idsAfter">after</span></span
+                  ><span class="ids-bar ids-xgb"
+                    ><span style="width: 19%"></span></span
+                  ><b class="num" data-v="0.19">0.19</b>
+                </div>
+                <div class="ids-row">
+                  <span
+                    >Random Forest,
+                    <span data-i18n="idsBefore">before</span></span
+                  ><span class="ids-bar ids-rf"
+                    ><span class="before" style="width: 86%"></span></span
+                  ><b class="num" data-v="0.86">0.86</b>
+                </div>
+                <div class="ids-row">
+                  <span
+                    >Random Forest,
+                    <span data-i18n="idsAfter">after</span></span
+                  ><span class="ids-bar ids-rf"
+                    ><span style="width: 86%"></span></span
+                  ><b class="num" data-v="0.86">0.86</b>
+                </div>
+              </div>
+            </div>
+            <p class="chart-note" data-i18n="idsRmNote">
+              Random Forest kept its score because other features did the same
+              job, so for it the removed features were redundant. XGBoost on D1
+              stopped detecting whole classes, such as DiscoveryFlood and
+              RoguePublisher on XRCE-DDS (F1 from 1 to 0), so for it they were
+              not. On D2 and D3 the scores changed by 0.03 at most.
+            </p>
+            <p class="chart-note" data-i18n="idsLink">
+              On MitM every model scores 0.11 at most, and on XRCE-DDS Scan
+              scores 0, so no macro-F1 reaches 1. Test blocks are 4, 9 and 11 in
+              every dataset.
+            </p>
+          </div>
+          <div class="xai-panel ids-panel">
+            <details class="ids-details">
+              <summary data-i18n="idsFull">Full tables</summary>
+              <h4 data-i18n="tF1">
+                Macro-F1 on the test blocks, all features → without the 3 top
+                features of D1
+              </h4>
+              <div class="ids-scroll">
+                <table class="ids-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="tProto">Protocol</th>
+                      <th data-i18n="tModel">Model</th>
+                      <th>D1</th>
+                      <th>D2</th>
+                      <th>D3</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>XRCE-DDS</td>
+                      <td>XGBoost</td>
+                      <td>
+                        <span class="num" data-v="0.71">0.71</span> →
+                        <span class="num" data-v="0.42">0.42</span>
+                      </td>
+                      <td>
+                        <span class="num" data-v="0.69">0.69</span> →
+                        <span class="num" data-v="0.69">0.69</span>
+                      </td>
+                      <td>
+                        <span class="num" data-v="0.71">0.71</span> →
+                        <span class="num" data-v="0.71">0.71</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>XRCE-DDS</td>
+                      <td>Random Forest</td>
+                      <td>
+                        <span class="num" data-v="0.71">0.71</span> →
+                        <span class="num" data-v="0.71">0.71</span>
+                      </td>
+                      <td>
+                        <span class="num" data-v="0.71">0.71</span> →
+                        <span class="num" data-v="0.71">0.71</span>
+                      </td>
+                      <td>
+                        <span class="num" data-v="0.71">0.71</span> →
+                        <span class="num" data-v="0.71">0.71</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Zenoh</td>
+                      <td>XGBoost</td>
+                      <td>
+                        <span class="num" data-v="0.55">0.55</span> →
+                        <span class="num" data-v="0.19">0.19</span>
+                      </td>
+                      <td>
+                        <span class="num" data-v="0.86">0.86</span> →
+                        <span class="num" data-v="0.87">0.87</span>
+                      </td>
+                      <td>
+                        <span class="num" data-v="0.79">0.79</span> →
+                        <span class="num" data-v="0.76">0.76</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Zenoh</td>
+                      <td>Random Forest</td>
+                      <td>
+                        <span class="num" data-v="0.86">0.86</span> →
+                        <span class="num" data-v="0.86">0.86</span>
+                      </td>
+                      <td>
+                        <span class="num" data-v="0.86">0.86</span> →
+                        <span class="num" data-v="0.85">0.85</span>
+                      </td>
+                      <td>
+                        <span class="num" data-v="0.86">0.86</span> →
+                        <span class="num" data-v="0.86">0.86</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4 data-i18n="tOv">
+                Features shared in the top 10, all features → without the 3 top
+                features of D1
+              </h4>
+              <div class="ids-scroll">
+                <table class="ids-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="tPair">Pair</th>
+                      <th data-i18n="tProto">Protocol</th>
+                      <th>XGBoost</th>
+                      <th>Random Forest</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>D1 vs D2</td>
+                      <td>XRCE-DDS</td>
+                      <td>5 → 7/10</td>
+                      <td>8 → 8/10</td>
+                    </tr>
+                    <tr>
+                      <td>D1 vs D2</td>
+                      <td>Zenoh</td>
+                      <td>4 → 6/10</td>
+                      <td>6 → 6/10</td>
+                    </tr>
+                    <tr>
+                      <td>D2 vs D3</td>
+                      <td>XRCE-DDS</td>
+                      <td>7 → 7/10</td>
+                      <td>7 → 7/10</td>
+                    </tr>
+                    <tr>
+                      <td>D2 vs D3</td>
+                      <td>Zenoh</td>
+                      <td>4 → 6/10</td>
+                      <td>7 → 8/10</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4 data-i18n="tRm">
+                Features removed and features that entered the top 10 of D1
+              </h4>
+              <div class="ids-scroll">
+                <table class="ids-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="tProto">Protocol</th>
+                      <th data-i18n="tModel">Model</th>
+                      <th data-i18n="tOut">Removed</th>
+                      <th data-i18n="tIn">Entered the top 10 of D1</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>XRCE-DDS</td>
+                      <td>XGBoost</td>
+                      <td>
+                        <code>bidirectional_bytes</code>,
+                        <code>bidirectional_duration_ms</code>,
+                        <code>src2dst_mean_piat_ms</code>
+                      </td>
+                      <td>
+                        <code>bidirectional_max_ps</code>,
+                        <code>bidirectional_mean_piat_ms</code>,
+                        <code>bidirectional_mean_ps</code>,
+                        <code>dst2src_max_piat_ms</code>,
+                        <code>src2dst_bytes</code>,
+                        <code>src2dst_duration_ms</code>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>XRCE-DDS</td>
+                      <td>Random Forest</td>
+                      <td>
+                        <code>bidirectional_bytes</code>,
+                        <code>bidirectional_max_ps</code>,
+                        <code>src2dst_mean_ps</code>
+                      </td>
+                      <td>
+                        <code>bidirectional_max_piat_ms</code>,
+                        <code>bidirectional_packets</code>,
+                        <code>src2dst_min_ps</code>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Zenoh</td>
+                      <td>XGBoost</td>
+                      <td>
+                        <code>src2dst_max_piat_ms</code>,
+                        <code>src2dst_min_piat_ms</code>,
+                        <code>bidirectional_max_piat_ms</code>
+                      </td>
+                      <td>
+                        <code>bidirectional_bytes</code>,
+                        <code>bidirectional_mean_piat_ms</code>,
+                        <code>bidirectional_packets</code>,
+                        <code>src2dst_duration_ms</code>,
+                        <code>src2dst_mean_piat_ms</code>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Zenoh</td>
+                      <td>Random Forest</td>
+                      <td>
+                        <code>bidirectional_max_ps</code>,
+                        <code>bidirectional_stddev_ps</code>,
+                        <code>bidirectional_mean_ps</code>
+                      </td>
+                      <td>
+                        <code>bidirectional_packets</code>,
+                        <code>dst2src_bytes</code>,
+                        <code>src2dst_mean_ps</code>,
+                        <code>src2dst_stddev_ps</code>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4 data-i18n="tTop">Top 10 by mean |SHAP|, with all features</h4>
+              <h4>XRCE-DDS, XGBoost</h4>
+              <div class="ids-scroll">
+                <table class="ids-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="tPos">Rank</th>
+                      <th>D1</th>
+                      <th>D2</th>
+                      <th>D3</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td><code>bidirectional_bytes</code></td>
+                      <td><code>bidirectional_max_piat_ms</code></td>
+                      <td><code>bidirectional_max_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td><code>bidirectional_duration_ms</code></td>
+                      <td><code>bidirectional_stddev_piat_ms</code></td>
+                      <td><code>bidirectional_mean_piat_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td><code>src2dst_mean_piat_ms</code></td>
+                      <td><code>bidirectional_mean_piat_ms</code></td>
+                      <td><code>src2dst_packets</code></td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td><code>src2dst_mean_ps</code></td>
+                      <td><code>bidirectional_duration_ms</code></td>
+                      <td><code>bidirectional_min_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td><code>bidirectional_packets</code></td>
+                      <td><code>src2dst_stddev_piat_ms</code></td>
+                      <td><code>src2dst_min_piat_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>6</td>
+                      <td><code>bidirectional_max_piat_ms</code></td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                      <td><code>bidirectional_stddev_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>7</td>
+                      <td><code>bidirectional_stddev_ps</code></td>
+                      <td><code>bidirectional_max_ps</code></td>
+                      <td><code>bidirectional_max_piat_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>8</td>
+                      <td><code>bidirectional_stddev_piat_ms</code></td>
+                      <td><code>bidirectional_stddev_ps</code></td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>9</td>
+                      <td><code>bidirectional_min_ps</code></td>
+                      <td><code>bidirectional_packets</code></td>
+                      <td><code>bidirectional_packets</code></td>
+                    </tr>
+                    <tr>
+                      <td>10</td>
+                      <td><code>dst2src_duration_ms</code></td>
+                      <td><code>src2dst_min_piat_ms</code></td>
+                      <td><code>dst2src_max_piat_ms</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4>XRCE-DDS, Random Forest</h4>
+              <div class="ids-scroll">
+                <table class="ids-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="tPos">Rank</th>
+                      <th>D1</th>
+                      <th>D2</th>
+                      <th>D3</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td><code>bidirectional_bytes</code></td>
+                      <td><code>bidirectional_packets</code></td>
+                      <td><code>bidirectional_max_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td><code>bidirectional_max_ps</code></td>
+                      <td><code>bidirectional_bytes</code></td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td><code>src2dst_mean_ps</code></td>
+                      <td><code>bidirectional_max_ps</code></td>
+                      <td><code>src2dst_mean_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                      <td><code>src2dst_packets</code></td>
+                      <td><code>src2dst_max_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td><code>src2dst_max_ps</code></td>
+                      <td><code>src2dst_mean_ps</code></td>
+                      <td><code>bidirectional_bytes</code></td>
+                    </tr>
+                    <tr>
+                      <td>6</td>
+                      <td><code>src2dst_bytes</code></td>
+                      <td><code>src2dst_bytes</code></td>
+                      <td><code>src2dst_duration_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>7</td>
+                      <td><code>src2dst_duration_ms</code></td>
+                      <td><code>src2dst_max_ps</code></td>
+                      <td><code>bidirectional_mean_piat_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>8</td>
+                      <td><code>bidirectional_mean_piat_ms</code></td>
+                      <td><code>src2dst_duration_ms</code></td>
+                      <td><code>src2dst_mean_piat_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>9</td>
+                      <td><code>bidirectional_duration_ms</code></td>
+                      <td><code>bidirectional_stddev_piat_ms</code></td>
+                      <td><code>bidirectional_duration_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>10</td>
+                      <td><code>src2dst_packets</code></td>
+                      <td><code>bidirectional_mean_piat_ms</code></td>
+                      <td><code>src2dst_packets</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4>Zenoh, XGBoost</h4>
+              <div class="ids-scroll">
+                <table class="ids-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="tPos">Rank</th>
+                      <th>D1</th>
+                      <th>D2</th>
+                      <th>D3</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td><code>src2dst_max_piat_ms</code></td>
+                      <td><code>bidirectional_stddev_piat_ms</code></td>
+                      <td><code>src2dst_max_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td><code>src2dst_min_piat_ms</code></td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                      <td><code>bidirectional_max_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td><code>bidirectional_max_piat_ms</code></td>
+                      <td><code>bidirectional_packets</code></td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                      <td><code>src2dst_mean_piat_ms</code></td>
+                      <td><code>dst2src_duration_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td><code>bidirectional_duration_ms</code></td>
+                      <td><code>bidirectional_min_ps</code></td>
+                      <td><code>bidirectional_bytes</code></td>
+                    </tr>
+                    <tr>
+                      <td>6</td>
+                      <td><code>bidirectional_stddev_piat_ms</code></td>
+                      <td><code>bidirectional_psh_packets</code></td>
+                      <td><code>bidirectional_stddev_piat_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>7</td>
+                      <td><code>bidirectional_stddev_ps</code></td>
+                      <td><code>src2dst_min_piat_ms</code></td>
+                      <td><code>bidirectional_min_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>8</td>
+                      <td><code>dst2src_bytes</code></td>
+                      <td><code>dst2src_packets</code></td>
+                      <td><code>dst2src_mean_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>9</td>
+                      <td><code>dst2src_stddev_ps</code></td>
+                      <td><code>src2dst_stddev_piat_ms</code></td>
+                      <td><code>bidirectional_mean_piat_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>10</td>
+                      <td><code>src2dst_stddev_piat_ms</code></td>
+                      <td><code>bidirectional_max_ps</code></td>
+                      <td><code>dst2src_psh_packets</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4>Zenoh, Random Forest</h4>
+              <div class="ids-scroll">
+                <table class="ids-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="tPos">Rank</th>
+                      <th>D1</th>
+                      <th>D2</th>
+                      <th>D3</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td><code>bidirectional_max_ps</code></td>
+                      <td><code>bidirectional_max_ps</code></td>
+                      <td><code>bidirectional_stddev_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td><code>bidirectional_stddev_ps</code></td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td><code>bidirectional_mean_ps</code></td>
+                      <td><code>bidirectional_stddev_ps</code></td>
+                      <td><code>bidirectional_max_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td><code>src2dst_ack_packets</code></td>
+                      <td><code>src2dst_stddev_piat_ms</code></td>
+                      <td><code>src2dst_bytes</code></td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td><code>src2dst_bytes</code></td>
+                      <td><code>src2dst_bytes</code></td>
+                      <td><code>src2dst_mean_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>6</td>
+                      <td><code>bidirectional_bytes</code></td>
+                      <td><code>src2dst_mean_ps</code></td>
+                      <td><code>src2dst_stddev_piat_ms</code></td>
+                    </tr>
+                    <tr>
+                      <td>7</td>
+                      <td><code>bidirectional_ack_packets</code></td>
+                      <td><code>src2dst_max_ps</code></td>
+                      <td><code>bidirectional_min_ps</code></td>
+                    </tr>
+                    <tr>
+                      <td>8</td>
+                      <td><code>src2dst_max_ps</code></td>
+                      <td><code>bidirectional_min_ps</code></td>
+                      <td><code>bidirectional_psh_packets</code></td>
+                    </tr>
+                    <tr>
+                      <td>9</td>
+                      <td><code>src2dst_packets</code></td>
+                      <td><code>bidirectional_bytes</code></td>
+                      <td><code>src2dst_syn_packets</code></td>
+                    </tr>
+                    <tr>
+                      <td>10</td>
+                      <td><code>bidirectional_psh_packets</code></td>
+                      <td><code>src2dst_stddev_ps</code></td>
+                      <td><code>src2dst_packets</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <section class="block" id="team" aria-labelledby="team-title">
         <div class="wrap">
           <p class="eyebrow" data-i18n="teamK">Team</p>
@@ -4094,6 +4893,32 @@
             "A ordem quase não muda entre os quatro cenários (Spearman com D1 de 0,988 a 0,999). O detector se apoia nas mesmas features nas placas reais e na emulação.",
           chartV5:
             'A análise foi refeita na v5 dos datasets em 14/12/2026. <a href="xai-v5-resultados.html">Veja D1 e D2-wifi lado a lado, classe a classe</a>.',
+          idsTitle: "Os datasets levam o detector às mesmas features?",
+          idsSub:
+            "Cada dataset treina o próprio XGBoost e o próprio Random Forest. O SHAP ordena as 57 features por importância, e contamos quantas das 10 mais importantes dois datasets têm em comum.",
+          idsOvT: "Features em comum no top 10",
+          idsOvNote:
+            "Duas listas sorteadas ao acaso dividiriam cerca de 1,8 de 10. O Random Forest divide tantas features quanto o XGBoost ou mais nos quatro casos. Uma razão possível é que o XGBoost tende a usar só uma de duas features que carregam a mesma informação, e a escolhida pode mudar de um dataset para outro.",
+          idsRmT: "E se as 3 features do topo do D1 saírem?",
+          idsRmSub:
+            "Para cada modelo, as 3 features do topo do D1 saíram dos três datasets, e os modelos foram treinados de novo. As barras mostram o macro-F1 no D1, a média do F1 das 7 classes, de 0 a 1. O F1 sobe quando o modelo pega mais fluxos de uma classe e dá menos alarmes falsos.",
+          idsBefore: "antes",
+          idsAfter: "depois",
+          idsRmNote:
+            "O Random Forest manteve a nota porque outras features fizeram o mesmo trabalho, então para ele as retiradas eram redundantes. O XGBoost no D1 deixou de detectar classes inteiras, como DiscoveryFlood e RoguePublisher no XRCE-DDS (F1 de 1 para 0), então para ele não eram. No D2 e no D3 as notas mudaram no máximo 0,03.",
+          idsLink:
+            "No MitM todo modelo tira no máximo 0,11, e no XRCE-DDS o Scan tira 0, então nenhum macro-F1 chega a 1. As fatias de teste são 4, 9 e 11 em todos os datasets.",
+          idsFull: "Tabelas completas",
+          tF1: "Macro-F1 nas fatias de teste, com todas as features → sem as 3 features do topo do D1",
+          tOv: "Features em comum no top 10, com todas as features → sem as 3 features do topo do D1",
+          tRm: "Features retiradas e features que entraram no top 10 do D1",
+          tTop: "Top 10 pela média de |SHAP|, com todas as features",
+          tProto: "Protocolo",
+          tModel: "Modelo",
+          tPair: "Par",
+          tPos: "Posição",
+          tOut: "Retiradas",
+          tIn: "Entraram no top 10 do D1",
           teamK: "Equipe",
           teamTitle: "As pessoas por trás do TRAP-IoT",
           teamSub:
@@ -4216,6 +5041,9 @@
               "aria-pressed",
               b.getAttribute("data-lang") === lang ? "true" : "false",
             );
+          });
+          document.querySelectorAll("#ids .num").forEach(function (el) {
+            el.textContent = el.getAttribute("data-v").replace(".", t("dec"));
           });
           syncLabel();
           draw();

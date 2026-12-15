@@ -80,7 +80,7 @@
         overflow-wrap: anywhere;
       }
 
-      /* barra fixa: atalhos, protocolo, abrir tudo */
+      /* barra fixa: atalhos e abrir tudo */
       .barra {
         position: sticky;
         top: 0;
@@ -551,9 +551,6 @@
         details > *:not(summary) {
           display: block !important;
         }
-        [data-proto] {
-          display: block !important;
-        }
       }
       @media (prefers-reduced-motion: reduce) {
         html {
@@ -744,7 +741,7 @@
       }
     </style>
   </head>
-  <body data-proto-ativo="zenoh">
+  <body>
     <div class="wrap">
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
         <defs>
@@ -959,19 +956,10 @@
       <nav class="barra" aria-label="Atalhos da página">
         <a href="#resposta">Resposta</a>
         <a href="#q-cenario">Cenário</a>
-        <a href="#parte-5">Resultados</a>
+        <a href="#resultados">Resultados</a>
         <a href="#area-xai">SHAP</a>
         <a href="#conclusao">Conclusão</a>
         <a href="#glossario">Glossário</a>
-        <span class="grupo" role="group" aria-label="Protocolo"
-          >Protocolo
-          <button type="button" data-set-proto="zenoh" aria-pressed="true">
-            Zenoh
-          </button>
-          <button type="button" data-set-proto="xrce" aria-pressed="false">
-            XRCE-DDS
-          </button>
-        </span>
         <button type="button" class="fim" id="abrir-tudo" aria-pressed="false">
           Abrir todos os detalhes
         </button>
@@ -985,39 +973,38 @@
           texto completo.
         </p>
         <p class="versao">
-          Dados de D1, D1-r2, D2-wifi (v4 e v5) e D3-wifi. Página de 14/12/2026.
+          Guia do grupo com o cenário, a pergunta e o SHAP. Página de
+          14/12/2026.
         </p>
       </header>
 
       <ul class="veredito">
         <li class="ok">
-          <b class="st">Portão</b>
+          <b class="st">Portão e transferência</b>
           <span
-            >Aprovou o D3-wifi e o NetSecBed-wifi, com dois limites
-            documentados.</span
+            >Resultados do Douglas em
+            <a href="../dataset-docs/results/pagina-resultados.html"
+              >pagina-resultados.html</a
+            >.</span
           >
         </li>
         <li class="ok">
-          <b class="st">Transferência</b>
-          <span
-            >No Zenoh, treinar no D2-wifi v4 e testar no D1 perde
-            <span class="num">0,01</span>, quase o mesmo que o piso.</span
-          >
-        </li>
-        <li class="meio">
           <b class="st">SHAP na v5</b>
           <span
-            >O top 10 do D2-wifi v5 repete
-            <span class="num">5 de 10</span> features do D1 no Zenoh e
-            <span class="num">6 de 10</span> no XRCE-DDS. O piso repete
-            <span class="num">8</span> e <span class="num">7</span>.</span
+            >Resultado da Amanda em
+            <a href="xai-v5-resultados.html">xai-v5-resultados.html</a>.</span
+          >
+        </li>
+        <li class="ok">
+          <b class="st">Features</b>
+          <span
+            >Colunas recomendadas em
+            <a href="features-consenso.html">features-consenso.html</a>.</span
           >
         </li>
         <li>
           <b class="st">Falta</b>
-          <span
-            >As áreas Desempenho, Features e Distância aguardam resultado.</span
-          >
+          <span>Desempenho e Distância ainda não têm resultado no Wi-Fi.</span>
         </li>
       </ul>
 
@@ -1036,59 +1023,6 @@
         <div>
           <b><i class="sw emu10"></i>D3-wifi</b>Emulado, 10 nós.
         </div>
-        <div class="larga">
-          <svg
-            viewBox="0 0 210 78"
-            role="img"
-            aria-label="Três barras: teto, piso e emulado. Uma linha tracejada marca o fim da barra do piso."
-            font-family="system-ui, sans-serif"
-            font-size="13"
-            fill="#1f2433"
-          >
-            <text x="0" y="17">teto</text>
-            <text x="0" y="43">piso</text>
-            <text x="0" y="69">emulado</text>
-            <g stroke="#1f2433" stroke-width="2">
-              <rect
-                x="62"
-                y="4"
-                width="144"
-                height="18"
-                rx="4"
-                fill="#7b4fd6"
-              />
-              <rect
-                x="62"
-                y="30"
-                width="132"
-                height="18"
-                rx="4"
-                fill="#e9dffb"
-              />
-              <rect
-                x="62"
-                y="56"
-                width="124"
-                height="18"
-                rx="4"
-                fill="#15a39a"
-              />
-              <line
-                x1="194"
-                y1="24"
-                x2="194"
-                y2="78"
-                stroke-width="3"
-                stroke-dasharray="5 4"
-              />
-            </g>
-          </svg>
-          <span
-            ><b>Teto e piso</b>O teto treina em D1 e testa em D1. O piso compara
-            físico com físico, D1 e D1-r2. O emulado vai bem quando fica perto
-            do piso.</span
-          >
-        </div>
       </div>
 
       <section class="q" id="q-cenario">
@@ -1105,7 +1039,7 @@
             <svg
               viewBox="0 0 600 486"
               role="img"
-              aria-label="Os cenários atuais: D1 e D1-r2 com aparelhos reais, D2-wifi v4 com 3 nós em Wi-Fi emulado num computador e D3-wifi com 10 nós em Wi-Fi emulado num computador"
+              aria-label="Os cenários atuais: D1 e D1-r2 com aparelhos reais, D2-wifi v5 com 3 nós em Wi-Fi emulado num computador e D3-wifi com 10 nós em Wi-Fi emulado num computador"
               style="
                 width: 100%;
                 max-width: 640px;
@@ -1179,7 +1113,7 @@
               <text x="542" y="128" font-size="11" text-anchor="middle">
                 atacante
               </text>
-              <text x="26" y="202" font-weight="800">D2-wifi v4, 3 nós</text>
+              <text x="26" y="202" font-weight="800">D2-wifi v5, 3 nós</text>
               <text x="26" y="228" font-size="14">mesmo software do D1</text>
               <text x="26" y="250" font-size="14">
                 12 fatias de 3 h por protocolo
@@ -1536,8 +1470,7 @@
               </ul>
               <p>
                 Cada faixa é um cenário. As caixas pequenas são os nós, o broker
-                e o atacante. O desenho cita o D2-wifi v4, que a v5 substituiu
-                em 07/12/2026.
+                e o atacante.
               </p>
             </figcaption>
           </figure>
@@ -2389,64 +2322,9 @@
                 dataset limpo, com 33 features no XRCE.
               </li>
             </ol>
-            <h3>Quais features usar: o consenso, revisto em 07/12/2026</h3>
             <p>
-              A análise de features da Amanda foi cruzada com o documento de
-              features do Douglas em 26/11/2026. O resultado é uma lista única
-              de 84 colunas em quatro níveis. Em 07/12/2026 o núcleo foi refeito
-              com os dados Wi-Fi, separado por protocolo. A tabela completa, com
-              o motivo de cada coluna, está em
+              Quais colunas usar está em
               <a href="features-consenso.html">features-consenso.html</a>.
-            </p>
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Nível</th>
-                  <th>Colunas</th>
-                  <th>O que fazer</th>
-                </tr>
-                <tr>
-                  <td>Núcleo</td>
-                  <td>14</td>
-                  <td>Manter no modelo e interpretar</td>
-                </tr>
-                <tr>
-                  <td>Em discussão</td>
-                  <td>2</td>
-                  <td>Decidir com o grupo</td>
-                </tr>
-                <tr>
-                  <td>Testar com e sem</td>
-                  <td>34</td>
-                  <td>Rodar ablação, com e sem a coluna</td>
-                </tr>
-                <tr>
-                  <td>Fora do modelo</td>
-                  <td>34</td>
-                  <td>
-                    Tirar, porque identificam ambiente, horário, atacante ou
-                    rótulo, ou são constantes
-                  </td>
-                </tr>
-              </table>
-            </div>
-            <p>
-              Seis features valem nos dois protocolos
-              (<code>bidirectional_duration_ms</code>,
-              <code>bidirectional_packets</code>,
-              <code>bidirectional_bytes</code>,
-              <code>bidirectional_stddev_piat_ms</code>,
-              <code>src2dst_mean_piat_ms</code>,
-              <code>bidirectional_min_ps</code>). O XRCE soma
-              <code>dst2src_duration_ms</code> e
-              <code>dst2src_min_piat_ms</code>, num total de 8. O Zenoh soma
-              <code>dst2src_packets</code>, <code>src2dst_stddev_ps</code>,
-              <code>dst2src_mean_piat_ms</code> e as flags TCP
-              <code>bidirectional_syn_packets</code>,
-              <code>bidirectional_ack_packets</code> e
-              <code>bidirectional_psh_packets</code>, num total de 12. Em
-              discussão ficam <code>protocol</code> e
-              <code>bidirectional_fin_packets</code>.
             </p>
           </div>
         </details>
@@ -2466,14 +2344,14 @@
           <figure class="fig">
             <div class="areas">
               <a href="#area-desempenho"><b>1. Desempenho</b>Kimberlim</a>
-              <a href="#area-features"><b>2. Features</b>Arthur</a>
+              <a class="tem" href="#area-features"><b>2. Features</b>Arthur</a>
               <a href="#area-distancia"><b>3. Distância</b>Mirieli</a>
               <a class="tem" href="#area-xai-metodo"><b>4. XAI</b>Amanda</a>
             </div>
             <figcaption class="ler">
               <b>Como ler</b>
               <ul class="key">
-                <li><i class="sw bom"></i>já tem resultado nesta página</li>
+                <li><i class="sw bom"></i>já tem resultado no Wi-Fi</li>
                 <li><i class="sw neutro"></i>aguardando resultado</li>
               </ul>
               <p>
@@ -2564,9 +2442,10 @@
                 suporte e síntese das diferenças entre treino interno e cruzado.
               </p>
               <div class="why">
-                <b>O que já existe.</b> A transferência do Douglas, com XGBoost
-                e RandomForest, D1 contra D2-wifi v4, D3-wifi e o piso D1-r2,
-                está no <a href="#parte-5">bloco dos resultados do Douglas</a>.
+                <b>O que já existe.</b> A transferência do Douglas está em
+                <a href="../dataset-docs/results/pagina-resultados.html"
+                  >pagina-resultados.html</a
+                >.
               </div>
               <div class="say">
                 <b>Status.</b> Aguardando o resultado da Kimberlim. Ainda não
@@ -2593,15 +2472,11 @@
                 <b>Entrega.</b> Rankings com suporte, mapa de calor da
                 concordância e interpretação para D1 × D2 e D3.
               </p>
-              <div class="why">
-                <b>O que já existe.</b> O consenso de features de 26/11 está no
-                trecho <a href="#parte-3">dos pacotes ao dataset</a>, e o SHAP
-                por classe do Douglas, com Jaccard do top 10, está no
-                <a href="#parte-5">bloco dos resultados do Douglas</a>.
-              </div>
               <div class="say">
-                <b>Status.</b> Aguardando o resultado do Arthur. Ainda não foi
-                adicionado a esta página.
+                <b>Status.</b> Resultado em
+                <a href="../feature-selection/README.md"
+                  >feature-selection/README.md</a
+                >.
               </div>
             </div>
             <div class="area" id="area-distancia">
@@ -2626,8 +2501,7 @@
                 distâncias.
               </p>
               <div class="say">
-                <b>Status.</b> Aguardando resultado. Ainda não foi adicionado a
-                esta página.
+                <b>Status.</b> Aguardando resultado no Wi-Fi.
               </div>
             </div>
             <div class="area" id="area-xai-metodo">
@@ -2639,711 +2513,96 @@
                 </p>
               </div>
               <div class="why">
-                <b>Método do gráfico de 07/12/2026.</b> Treina um XGBoost
-                binário (Benign contra ataque) só em D1, congela esse modelo e
-                calcula a média de |SHAP| nos testes pareados de D1, D1-r2,
-                D2-wifi v4 e D3-wifi. Se as explicações mudam, o modelo enxerga
-                o cenário de outro jeito, mesmo quando acerta.
+                <b>Método.</b> Treina um XGBoost multiclasse por cenário (D1,
+                D1-r2 e D2-wifi v5), explica cada um com SHAP por classe e
+                compara o top 10 de cada classe com o do D1.
               </div>
               <div class="ans">
-                <b>Status.</b> Refeito em 14/12/2026 na v5, com um XGBoost
-                multiclasse por cenário (D1, D1-r2 e D2-wifi) e SHAP por classe.
-                O gráfico interativo desta página ainda mostra a análise de
-                07/12/2026, e os números novos estão em
-                <a href="#comparacao">O que a comparação mostrou</a>.
-              </div>
-              <div class="check">
-                <b>Atenção aos datasets.</b> Até 06/12 esta área usava o D2 e o
-                D3 antigos do Docker. Esses números ficaram no fim de
-                <a href="#comparacao">O que a comparação mostrou</a>, só para
-                comparação.
+                <b>Status.</b> Resultado em
+                <a href="xai-v5-resultados.html">xai-v5-resultados.html</a>.
               </div>
             </div>
           </div>
         </details>
       </section>
 
-      <section class="q" id="parte-5">
+      <section class="q" id="resultados">
         <div class="head">
-          <span class="tag">Resultados do Douglas até 06/12/2026</span>
-          <h2>Treinar no emulado e testar no físico funciona?</h2>
+          <span class="tag">Resultados</span>
+          <h2>Onde está cada resultado?</h2>
         </div>
         <div class="body">
-          <figure class="fig">
-            <div data-proto="zenoh">
-              <p class="ans">
-                Sim no Zenoh. O modelo que treina em D2-wifi v4 e testa em D1
-                tira 0,85, contra 0,86 do piso.
-              </p>
-              <p class="titulo">Macro-F1 no teste em D1, XGBoost, Zenoh</p>
-              <div class="bars">
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >Teto<small>treina em D1, testa em D1</small></span
+          <p class="ans">
+            Cada resultado fica numa página só. Esta página explica o cenário, a
+            pergunta e o SHAP.
+          </p>
+          <div class="tabwrap">
+            <table>
+              <tr>
+                <th>Pergunta</th>
+                <th>Quem</th>
+                <th>Onde ver</th>
+              </tr>
+              <tr>
+                <td>
+                  Os datasets Wi-Fi passaram no portão? Treinar no emulado e
+                  testar no físico funciona?
+                </td>
+                <td>Douglas</td>
+                <td>
+                  <a href="../dataset-docs/results/pagina-resultados.html"
+                    >pagina-resultados.html</a
                   >
-                  <div class="track">
-                    <div class="fill fis" style="width: 86%"></div>
-                  </div>
-                  <span class="bar-val">0,86</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >Piso<small>treina em D1-r2, testa em D1</small></span
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  O SHAP por classe do D2-wifi v5 aponta as mesmas features do
+                  D1?
+                </td>
+                <td>Amanda</td>
+                <td>
+                  <a href="xai-v5-resultados.html">xai-v5-resultados.html</a>
+                </td>
+              </tr>
+              <tr>
+                <td>Quais colunas entram no modelo?</td>
+                <td>Amanda e Douglas</td>
+                <td>
+                  <a href="features-consenso.html">features-consenso.html</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  D1 e os emulados ordenam as features do mesmo jeito em cada
+                  classe?
+                </td>
+                <td>Arthur</td>
+                <td>
+                  <a href="../feature-selection/README.md"
+                    >feature-selection/README.md</a
                   >
-                  <div class="track">
-                    <div class="fill rep" style="width: 86%"></div>
-                  </div>
-                  <span class="bar-val">0,86</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >D2-wifi v4<small
-                      >treina no emulado, testa em D1</small
-                    ></span
+                </td>
+              </tr>
+              <tr>
+                <td>Em quais classes a distribuição muda mais?</td>
+                <td>Mirieli</td>
+                <td>
+                  Aguardando resultado no Wi-Fi. A análise de 23/11/2026, com o
+                  Docker, está em
+                  <a href="../similarity/analise-similaridade-mirieli.md"
+                    >analise-similaridade-mirieli.md</a
                   >
-                  <div class="track">
-                    <div class="fill" style="width: 85%"></div>
-                    <span class="marca" style="left: 86%"></span>
-                  </div>
-                  <span class="bar-val">0,85</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >D2 Docker antigo<small
-                      >treina no Docker, testa em D1</small
-                    ></span
-                  >
-                  <div class="track">
-                    <div class="fill neutro" style="width: 68%"></div>
-                    <span class="marca" style="left: 86%"></span>
-                  </div>
-                  <span class="bar-val">0,68</span>
-                </div>
-              </div>
-            </div>
-            <div data-proto="xrce" hidden>
-              <p class="ans">
-                Sim no XRCE-DDS. O modelo que treina em D2-wifi v4 e testa em D1
-                tira 0,71, contra 0,59 do piso e 0,61 do teto.
-              </p>
-              <p class="titulo">Macro-F1 no teste em D1, XGBoost, XRCE-DDS</p>
-              <div class="bars">
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >Teto<small>treina em D1, testa em D1</small></span
-                  >
-                  <div class="track">
-                    <div class="fill fis" style="width: 61%"></div>
-                  </div>
-                  <span class="bar-val">0,61</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >Piso<small>treina em D1-r2, testa em D1</small></span
-                  >
-                  <div class="track">
-                    <div class="fill rep" style="width: 59%"></div>
-                  </div>
-                  <span class="bar-val">0,59</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >D2-wifi v4<small
-                      >treina no emulado, testa em D1</small
-                    ></span
-                  >
-                  <div class="track">
-                    <div class="fill" style="width: 71%"></div>
-                    <span class="marca" style="left: 59%"></span>
-                  </div>
-                  <span class="bar-val">0,71</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >D2 Docker antigo<small
-                      >treina no Docker, testa em D1</small
-                    ></span
-                  >
-                  <div class="track">
-                    <div class="fill neutro" style="width: 46%"></div>
-                    <span class="marca" style="left: 59%"></span>
-                  </div>
-                  <span class="bar-val">0,46</span>
-                </div>
-              </div>
-            </div>
-            <figcaption class="ler">
-              <b>Como ler</b>
-              <ul class="key">
-                <li><i class="sw fis"></i>D1, físico</li>
-                <li><i class="sw rep"></i>D1-r2, réplica física</li>
-                <li><i class="sw emu3"></i>D2-wifi v4, emulado, 3 nós</li>
-                <li><i class="sw neutro"></i>emulação antiga</li>
-              </ul>
-              <p>
-                A barra vai de 0 a 1 e maior é melhor. A linha tracejada marca o
-                piso. O emulado vai bem quando a barra dele chega nessa linha.
-              </p>
-            </figcaption>
-          </figure>
+                </td>
+              </tr>
+              <tr>
+                <td>Quanto o desempenho muda ao trocar treino e teste?</td>
+                <td>Kimberlim</td>
+                <td>Aguardando resultado</td>
+              </tr>
+            </table>
+          </div>
         </div>
-        <details>
-          <summary>Ver os números</summary>
-          <div class="body">
-            <div class="why">
-              <b>Como ler.</b> D1→D1 é o teto, treino e teste no físico. X→D1
-              treina no outro dataset e testa no físico. A queda é o teto menos
-              X→D1. A linha verde, D1-r2, é o piso, a queda causada só por
-              gravar o físico em outro dia. Macro-F1 com DoS unido (7 classes).
-            </div>
-            <p><b>XGBoost, rodada do D2-wifi v4</b></p>
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Protocolo</th>
-                  <th>X</th>
-                  <th>D1→D1</th>
-                  <th>X→X</th>
-                  <th>D1→X</th>
-                  <th>X→D1</th>
-                  <th>Queda</th>
-                </tr>
-                <tr>
-                  <td>XRCE</td>
-                  <td>D2-wifi v4</td>
-                  <td>0,61</td>
-                  <td>0,71</td>
-                  <td>0,54</td>
-                  <td>0,71</td>
-                  <td>−0,11</td>
-                </tr>
-                <tr class="piso">
-                  <td>XRCE</td>
-                  <td>D1-r2 (piso)</td>
-                  <td>0,61</td>
-                  <td>0,59</td>
-                  <td>0,57</td>
-                  <td>0,59</td>
-                  <td>0,02</td>
-                </tr>
-                <tr>
-                  <td>XRCE</td>
-                  <td>D2 Docker antigo</td>
-                  <td>0,61</td>
-                  <td>0,80</td>
-                  <td>0,56</td>
-                  <td>0,46</td>
-                  <td>0,15</td>
-                </tr>
-                <tr>
-                  <td>Zenoh</td>
-                  <td>D2-wifi v4</td>
-                  <td>0,86</td>
-                  <td>0,86</td>
-                  <td>0,84</td>
-                  <td>0,85</td>
-                  <td>0,01</td>
-                </tr>
-                <tr class="piso">
-                  <td>Zenoh</td>
-                  <td>D1-r2 (piso)</td>
-                  <td>0,86</td>
-                  <td>0,85</td>
-                  <td>0,86</td>
-                  <td>0,86</td>
-                  <td>0,00</td>
-                </tr>
-                <tr>
-                  <td>Zenoh</td>
-                  <td>D2 Docker antigo</td>
-                  <td>0,86</td>
-                  <td>0,98</td>
-                  <td>0,53</td>
-                  <td>0,68</td>
-                  <td>0,19</td>
-                </tr>
-              </table>
-            </div>
-            <div class="ans">
-              <b>Resultado.</b> No Zenoh, o D2-wifi v4 cai 0,01, quase o mesmo
-              que o piso, e o D2 Docker antigo caía 0,19. No XRCE, o modelo
-              treinado no D2-wifi v4 acerta o D1 pelo menos tão bem quanto o
-              treinado no próprio D1 (0,71 contra 0,61). A queda negativa quer
-              dizer isso.
-            </div>
-            <p><b>D3-wifi, rodada própria</b></p>
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Protocolo</th>
-                  <th>Modelo</th>
-                  <th>D1→D1</th>
-                  <th>X→X</th>
-                  <th>D1→X</th>
-                  <th>X→D1</th>
-                  <th>Queda</th>
-                </tr>
-                <tr>
-                  <td>XRCE</td>
-                  <td>XGBoost</td>
-                  <td>0,75</td>
-                  <td>0,73</td>
-                  <td>0,45</td>
-                  <td>0,71</td>
-                  <td>0,03</td>
-                </tr>
-                <tr>
-                  <td>XRCE</td>
-                  <td>RandomForest</td>
-                  <td>0,72</td>
-                  <td>0,72</td>
-                  <td>0,53</td>
-                  <td>0,72</td>
-                  <td>0,01</td>
-                </tr>
-                <tr>
-                  <td>Zenoh</td>
-                  <td>XGBoost</td>
-                  <td>0,87</td>
-                  <td>0,86</td>
-                  <td>0,85</td>
-                  <td>0,85</td>
-                  <td>0,01</td>
-                </tr>
-                <tr>
-                  <td>Zenoh</td>
-                  <td>RandomForest</td>
-                  <td>0,87</td>
-                  <td>0,85</td>
-                  <td>0,85</td>
-                  <td>0,85</td>
-                  <td>0,01</td>
-                </tr>
-              </table>
-            </div>
-            <div class="ans">
-              <b>Resultado.</b> O Zenoh transfere quase perfeito, com queda de
-              0,01. No XRCE, o sentido D3-wifi→D1 cai 0,01 a 0,03. O sentido
-              D1→D3-wifi fica baixo (0,45 e 0,53) por causa de quatro classes
-              com menos de 100 fluxos no teste (RoguePublisher 36, MitM 18,
-              DiscoveryFlood 34, Scan 88), julgadas pela assinatura.
-            </div>
-            <details>
-              <summary>RandomForest na rodada do D2-wifi v4</summary>
-              <div>
-                <div class="tabwrap">
-                  <table>
-                    <tr>
-                      <th>Protocolo</th>
-                      <th>X</th>
-                      <th>D1→D1</th>
-                      <th>X→X</th>
-                      <th>D1→X</th>
-                      <th>X→D1</th>
-                      <th>Queda</th>
-                    </tr>
-                    <tr>
-                      <td>XRCE</td>
-                      <td>D2-wifi v4</td>
-                      <td>0,72</td>
-                      <td>0,72</td>
-                      <td>0,70</td>
-                      <td>0,71</td>
-                      <td>0,01</td>
-                    </tr>
-                    <tr class="piso">
-                      <td>XRCE</td>
-                      <td>D1-r2 (piso)</td>
-                      <td>0,72</td>
-                      <td>0,72</td>
-                      <td>0,71</td>
-                      <td>0,72</td>
-                      <td>0,00</td>
-                    </tr>
-                    <tr>
-                      <td>XRCE</td>
-                      <td>D2 Docker antigo</td>
-                      <td>0,72</td>
-                      <td>0,81</td>
-                      <td>0,65</td>
-                      <td>0,68</td>
-                      <td>0,04</td>
-                    </tr>
-                    <tr>
-                      <td>Zenoh</td>
-                      <td>D2-wifi v4</td>
-                      <td>0,87</td>
-                      <td>0,86</td>
-                      <td>0,85</td>
-                      <td>0,85</td>
-                      <td>0,02</td>
-                    </tr>
-                    <tr class="piso">
-                      <td>Zenoh</td>
-                      <td>D1-r2 (piso)</td>
-                      <td>0,87</td>
-                      <td>0,86</td>
-                      <td>0,85</td>
-                      <td>0,85</td>
-                      <td>0,02</td>
-                    </tr>
-                    <tr>
-                      <td>Zenoh</td>
-                      <td>D2 Docker antigo</td>
-                      <td>0,87</td>
-                      <td>0,98</td>
-                      <td>0,59</td>
-                      <td>0,71</td>
-                      <td>0,16</td>
-                    </tr>
-                  </table>
-                </div>
-              </div>
-            </details>
-            <details>
-              <summary>
-                Configuração do notebook do grupo (XRCE, sem-ruído, 57 features)
-              </summary>
-              <div>
-                <p>
-                  Aqui DoS-Heavy e DoS-Light já entram unidos no treino. O piso
-                  é a mesma conta trocando o D2-wifi pelo D1-r2.
-                </p>
-                <div class="tabwrap">
-                  <table>
-                    <tr>
-                      <th>Modelo</th>
-                      <th>Sentido</th>
-                      <th>Macro-F1</th>
-                      <th>Piso</th>
-                    </tr>
-                    <tr>
-                      <td>XGBoost</td>
-                      <td>D2-wifi→D1</td>
-                      <td>0,87</td>
-                      <td>0,95</td>
-                    </tr>
-                    <tr>
-                      <td>XGBoost</td>
-                      <td>D1→D2-wifi</td>
-                      <td>0,88</td>
-                      <td>0,93</td>
-                    </tr>
-                    <tr>
-                      <td>RandomForest</td>
-                      <td>D2-wifi→D1</td>
-                      <td>0,95</td>
-                      <td>0,90</td>
-                    </tr>
-                    <tr>
-                      <td>RandomForest</td>
-                      <td>D1→D2-wifi</td>
-                      <td>0,85</td>
-                      <td>0,91</td>
-                    </tr>
-                  </table>
-                </div>
-                <div class="check">
-                  <b>Dois pontos abaixo do piso.</b>
-                  <ul>
-                    <li>
-                      MitM no sentido D2-wifi→D1 com XGBoost dá F1 0,10, contra
-                      0,67 no piso. No D1, o ping de vigilância do atacante cai
-                      no mesmo fluxo do MitM, e esse ping não foi emulado. O
-                      RandomForest dá 0,72 nos mesmos fluxos, então o método
-                      pesa tanto quanto o dado nessa classe pequena.
-                    </li>
-                    <li>
-                      DiscoveryFlood no sentido D1→D2-wifi dá F1 0,69, contra
-                      1,00 no piso. O modelo acerta os 34 fluxos de
-                      DiscoveryFlood e chama 30 fluxos de Fuzzing emulado de
-                      DiscoveryFlood. A causa está no Fuzzing emulado e ainda
-                      não foi investigada.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-            <div class="check">
-              <b>Compare só dentro da mesma rodada.</b> O D1→D1 do XRCE com
-              XGBoost deu 0,61 numa rodada e 0,75 na outra. As rodadas usaram
-              versões diferentes das bibliotecas, e o Douglas mediu que só a
-              troca de versão muda o macro-F1 em até 0,1193 (média 0,0253).
-            </div>
-            <details>
-              <summary>Ataques próprios dos protocolos</summary>
-              <p>
-                Treze ataques de protocolo, 7 do XRCE e 6 do Zenoh, comparados
-                com a captura física de referência. Macro-F1 com o conjunto A.
-              </p>
-              <div class="tabwrap">
-                <table>
-                  <tr>
-                    <th>Protocolo</th>
-                    <th>Modelo</th>
-                    <th>físico→físico</th>
-                    <th>físico→wifi</th>
-                    <th>wifi→físico</th>
-                  </tr>
-                  <tr>
-                    <td>XRCE</td>
-                    <td>XGBoost</td>
-                    <td>0,714</td>
-                    <td>0,607</td>
-                    <td>0,736</td>
-                  </tr>
-                  <tr>
-                    <td>XRCE</td>
-                    <td>RandomForest</td>
-                    <td>0,714</td>
-                    <td>0,697</td>
-                    <td>0,725</td>
-                  </tr>
-                  <tr>
-                    <td>Zenoh</td>
-                    <td>XGBoost</td>
-                    <td>0,975</td>
-                    <td>0,614</td>
-                    <td>0,492</td>
-                  </tr>
-                  <tr>
-                    <td>Zenoh</td>
-                    <td>RandomForest</td>
-                    <td>0,975</td>
-                    <td>0,637</td>
-                    <td>0,392</td>
-                  </tr>
-                </table>
-              </div>
-              <div class="ans">
-                <b>Resultado.</b> O XRCE transfere bem. As quatro classes
-                grandes (Benign, UdpDos, TimeDesync e MalformedInject) ficam
-                entre 0,998 e 1,000 nos dois cenários. As classes Zenoh têm de
-                39 a 192 fluxos e são julgadas pela assinatura, que o portão
-                conferiu. A média do Jaccard do SHAP foi 0,46 no XRCE e 0,37 no
-                Zenoh.
-              </div>
-            </details>
-          </div>
-        </details>
-        <details>
-          <summary>Ver como foi medido</summary>
-          <div class="body">
-            <p>
-              O Douglas rodou o mesmo pipeline nos datasets novos. Treinar no
-              Wi-Fi emulado e testar no físico perde quase o mesmo que trocar só
-              o dia da gravação física. O portão aprovou as rodadas.
-            </p>
-            <p>
-              Tudo aqui vem de
-              <code>dataset-docs/wifi-2026-12-06/</code>
-              (<code>PORTAO.md</code>, <code>LEIA-ME.txt</code> e o
-              <code>RESUMO.md</code> de cada pasta). Os números do D3-wifi aqui
-              são da versão de 06/12, que tinha defeito. Os refeitos com a
-              versão de 07/12 estão em <code>dataset-docs/results/</code>. Os
-              números usam o pipeline <code>processing/transfer_xai.py</code>, o
-              conjunto A de features e o dataset limpo, salvo quando a linha diz
-              outra coisa.
-            </p>
-
-            <h3>O modelo aprende o ataque ou o cenário?</h3>
-            <ul>
-              <li>
-                <b>A-perm, rótulos embaralhados.</b> O modelo precisa cair perto
-                do acaso (macro-F1 até 0,25). Passou em 16 de 16 avaliações na
-                rodada do D2-wifi v4 e em 12 de 12 na do D3-wifi. O sinal
-                aprendido vem do ataque.
-              </li>
-              <li>
-                <b>A+SP, porta de origem de volta.</b> Passou em 13 de 28 na
-                rodada do D2-wifi v4 e em 8 de 20 na do D3-wifi. A porta melhora
-                até o D1→D1-r2, que é físico contra físico. Ela entrega a
-                ferramenta de ataque, por isso as portas ficam fora do conjunto
-                A.
-              </li>
-            </ul>
-            <details>
-              <summary>O portão</summary>
-              <h3>O portão aprovou o D3-wifi e o NetSecBed-wifi</h3>
-              <ul>
-                <li>
-                  <b>Integridade.</b> Nenhum pacote descartado nas fatias, e os
-                  10 nós do D3-wifi publicavam até o fim.
-                </li>
-                <li>
-                  <b>Contagens do D3-wifi.</b> Cada classe ficou entre 0,92× e
-                  1,02× do D2-wifi v4, com uma exceção, o Scan.
-                </li>
-                <li>
-                  <b>Limite 1, Scan do D3-wifi.</b> Ficou em 0,81× no XRCE e
-                  0,76× no Zenoh. Uma recaptura deu o mesmo valor. A explicação
-                  mais provável é o teto do meio Wi-Fi emulado com 10 nós, que
-                  não foi medido diretamente. O portão aceitou como limite
-                  estrutural.
-                </li>
-                <li>
-                  <b>Limite 2, classes raras.</b> Classe com menos de 100 fluxos
-                  é julgada pela assinatura, porque o F1 de poucos fluxos oscila
-                  demais.
-                </li>
-              </ul>
-              <div class="ans">
-                <b>Veredito.</b> Aprovado para entrega, com esses dois limites
-                documentados e sem reprovação aberta.
-              </div>
-            </details>
-          </div>
-        </details>
-        <details>
-          <summary>Ver por classe</summary>
-          <div class="body">
-            <h3>
-              O modelo de cada dataset usa as mesmas features que o do D1?
-            </h3>
-            <div class="why">
-              <b>Como ler.</b> Cada dataset treina seu XGBoost. O SHAP explica
-              todos nos mesmos fluxos, uma amostra do teste do D1 com até 400
-              fluxos por classe. O número é quantas das 10 features de maior
-              |SHAP| médio coincidem com as do modelo do D1. Entre parênteses
-              vem o Jaccard, em comum dividido por 20 menos em comum. Com 5 em
-              comum, 5 ÷ 15 = 0,33.
-            </div>
-            <p><b>XRCE, DoS unido, rodada do D2-wifi v4</b></p>
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Classe</th>
-                  <th>D1 × D2-wifi v4</th>
-                  <th>D1 × D2 Docker</th>
-                  <th>D1 × D1-r2 (piso)</th>
-                </tr>
-                <tr>
-                  <td>Benign</td>
-                  <td>5 (0,33)</td>
-                  <td>5 (0,33)</td>
-                  <td>6 (0,43)</td>
-                </tr>
-                <tr>
-                  <td>DiscoveryFlood</td>
-                  <td>7 (0,54)</td>
-                  <td>2 (0,11)</td>
-                  <td>8 (0,67)</td>
-                </tr>
-                <tr>
-                  <td>DoS</td>
-                  <td>5 (0,33)</td>
-                  <td>5 (0,33)</td>
-                  <td>7 (0,54)</td>
-                </tr>
-                <tr>
-                  <td>Fuzzing</td>
-                  <td>6 (0,43)</td>
-                  <td>7 (0,54)</td>
-                  <td>8 (0,67)</td>
-                </tr>
-                <tr>
-                  <td>MitM</td>
-                  <td>7 (0,54)</td>
-                  <td>4 (0,25)</td>
-                  <td>6 (0,43)</td>
-                </tr>
-                <tr>
-                  <td>RoguePublisher</td>
-                  <td>8 (0,67)</td>
-                  <td>7 (0,54)</td>
-                  <td>8 (0,67)</td>
-                </tr>
-                <tr>
-                  <td>Scan</td>
-                  <td>5 (0,33)</td>
-                  <td>8 (0,67)</td>
-                  <td>6 (0,43)</td>
-                </tr>
-                <tr>
-                  <td><b>Média do Jaccard</b></td>
-                  <td><b>0,45</b></td>
-                  <td><b>0,40</b></td>
-                  <td><b>0,55</b></td>
-                </tr>
-              </table>
-            </div>
-            <p><b>Zenoh, DoS unido, rodada do D2-wifi v4</b></p>
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Classe</th>
-                  <th>D1 × D2-wifi v4</th>
-                  <th>D1 × D2 Docker</th>
-                  <th>D1 × D1-r2 (piso)</th>
-                </tr>
-                <tr>
-                  <td>Benign</td>
-                  <td>6 (0,43)</td>
-                  <td>4 (0,25)</td>
-                  <td>5 (0,33)</td>
-                </tr>
-                <tr>
-                  <td>DiscoveryFlood</td>
-                  <td>7 (0,54)</td>
-                  <td>5 (0,33)</td>
-                  <td>8 (0,67)</td>
-                </tr>
-                <tr>
-                  <td>DoS</td>
-                  <td>6 (0,43)</td>
-                  <td>5 (0,33)</td>
-                  <td>6 (0,43)</td>
-                </tr>
-                <tr>
-                  <td>Fuzzing</td>
-                  <td>6 (0,43)</td>
-                  <td>6 (0,43)</td>
-                  <td>6 (0,43)</td>
-                </tr>
-                <tr>
-                  <td>MitM</td>
-                  <td>7 (0,54)</td>
-                  <td>4 (0,25)</td>
-                  <td>7 (0,54)</td>
-                </tr>
-                <tr>
-                  <td>RoguePublisher</td>
-                  <td>6 (0,43)</td>
-                  <td>4 (0,25)</td>
-                  <td>8 (0,67)</td>
-                </tr>
-                <tr>
-                  <td>Scan</td>
-                  <td>7 (0,54)</td>
-                  <td>5 (0,33)</td>
-                  <td>7 (0,54)</td>
-                </tr>
-                <tr>
-                  <td><b>Média do Jaccard</b></td>
-                  <td><b>0,48</b></td>
-                  <td><b>0,31</b></td>
-                  <td><b>0,51</b></td>
-                </tr>
-              </table>
-            </div>
-            <div class="ans">
-              <b>Resultado.</b> No Zenoh, o D2-wifi v4 fica perto do piso (0,48
-              contra 0,51) e acima do Docker antigo (0,31). No XRCE, fica entre
-              os dois (0,45, contra 0,55 do piso e 0,40 do Docker).
-            </div>
-            <p>
-              Na rodada do D3-wifi, com 8 classes, a média do Jaccard de D1 ×
-              D3-wifi foi 0,49 no XRCE e 0,49 no Zenoh. Na mesma rodada, D1 ×
-              D2-wifi deu 0,63 e 0,53.
-            </p>
-            <div class="check">
-              <b>O Jaccard do top 10 muda entre rodadas.</b> O mesmo par D1 ×
-              D2-wifi no XRCE, com 8 classes, deu 0,52 na rodada do D2-wifi v4 e
-              0,63 na do D3-wifi. Compare só números da mesma rodada e sempre
-              com o piso ao lado.
-            </div>
-          </div>
-        </details>
       </section>
 
       <section class="q" id="area-xai">
@@ -3514,831 +2773,17 @@
         </details>
       </section>
 
-      <section class="q" id="q-grafico">
-        <div class="head">
-          <span class="tag">Análise de 07/12/2026, D2-wifi v4</span>
-          <h2>
-            O modelo treinado em D1 pesa as mesmas features nos quatro testes?
-          </h2>
-        </div>
-        <div class="body">
-          <p class="ans">
-            Sim. As quatro barras de cada feature quase coincidem. Esta análise
-            usa um modelo fixo, treinado só em D1.
-          </p>
-          <figure class="fig">
-            <p class="titulo">
-              Média de |SHAP| das seis features que mais pesam em D1,
-              <span id="real-proto"></span>
-            </p>
-            <div class="bars" id="real-bars"></div>
-            <figcaption class="ler">
-              <b>Como ler</b>
-              <ul class="key">
-                <li><i class="sw fis"></i>D1, físico</li>
-                <li><i class="sw rep"></i>D1-r2, réplica física</li>
-                <li><i class="sw emu3"></i>D2-wifi v4, emulado, 3 nós</li>
-                <li><i class="sw emu10"></i>D3-wifi, emulado, 10 nós</li>
-              </ul>
-              <p>
-                Barra maior quer dizer feature que pesa mais na decisão. O
-                resultado bom é ver quatro barras do mesmo tamanho. A palavra
-                núcleo marca as features do núcleo do protocolo.
-              </p>
-            </figcaption>
-          </figure>
-        </div>
-        <details>
-          <summary>Ver os números</summary>
-          <div class="body">
-            <p id="real-note"></p>
-            <p>
-              <b>Análise de 07/12/2026, com um modelo fixo em D1.</b> Os números
-              abaixo vêm da versão de 07/12/2026 de
-              <code>xai/scripts/xai_wifi.py</code> e de
-              <code>xai/results/wifi/</code>, que está no histórico do Git
-              (commit <code>1166a4c</code>). Ela usava o D2-wifi v4 e o D3-wifi.
-              A correlação de Spearman compara só a ordem das barras, e 1 quer
-              dizer ordem idêntica. Cada protocolo conta as features que não são
-              constantes nele.
-            </p>
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Spearman com D1</th>
-                  <th>D1-r2</th>
-                  <th>D2-wifi</th>
-                  <th>D3-wifi</th>
-                </tr>
-                <tr>
-                  <td>XRCE, 23 features</td>
-                  <td>0,9990</td>
-                  <td>0,9980</td>
-                  <td>0,9990</td>
-                </tr>
-                <tr>
-                  <td>Zenoh, 36 features</td>
-                  <td>0,9992</td>
-                  <td>0,9892</td>
-                  <td>0,9879</td>
-                </tr>
-              </table>
-            </div>
-            <p>
-              Só no núcleo, o Spearman é 1 em todos os casos, e o top 10 de cada
-              cenário é igual ao de D1. Para ver quem fica mais perto de quem,
-              some, em todas as features, a diferença absoluta de |SHAP| entre
-              dois cenários. Quanto menor a soma, mais parecidos os gráficos. O
-              par D1 contra D1-r2 é o piso, o quanto o físico varia sozinho.
-            </p>
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Par</th>
-                  <th>XRCE</th>
-                  <th>Zenoh</th>
-                </tr>
-                <tr>
-                  <td>D1 contra D1-r2 (piso)</td>
-                  <td>0,04</td>
-                  <td>0,09</td>
-                </tr>
-                <tr>
-                  <td>D1 contra D2-wifi</td>
-                  <td>0,09</td>
-                  <td>0,65</td>
-                </tr>
-                <tr>
-                  <td>D1 contra D3-wifi</td>
-                  <td>0,04</td>
-                  <td>0,69</td>
-                </tr>
-                <tr>
-                  <td>D2-wifi contra D3-wifi</td>
-                  <td>0,09</td>
-                  <td>0,14</td>
-                </tr>
-              </table>
-            </div>
-            <p>
-              Por classe de ataque, poucas features passam do piso. No XRCE,
-              <code>src2dst_mean_piat_ms</code> pesa mais no MitM (0,57 no
-              D2-wifi e 0,69 no D3-wifi, contra 0,30 no D1-r2) e no
-              DiscoveryFlood. No Zenoh, o RoguePublisher pesa mais em
-              <code>dst2src_packets</code> e <code>bidirectional_min_ps</code>,
-              e o MitM em <code>bidirectional_bytes</code>. O texto dessa
-              análise está no mesmo commit, em
-              <code>xai/analysis/xai-wifi.md</code>.
-            </p>
-            <div class="ans">
-              <b>Conclusão.</b> O modelo treinado no físico usa as mesmas
-              features, na mesma ordem, nos dois físicos e nos dois emulados
-              Wi-Fi. No XRCE, os emulados ficam no nível do piso físico. No
-              Zenoh, a distância é maior (0,65 contra 0,09), puxada por features
-              de flag TCP e de tamanho de pacote fora do núcleo, como
-              <code>dst2src_mean_ps</code>. O núcleo novo leva 87% do |SHAP| no
-              XRCE e cerca de 60% no Zenoh.
-            </div>
-            <div class="check">
-              <b>Por que o Zenoh se afasta mais?</b> A causa ainda não foi
-              investigada. O que se vê é o peso mudando em features de tamanho
-              de pacote e de flags TCP, como <code>dst2src_mean_ps</code> (0,46
-              no D1 e 0,66 no D2-wifi). Os 12 bytes a mais por pacote TCP no
-              Zenoh foram medidos no Docker antigo e ainda não foram testados no
-              Wi-Fi. O XRCE-DDS continua na análise, e nele o emulado já imita o
-              físico.
-            </div>
-            <details>
-              <summary>Como era com o Docker antigo (até 06/12/2026)</summary>
-              <p>
-                Com o D2 e o D3 do Docker, a soma D1 contra D2 era 0,39 na v2, e
-                <code>bidirectional_min_ps</code> caía 13%, porque o menor
-                pacote do DoS tinha 60 bytes no físico e 42 bytes no Docker. O
-                D2-wifi completa os pacotes como as placas, e essa queda sumiu.
-              </p>
-            </details>
-          </div>
-        </details>
-        <details>
-          <summary>Ver a explicação completa</summary>
-          <div class="body">
-            <details>
-              <summary>O que as features do topo medem</summary>
-              <div class="why">
-                <b>O que as features do topo medem.</b>
-                <details>
-                  <summary>Como ler os nomes</summary>
-                  <div class="tabwrap">
-                    <table>
-                      <tr>
-                        <th>Parte do nome</th>
-                        <th>Quer dizer</th>
-                      </tr>
-                      <tr>
-                        <td><i>src2dst</i></td>
-                        <td>
-                          Ida, de quem mandou o primeiro pacote para o outro
-                          lado
-                        </td>
-                      </tr>
-                      <tr>
-                        <td><i>dst2src</i></td>
-                        <td>Volta, a resposta do outro lado</td>
-                      </tr>
-                      <tr>
-                        <td><i>bidirectional</i></td>
-                        <td>Ida e volta juntas</td>
-                      </tr>
-                      <tr>
-                        <td><i>mean</i>, <i>min</i>, <i>stddev</i></td>
-                        <td>Média, menor valor e desvio padrão</td>
-                      </tr>
-                      <tr>
-                        <td><i>piat</i></td>
-                        <td>
-                          Intervalo entre a chegada de um pacote e a do próximo
-                        </td>
-                      </tr>
-                      <tr>
-                        <td><i>ps</i></td>
-                        <td>Tamanho do pacote, em bytes</td>
-                      </tr>
-                      <tr>
-                        <td><i>duration</i>, <i>bytes</i></td>
-                        <td>Duração da conversa e total de bytes</td>
-                      </tr>
-                      <tr>
-                        <td><i>_ms</i></td>
-                        <td>Medido em milissegundos</td>
-                      </tr>
-                    </table>
-                  </div>
-                </details>
-                <ol class="steps">
-                  <li>
-                    <b>src2dst_mean_piat_ms.</b> Tempo médio entre pacotes, na
-                    ida. Um DoS manda pacotes colados. É a primeira no XRCE.
-                  </li>
-                  <li>
-                    <b>dst2src_duration_ms</b> e
-                    <b>bidirectional_duration_ms.</b> Por quanto tempo a
-                    conversa durou, só na volta e nos dois sentidos.
-                  </li>
-                  <li>
-                    <b>bidirectional_min_ps.</b> O menor pacote da conversa. É a
-                    primeira no Zenoh. No Docker antigo ela mudava (60 contra 42
-                    bytes no DoS), e no Wi-Fi ficou igual ao físico.
-                  </li>
-                  <li>
-                    <b>dst2src_mean_piat_ms.</b> Tempo médio entre pacotes, na
-                    volta.
-                  </li>
-                  <li>
-                    <b>bidirectional_psh_packets</b>,
-                    <b>bidirectional_ack_packets</b> e
-                    <b>src2dst_ack_packets.</b> Pacotes TCP com as flags PSH
-                    (entregue já) e ACK (recebi). Só o Zenoh usa TCP, por isso
-                    só pesam nele.
-                  </li>
-                </ol>
-                O SHAP prova o uso. O motivo de cada uma é leitura nossa, não
-                testada.
-              </div>
-            </details>
-            <details>
-              <summary>As 57 features do modelo</summary>
-
-              <p>
-                São 19 medidas, cada uma contada em três sentidos: ida e volta
-                juntas (bidirectional), só a ida (src2dst) e só a volta
-                (dst2src). As flags são marcas do TCP, então só aparecem em
-                conversas TCP. A coluna de ataque é leitura nossa, ainda não
-                testada.
-              </p>
-              <div class="tabwrap">
-                <table class="lista-features">
-                  <tr>
-                    <th>Features</th>
-                    <th>O que mede</th>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />duration_<wbr />ms</code
-                      ><br /><code>src2dst_duration_ms</code><br /><code
-                        >dst2src_<wbr />duration_<wbr />ms</code
-                      >
-                    </td>
-                    <td>
-                      Duração da conversa, do primeiro ao último pacote.
-                      <i>Pode marcar: Scan (conversas curtas), MitM.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />packets</code><br /><code
-                        >src2dst_packets</code
-                      ><br /><code>dst2src_<wbr />packets</code>
-                    </td>
-                    <td>
-                      Quantos pacotes passaram.
-                      <i>Pode marcar: DoS, DiscoveryFlood.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />bytes</code><br /><code
-                        >src2dst_bytes</code
-                      ><br /><code>dst2src_<wbr />bytes</code>
-                    </td>
-                    <td>Total de bytes trocados. <i>Pode marcar: DoS.</i></td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />min_<wbr />ps</code><br /><code
-                        >src2dst_min_ps</code
-                      ><br /><code>dst2src_<wbr />min_<wbr />ps</code>
-                    </td>
-                    <td>
-                      Tamanho do menor pacote.
-                      <i
-                        >Pode marcar: Nenhum. Mudava com o ambiente no Docker
-                        antigo (60 B no físico, 42 B no Docker). No Wi-Fi ficou
-                        igual.</i
-                      >
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />mean_<wbr />ps</code
-                      ><br /><code>src2dst_mean_ps</code><br /><code
-                        >dst2src_<wbr />mean_<wbr />ps</code
-                      >
-                    </td>
-                    <td>
-                      Tamanho médio dos pacotes. <i>Pode marcar: Fuzzing.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />stddev_<wbr />ps</code
-                      ><br /><code>src2dst_stddev_ps</code><br /><code
-                        >dst2src_<wbr />stddev_<wbr />ps</code
-                      >
-                    </td>
-                    <td>
-                      O quanto o tamanho dos pacotes varia.
-                      <i>Pode marcar: Fuzzing.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />max_<wbr />ps</code><br /><code
-                        >src2dst_max_ps</code
-                      ><br /><code>dst2src_<wbr />max_<wbr />ps</code>
-                    </td>
-                    <td>
-                      Tamanho do maior pacote. <i>Pode marcar: Fuzzing.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />min_<wbr />piat_<wbr />ms</code
-                      ><br /><code>src2dst_min_piat_ms</code><br /><code
-                        >dst2src_<wbr />min_<wbr />piat_<wbr />ms</code
-                      >
-                    </td>
-                    <td>
-                      Menor intervalo entre dois pacotes seguidos.
-                      <i>Pode marcar: DoS.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code
-                        >bidirectional_<wbr />mean_<wbr />piat_<wbr />ms</code
-                      ><br /><code>src2dst_mean_piat_ms</code><br /><code
-                        >dst2src_<wbr />mean_<wbr />piat_<wbr />ms</code
-                      >
-                    </td>
-                    <td>
-                      Intervalo médio entre pacotes.
-                      <i>Pode marcar: DoS, DiscoveryFlood.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code
-                        >bidirectional_<wbr />stddev_<wbr />piat_<wbr />ms</code
-                      ><br /><code>src2dst_stddev_piat_ms</code><br /><code
-                        >dst2src_<wbr />stddev_<wbr />piat_<wbr />ms</code
-                      >
-                    </td>
-                    <td>
-                      O quanto o intervalo entre pacotes varia. Baixo quer dizer
-                      ritmo regular.
-                      <i
-                        >Pode marcar: Ataques feitos por ferramenta
-                        automática.</i
-                      >
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />max_<wbr />piat_<wbr />ms</code
-                      ><br /><code>src2dst_max_piat_ms</code><br /><code
-                        >dst2src_<wbr />max_<wbr />piat_<wbr />ms</code
-                      >
-                    </td>
-                    <td>
-                      Maior pausa entre dois pacotes.
-                      <i>Pode marcar: MitM (atraso no meio do caminho).</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />syn_<wbr />packets</code
-                      ><br /><code>src2dst_syn_packets</code><br /><code
-                        >dst2src_<wbr />syn_<wbr />packets</code
-                      >
-                    </td>
-                    <td>
-                      Pacotes com a flag SYN, que pede para abrir uma conexão
-                      TCP.
-                      <i>Pode marcar: Scan.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />ack_<wbr />packets</code
-                      ><br /><code>src2dst_ack_packets</code><br /><code
-                        >dst2src_<wbr />ack_<wbr />packets</code
-                      >
-                    </td>
-                    <td>
-                      Pacotes com a flag ACK, que confirma o que chegou.
-                      <i>Pode marcar: Volume de tráfego TCP.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />psh_<wbr />packets</code
-                      ><br /><code>src2dst_psh_packets</code><br /><code
-                        >dst2src_<wbr />psh_<wbr />packets</code
-                      >
-                    </td>
-                    <td>
-                      Pacotes com a flag PSH, que pede entrega imediata do dado.
-                      <i>Pode marcar: Volume de tráfego TCP.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />rst_<wbr />packets</code
-                      ><br /><code>src2dst_rst_packets</code><br /><code
-                        >dst2src_<wbr />rst_<wbr />packets</code
-                      >
-                    </td>
-                    <td>
-                      Pacotes com a flag RST, que corta ou recusa uma conexão.
-                      <i>Pode marcar: Scan (porta fechada responde RST).</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />fin_<wbr />packets</code
-                      ><br /><code>src2dst_fin_packets</code><br /><code
-                        >dst2src_<wbr />fin_<wbr />packets</code
-                      >
-                    </td>
-                    <td>
-                      Pacotes com a flag FIN, que fecha a conexão.
-                      <i>Pode marcar: Pouca ligação.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />urg_<wbr />packets</code
-                      ><br /><code>src2dst_urg_packets</code><br /><code
-                        >dst2src_<wbr />urg_<wbr />packets</code
-                      >
-                    </td>
-                    <td>
-                      Pacotes com a flag URG, de dado urgente. Quase nunca
-                      usada.
-                      <i>Pode marcar: Pouca ligação.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />cwr_<wbr />packets</code
-                      ><br /><code>src2dst_cwr_packets</code><br /><code
-                        >dst2src_<wbr />cwr_<wbr />packets</code
-                      >
-                    </td>
-                    <td>
-                      Pacotes com a flag CWR, que avisa que o envio foi reduzido
-                      por congestionamento. <i>Pode marcar: Pouca ligação.</i>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="feat">
-                      <code>bidirectional_<wbr />ece_<wbr />packets</code
-                      ><br /><code>src2dst_ece_packets</code><br /><code
-                        >dst2src_<wbr />ece_<wbr />packets</code
-                      >
-                    </td>
-                    <td>
-                      Pacotes com a flag ECE, que avisa que a rede está
-                      congestionada. <i>Pode marcar: Pouca ligação.</i>
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </details>
-            <details>
-              <summary>Por que a v2 era a principal no Docker</summary>
-
-              <div class="why">
-                No ataque MitM (Man in the Middle, o atacante no meio da
-                conversa), o
-                <code>arpspoof</code> engana a rede para que a telemetria da
-                vítima (nó 1) passe pelo atacante. Ele não cria fluxo próprio.
-                Os fluxos desviados chegam à captura com o IP da vítima e o MAC
-                do atacante (MAC é o endereço físico da placa de rede).
-                <ul>
-                  <li>
-                    <b>Regra da v1.</b> Só marcava como ataque o fluxo com o IP
-                    do atacante. Os fluxos desviados ficaram como Benign, e a
-                    variante <code>limpo</code> não tinha nenhum fluxo MitM.
-                  </li>
-                  <li>
-                    <b>Regra da v2.</b> Um fluxo sem o IP do atacante vira MitM
-                    quando um dos lados tem o MAC do atacante junto de um IP que
-                    pertence a outro aparelho.
-                  </li>
-                  <li>
-                    <b>O que mudou.</b> Só o rótulo. Passaram de Benign para
-                    MitM 58, 60 e 60 fluxos no XRCE (D1, D2, D3) e 60, 55 e 56
-                    no Zenoh. O total de fluxos, as outras classes e as colunas
-                    ficaram iguais.
-                  </li>
-                  <li>
-                    <b>Limite.</b> O nfstream (programa que monta os fluxos)
-                    guarda o MAC do primeiro pacote. Um fluxo aberto antes do
-                    desvio continua Benign, então o MitM marca cerca de um fluxo
-                    por janela de ataque.
-                  </li>
-                </ul>
-                A orientação é que quem usa o Benign como referência troque a v1
-                pela v2. Como o alvo é Benign contra ataque, esse é o caso desta
-                análise. A v1 fica para comparação. Fonte:
-                <code>datasets/v2/CHANGELOG.md</code>.
-              </div>
-            </details>
-          </div>
-        </details>
-        <details>
-          <summary>Teste rápido</summary>
-          <div class="body">
-            <details>
-              <summary>
-                Se as barras de D1 e D2-wifi ficam iguais, o que isso diz?
-              </summary>
-              <div>
-                O modelo treinado no físico usa as mesmas features, com o mesmo
-                peso, para decidir no emulado. Nesse ponto, a emulação imita bem
-                o físico.
-              </div>
-            </details>
-            <details>
-              <summary>Por que treinar só em D1 e não em cada cenário?</summary>
-              <div>
-                Com quatro modelos, uma diferença no gráfico poderia vir do
-                modelo ou dos dados. Com um modelo só, ela vem dos dados.
-              </div>
-            </details>
-            <details>
-              <summary>
-                No Zenoh, D1 contra D2-wifi soma 0,65. Isso já é problema?
-              </summary>
-              <div>
-                Compare com o piso. D1 contra D1-r2, dois físicos, soma 0,09.
-                Então o Zenoh emulado se afasta mais que o físico varia sozinho,
-                e vale olhar quais features puxam essa soma.
-              </div>
-            </details>
-          </div>
-        </details>
-      </section>
-
-      <section class="q" id="comparacao">
-        <div class="head">
-          <span class="tag">Análise de 14/12/2026, D2-wifi v5</span>
-          <h2>Na v5, cada cenário escolhe as mesmas features do D1?</h2>
-        </div>
-        <div class="body">
-          <figure class="fig">
-            <div data-proto="zenoh">
-              <p class="ans meio">
-                Em parte. No Zenoh, o top 10 do D2-wifi v5 repete 5 de 10
-                features do D1, e o piso D1-r2 repete 8.
-              </p>
-              <p class="titulo">Features do top 10 em comum com o D1, Zenoh</p>
-              <div class="bars">
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >D1-r2<small>réplica física, piso</small></span
-                  >
-                  <div class="track">
-                    <div class="fill rep" style="width: 80%"></div>
-                  </div>
-                  <span class="bar-val">8 de 10</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >D2-wifi v5<small>emulado, 3 nós</small></span
-                  >
-                  <div class="track">
-                    <div class="fill" style="width: 50%"></div>
-                    <span class="marca" style="left: 80%"></span>
-                  </div>
-                  <span class="bar-val">5 de 10</span>
-                </div>
-              </div>
-            </div>
-            <div data-proto="xrce" hidden>
-              <p class="ans meio">
-                Quase. No XRCE-DDS, o top 10 do D2-wifi v5 repete 6 de 10
-                features do D1, e o piso D1-r2 repete 7.
-              </p>
-              <p class="titulo">
-                Features do top 10 em comum com o D1, XRCE-DDS
-              </p>
-              <div class="bars">
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >D1-r2<small>réplica física, piso</small></span
-                  >
-                  <div class="track">
-                    <div class="fill rep" style="width: 70%"></div>
-                  </div>
-                  <span class="bar-val">7 de 10</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-name"
-                    >D2-wifi v5<small>emulado, 3 nós</small></span
-                  >
-                  <div class="track">
-                    <div class="fill" style="width: 60%"></div>
-                    <span class="marca" style="left: 70%"></span>
-                  </div>
-                  <span class="bar-val">6 de 10</span>
-                </div>
-              </div>
-            </div>
-            <figcaption class="ler">
-              <b>Como ler</b>
-              <ul class="key">
-                <li><i class="sw rep"></i>D1-r2, réplica física</li>
-                <li><i class="sw emu3"></i>D2-wifi v5, emulado, 3 nós</li>
-              </ul>
-              <p>
-                A barra conta de 0 a 10 features em comum com o D1. Cada cenário
-                treinou o próprio modelo. A linha tracejada marca o piso, e o
-                emulado vai bem quando chega nela.
-              </p>
-            </figcaption>
-          </figure>
-        </div>
-        <details>
-          <summary>Ver como foi medido</summary>
-          <div class="body">
-            <p>
-              <b>Análise de 14/12/2026, na v5.</b> Cada cenário treina o próprio
-              XGBoost multiclasse, com sete classes, e o SHAP sai por classe. A
-              tabela conta quantas features do top 10 de D1 aparecem no top 10
-              do outro cenário, com as sete classes somadas. O D1-r2 é o piso
-              físico. Fonte: coluna <code>top10_em_comum_com_D1</code> do
-              <code>comparacao.csv</code> de cada protocolo, em
-              <code>xai/results/wifi/</code>, nas linhas com
-              <code>classe = geral</code> e <code>modelo = completo</code>.
-            </p>
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Top 10 em comum com D1</th>
-                  <th>D1-r2 (piso)</th>
-                  <th>D2-wifi v5</th>
-                </tr>
-                <tr>
-                  <td>XRCE-DDS</td>
-                  <td>7 de 10</td>
-                  <td>6 de 10</td>
-                </tr>
-                <tr>
-                  <td>Zenoh</td>
-                  <td>8 de 10</td>
-                  <td>5 de 10</td>
-                </tr>
-              </table>
-            </div>
-            <div class="check">
-              <b>Limite.</b> Cada número vem de uma execução, com uma semente.
-              Sem intervalo de confiança, diferenças de poucos centésimos podem
-              ser ruído. O núcleo foi escolhido com o SHAP de D1, então a fatia
-              de |SHAP| do núcleo é alta em parte por construção.
-            </div>
-          </div>
-        </details>
-        <details>
-          <summary>Ver por classe</summary>
-          <div class="body">
-            <p>
-              No Zenoh, o D2-wifi fica abaixo do piso em DoS e em Fuzzing e no
-              piso ou acima nas outras cinco classes. Nenhuma das features que
-              saem do top 10 é constante no D2-wifi. Tirar as três features
-              dominantes do D1 muda o macro-F1 em 0,003 no máximo, e o geral do
-              Zenoh continua em 5 de 10. A leitura completa, com as causas
-              testadas e o que ainda falta explicar, está em
-              <code>xai/analysis/xai-wifi.md</code>.
-            </p>
-          </div>
-        </details>
-      </section>
-
       <section class="q" id="conclusao">
         <div class="head">
-          <span class="tag">Conclusão conjunta</span>
-          <h2>O que já dá para concluir e o que falta?</h2>
+          <span class="tag">Próximos passos</span>
+          <h2>O que falta fazer?</h2>
         </div>
         <div class="body">
           <p class="ans">
-            Na transferência do Zenoh, o emulado cai 0,01, quase o mesmo que o
-            piso. No SHAP, o Zenoh emulado se afasta mais que o XRCE. Três áreas
-            aguardam resultado.
+            Fechar as áreas que ainda não têm resultado no Wi-Fi e atualizar o
+            artigo.
           </p>
-          <figure class="fig">
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Área</th>
-                  <th>D1 × D2-wifi v4</th>
-                  <th>D3-wifi</th>
-                </tr>
-                <tr>
-                  <td>Transferência (Douglas)</td>
-                  <td class="bom">Zenoh cai 0,01</td>
-                  <td class="meio">
-                    Zenoh cai 0,01, XRCE cai em classes raras
-                  </td>
-                </tr>
-                <tr>
-                  <td>SHAP por classe (Douglas)</td>
-                  <td class="meio">
-                    Zenoh 0,48 contra 0,51, XRCE 0,45 contra 0,55
-                  </td>
-                  <td>Média 0,49, rodada à parte</td>
-                </tr>
-                <tr>
-                  <td>XAI (Amanda)</td>
-                  <td class="meio">XRCE no piso, Zenoh mais longe</td>
-                  <td class="meio">Quase igual ao D2-wifi</td>
-                </tr>
-                <tr>
-                  <td>Desempenho, Features e Distância</td>
-                  <td class="neutro">Aguardando</td>
-                  <td class="neutro">Aguardando</td>
-                </tr>
-              </table>
-            </div>
-            <figcaption class="ler">
-              <b>Como ler</b>
-              <ul class="key">
-                <li><i class="sw bom"></i>no nível do piso</li>
-                <li>
-                  <i class="sw" style="background: var(--sun)"></i>resultado
-                  misto
-                </li>
-                <li><i class="sw neutro"></i>aguardando resultado</li>
-              </ul>
-              <p>
-                Cada linha é uma área e cada coluna é um emulado comparado com o
-                D1. Nos pares de números, o segundo é o piso. A célula branca
-                vem de uma rodada à parte.
-              </p>
-            </figcaption>
-          </figure>
         </div>
-        <details>
-          <summary>Ver a explicação completa</summary>
-          <div class="body">
-            <p>
-              A resposta à pergunta do projeto junta as quatro áreas. Cada linha
-              resume o que já se achou para o D2 e para o D3. As linhas com
-              resultado usam os datasets Wi-Fi.
-            </p>
-            <div class="tabwrap">
-              <table>
-                <tr>
-                  <th>Área</th>
-                  <th>D1 × D2</th>
-                  <th>D3</th>
-                </tr>
-                <tr>
-                  <td>Transferência (Douglas)</td>
-                  <td>
-                    D2-wifi v4. No Zenoh cai 0,01, quase o mesmo que o piso. No
-                    XRCE, treinar no D2-wifi v4 e testar no D1 empata com
-                    treinar no D1.
-                  </td>
-                  <td>
-                    D3-wifi. No Zenoh cai 0,01. No XRCE, D3-wifi→D1 fica perto
-                    do teto, e D1→D3-wifi cai por classes raras.
-                  </td>
-                </tr>
-                <tr>
-                  <td>SHAP por classe (Douglas)</td>
-                  <td>
-                    D2-wifi v4. Top 10 em comum perto do piso no Zenoh (0,48
-                    contra 0,51) e entre o Docker e o piso no XRCE (0,45 contra
-                    0,55).
-                  </td>
-                  <td>
-                    D3-wifi. Média 0,49 nos dois protocolos, numa rodada à
-                    parte.
-                  </td>
-                </tr>
-                <tr>
-                  <td>Desempenho</td>
-                  <td>Aguardando resultado</td>
-                  <td>Aguardando resultado</td>
-                </tr>
-                <tr>
-                  <td>Features</td>
-                  <td>Aguardando resultado</td>
-                  <td>Aguardando resultado</td>
-                </tr>
-                <tr>
-                  <td>Distância</td>
-                  <td>Aguardando resultado</td>
-                  <td>Aguardando resultado</td>
-                </tr>
-                <tr>
-                  <td>XAI (Amanda)</td>
-                  <td>
-                    D2-wifi v4. Mesmas features, na mesma ordem. No XRCE fica no
-                    nível do piso (0,09 contra 0,04). No Zenoh se afasta mais
-                    (0,65 contra 0,09), por features fora do núcleo.
-                  </td>
-                  <td>
-                    D3-wifi. Quase igual ao D2-wifi (0,09 no XRCE e 0,14 no
-                    Zenoh). Passar de 3 para 10 nós mudou pouco.
-                  </td>
-                </tr>
-              </table>
-            </div>
-          </div>
-        </details>
         <details id="proximos">
           <summary>Ver os próximos passos</summary>
           <div class="body">
@@ -4359,8 +2804,8 @@
                 nós.
               </li>
               <li>
-                <b>Áreas pendentes.</b> Desempenho, Features e Distância entram
-                nesta página quando os resultados chegarem.
+                <b>Áreas pendentes.</b> Desempenho e Distância ainda não têm
+                resultado no Wi-Fi.
               </li>
             </ol>
           </div>
@@ -4398,79 +2843,14 @@
               assinatura.
             </li>
             <li>
-              <b>Transferência e SHAP por classe já têm números.</b> Estão no
-              <a href="#parte-5">bloco dos resultados do Douglas</a>.
-            </li>
-            <li>
-              <b>O estudo SHAP da área XAI passou para o Wi-Fi.</b> O modelo
-              treinado em D1 foi explicado nos testes de D1, D1-r2, D2-wifi v4 e
-              D3-wifi. As explicações quase não mudam, e o núcleo de features
-              foi refeito por protocolo com esses dados.
-            </li>
-            <li>
               <b
                 >Em 14/12/2026 o SHAP foi refeito na v5, com um modelo por
                 cenário.</b
               >
-              No Zenoh, o top 10 geral do D2-wifi repete 5 das 10 features do
-              D1, e a réplica física D1-r2 repete 8. No XRCE-DDS são 6 e 7. Os
-              números estão em
-              <a href="#comparacao">O que a comparação mostrou</a>.
+              Os números estão em
+              <a href="xai-v5-resultados.html">xai-v5-resultados.html</a>.
             </li>
           </ol>
-        </div>
-      </details>
-
-      <details class="solto">
-        <summary>Onde fica cada arquivo da área XAI</summary>
-        <div class="body">
-          <div class="tabwrap">
-            <table>
-              <tr>
-                <th>Pasta ou arquivo</th>
-                <th>O que guarda</th>
-              </tr>
-              <tr>
-                <td><code>datasets/</code> (raiz)</td>
-                <td>
-                  Zips limpos de D1, D1-r2, D2-wifi v5 e D3-wifi, baixados do
-                  Drive. Ficam fora do git
-                </td>
-              </tr>
-              <tr>
-                <td><code>xai/scripts/xai_wifi.py</code></td>
-                <td>
-                  A análise atual. Treina um modelo por cenário (D1, D1-r2 e
-                  D2-wifi v5), explica cada um por classe e grava as tabelas
-                </td>
-              </tr>
-              <tr>
-                <td><code>xai/samples/wifi/</code></td>
-                <td>Amostras pareadas de cada cenário e protocolo</td>
-              </tr>
-              <tr>
-                <td><code>xai/results/wifi/</code></td>
-                <td>
-                  Por protocolo, o |SHAP| por classe, o top 10, a comparação com
-                  D1, as causas testadas e o desempenho
-                </td>
-              </tr>
-              <tr>
-                <td><code>xai/analysis/xai-wifi.md</code></td>
-                <td>O texto da análise, com tabelas e limites</td>
-              </tr>
-              <tr>
-                <td>
-                  <code>xai/results/v1/</code>, <code>v2/</code> e
-                  <code>Makefile</code>
-                </td>
-                <td>
-                  A análise antiga com o Docker. O
-                  <code>make todas</code> ainda refaz ela
-                </td>
-              </tr>
-            </table>
-          </div>
         </div>
       </details>
 
@@ -5194,25 +3574,10 @@
           <p>
             Cenário, protocolos, ataques e emulação tirados de
             <code>datasets/v2/LEIA-ME.md</code> e da Visão Geral. Papel de cada
-            aluno tirado do Plano Semanal (slides 06 a 09). Fontes do gráfico e
-            da comparação: <code>xai/results/wifi/xrce/shap.csv</code>,
-            <code>xai/results/wifi/zenoh/shap.csv</code> e
-            <code>comparacao.csv</code> de cada pasta, gerados por
-            <code>xai/scripts/xai_wifi.py</code> em 07/12/2026 (commit
-            <code>1166a4c</code>), com valores arredondados para duas casas. A
-            tabela de 14/12/2026 vem do <code>comparacao.csv</code> atual de
-            cada pasta. Os números do Docker antigo vêm de
-            <code>xai/results/v2/</code> (23/11/2026). Os pesos do modelo de
-            brinquedo são inventados. Novidades de 06/12/2026, resultados do
-            Douglas e calibrações do D2-wifi v4 tiradas de
-            <code>dataset-docs/wifi-2026-12-06/</code> (<code>PORTAO.md</code>,
-            <code>LEIA-ME.txt</code>, <code>D2-wifi-v4/RESUMO.md</code>,
-            <code>D3-wifi/RESUMO.md</code>,
-            <code>NetSecBed-wifi/RESUMO.md</code> e o <code>LEIA-ME.md</code> e
-            o <code>dos-unido/shap_jaccard.csv</code> de
-            <code>D2-wifi-v4/dados-brutos.zip</code>). Médias do Jaccard
-            recalculadas desses CSVs. Consenso das features tirado de
-            <code>features-consenso.html</code>.
+            aluno tirado do Plano Semanal (slides 06 a 09). Calibrações do
+            D2-wifi v4 tiradas de <code>dataset-docs/wifi-2026-12-06/</code>. Os
+            pesos do modelo de brinquedo são inventados. As fontes de cada
+            resultado estão na página do resultado.
           </p>
         </div>
       </details>
@@ -5280,115 +3645,6 @@
           .addEventListener("input", renderToy);
       }
       renderToy();
-
-      // Média de |SHAP| por protocolo, feature e cenário (results/wifi/<proto>/shap.csv de 07/12/2026, commit 1166a4c).
-      const realShap = {
-        xrce: [
-          {
-            nome: "src2dst_mean_piat_ms",
-            nucleo: true,
-            v: [3.27, 3.26, 3.28, 3.27],
-          },
-          {
-            nome: "dst2src_duration_ms",
-            nucleo: true,
-            v: [1.28, 1.28, 1.28, 1.28],
-          },
-          {
-            nome: "bidirectional_duration_ms",
-            nucleo: true,
-            v: [1.12, 1.12, 1.12, 1.11],
-          },
-          {
-            nome: "bidirectional_min_ps",
-            nucleo: true,
-            v: [0.98, 0.97, 1.0, 0.97],
-          },
-          {
-            nome: "dst2src_min_piat_ms",
-            nucleo: true,
-            v: [0.46, 0.46, 0.46, 0.46],
-          },
-          {
-            nome: "bidirectional_packets",
-            nucleo: true,
-            v: [0.25, 0.24, 0.25, 0.24],
-          },
-        ],
-        zenoh: [
-          {
-            nome: "bidirectional_min_ps",
-            nucleo: true,
-            v: [1.79, 1.79, 1.79, 1.8],
-          },
-          {
-            nome: "dst2src_mean_piat_ms",
-            nucleo: true,
-            v: [0.85, 0.86, 0.85, 0.85],
-          },
-          {
-            nome: "src2dst_ack_packets",
-            nucleo: false,
-            v: [0.79, 0.82, 0.83, 0.84],
-          },
-          {
-            nome: "bidirectional_psh_packets",
-            nucleo: true,
-            v: [0.74, 0.74, 0.77, 0.78],
-          },
-          {
-            nome: "dst2src_max_piat_ms",
-            nucleo: false,
-            v: [0.59, 0.58, 0.58, 0.58],
-          },
-          {
-            nome: "bidirectional_ack_packets",
-            nucleo: true,
-            v: [0.58, 0.57, 0.6, 0.6],
-          },
-        ],
-      };
-      const realNotes = {
-        xrce: "As quatro barras de cada feature quase coincidem. As seis do topo são todas do núcleo, e o núcleo de 8 features leva 87% do |SHAP| nos quatro cenários.",
-        zenoh:
-          "As barras também quase coincidem. As features de flag TCP sobem um pouco nos emulados (PSH de 0,74 para 0,78). O núcleo de 12 features leva cerca de 60% do |SHAP|.",
-      };
-      const scenarioClasses = ["fis", "rep", "emu3", "emu10"];
-      const scenarioNames = ["D1", "D1-r2", "D2-wifi v4", "D3-wifi"];
-      const protoNames = { xrce: "XRCE-DDS", zenoh: "Zenoh" };
-
-      function renderReal(proto) {
-        let rows = "";
-        for (const feature of realShap[proto]) {
-          const tracks = feature.v
-            .map(
-              (value, index) =>
-                `<div class="mini"><span>${scenarioNames[index]}</span><div class="track"><div class="fill ${scenarioClasses[index]}" style="width:${(value / 3.3) * 80}%"></div></div><span class="bar-val">${br(value)}</span></div>`,
-            )
-            .join("");
-          const nucleo = feature.nucleo ? "<small>núcleo</small>" : "";
-          rows += `<div class="bar-row group"><span class="bar-name"><code>${feature.nome}</code>${nucleo}</span><div>${tracks}</div></div>`;
-        }
-        document.getElementById("real-bars").innerHTML = rows;
-        document.getElementById("real-note").textContent = realNotes[proto];
-        document.getElementById("real-proto").textContent = protoNames[proto];
-      }
-
-      // Protocolo: mostra só os painéis [data-proto] do protocolo escolhido e redesenha o gráfico real.
-      function setProto(p) {
-        document.body.dataset.protoAtivo = p;
-        document.querySelectorAll("[data-proto]").forEach((el) => {
-          el.hidden = el.dataset.proto !== p;
-        });
-        document.querySelectorAll("[data-set-proto]").forEach((b) => {
-          b.setAttribute("aria-pressed", String(b.dataset.setProto === p));
-        });
-        renderReal(p);
-      }
-      document.querySelectorAll("[data-set-proto]").forEach((b) => {
-        b.addEventListener("click", () => setProto(b.dataset.setProto));
-      });
-      setProto(document.body.dataset.protoAtivo);
 
       // Abrir ou fechar todos os detalhes.
       const botaoTudo = document.getElementById("abrir-tudo");

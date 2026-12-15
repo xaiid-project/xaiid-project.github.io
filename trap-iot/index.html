@@ -3,15 +3,12 @@
   TRAP-IoT page of the XAIID organization site, served at /trap-iot/.
   Same design as the org home (tokens, header, footer and theme switch), light theme by default.
   Sections: hero with the D1, D2 and D3 trio, the idea and the two attack campaigns, the five
-  datasets, an interactive SHAP chart (protocol and scenario switches), the research tracks and
-  links to the group pages, which are written in Portuguese. The "ids" section shows the
+  datasets, links to the result pages (each result lives on one page), the research tracks and
+  links to the repository. The group pages are written in Portuguese. The "ids" section shows the
   top 10 SHAP overlap of XGBoost and Random Forest and the redundancy test, with numbers
   from ids-shap/resultados/ (14/12/2026).
   English is written in the HTML. A Portuguese dictionary in the script swaps the text,
-  chosen by the EN/PT switch and stored in localStorage.
-  Chart values come from the 07/12/2026 version of xai/results/wifi/{xrce,zenoh}/shap.csv
-  (commit 1166a4c, mean |SHAP|, TreeSHAP on
-  the XGBoost trained on D1). Logos load from ../assets/logos/.
+  chosen by the EN/PT switch and stored in localStorage. Logos load from ../assets/logos/.
 -->
 <html lang="en">
   <head>
@@ -3800,7 +3797,7 @@
           </ul>
           <a
             class="ds-more"
-            href="https://github.com/xaiid-project/trap-iot/tree/main/dataset"
+            href="https://github.com/xaiid-project/trap-iot/tree/main/dataset-docs"
             ><span data-i18n="dsMore">Dataset reports on GitHub</span>
             <span aria-hidden="true">→</span></a
           >
@@ -3810,90 +3807,49 @@
       <section class="block" id="xai" aria-labelledby="xai-title">
         <div class="wrap">
           <p class="eyebrow" data-i18n="xaiK">Latest results</p>
-          <h2 id="xai-title" data-i18n="xaiTitle">
-            Does the detector rely on the same features everywhere?
-          </h2>
+          <h2 id="xai-title" data-i18n="xaiTitle">Where are the results?</h2>
           <p class="sub" data-i18n="xaiSub">
-            For each protocol, an XGBoost model trained on D1 stays frozen, and
-            SHAP measures how much each feature weighed in its decisions on
-            every test set. Pick a protocol and a scenario. The bars show the
-            mean |SHAP| of the 6 most important features in D1.
+            Each result lives on one page. The pages are in Portuguese.
           </p>
-          <div class="xai-panel">
-            <div class="seg-row">
-              <div
-                class="seg"
-                role="group"
-                aria-label="Protocol"
-                data-i18n-attr="aria-label:protoL"
-                id="protos"
+          <ul class="pgrid mesh">
+            <li>
+              <a class="pcard mesh-item" href="estudo-xai-shap.html"
+                ><strong data-i18n="r1">Start here</strong
+                ><span data-i18n="r1d"
+                  >The scenario, the research question and what a SHAP value
+                  is.</span
+                ><b aria-hidden="true">→</b></a
               >
-                <span class="seg-glide" aria-hidden="true"></span>
-                <button type="button" data-p="0" aria-pressed="true">
-                  XRCE-DDS
-                </button>
-                <button type="button" data-p="1" aria-pressed="false">
-                  Zenoh
-                </button>
-              </div>
-              <div
-                class="seg"
-                role="group"
-                aria-label="Test scenario"
-                data-i18n-attr="aria-label:scenL"
-                id="scens"
+            </li>
+            <li>
+              <a class="pcard mesh-item" href="xai-v5-resultados.html"
+                ><strong data-i18n="r2">SHAP per class on D2-wifi v5</strong
+                ><span data-i18n="r2d"
+                  >Does the emulation point to the same features as D1, class by
+                  class?</span
+                ><b aria-hidden="true">→</b></a
               >
-                <span class="seg-glide" aria-hidden="true"></span>
-                <button
-                  type="button"
-                  data-d="0"
-                  aria-pressed="true"
-                  style="--sc: var(--benign)"
-                >
-                  <span data-i18n="sD1">D1 · physical</span>
-                </button>
-                <button
-                  type="button"
-                  data-d="1"
-                  aria-pressed="false"
-                  style="
-                    --sc: color-mix(in srgb, var(--benign) 55%, var(--surface));
-                  "
-                >
-                  <span data-i18n="sD1r">D1-r2 · 2nd capture</span>
-                </button>
-                <button
-                  type="button"
-                  data-d="2"
-                  aria-pressed="false"
-                  style="--sc: #15a39a"
-                >
-                  <span data-i18n="sD2">D2 · emulated</span>
-                </button>
-                <button
-                  type="button"
-                  data-d="3"
-                  aria-pressed="false"
-                  style="--sc: var(--level)"
-                >
-                  <span data-i18n="sD3">D3 · larger</span>
-                </button>
-              </div>
-            </div>
-            <div id="chart" class="chart mesh" aria-live="polite"></div>
-            <p class="chart-note" data-i18n="chartNote">
-              The ranking barely moves across the four scenarios (Spearman with
-              D1 from 0.988 to 0.999). The detector leans on the same features
-              on real boards and in emulation.
-            </p>
-            <p class="chart-note" data-i18n="chartV5">
-              The analysis was redone on the v5 datasets on 14/12/2026.
-              <a href="xai-v5-resultados.html"
-                >See D1 and D2-wifi side by side, class by class (page in
-                Portuguese)</a
-              >.
-            </p>
-          </div>
+            </li>
+            <li>
+              <a class="pcard mesh-item" href="features-consenso.html"
+                ><strong data-i18n="r3">Which features to use</strong
+                ><span data-i18n="r3d"
+                  >The recommended columns, with the reason for each one.</span
+                ><b aria-hidden="true">→</b></a
+              >
+            </li>
+            <li>
+              <a
+                class="pcard mesh-item"
+                href="https://github.com/xaiid-project/trap-iot/tree/main/dataset-docs/results"
+                ><strong data-i18n="r4">Quality gate and transfer</strong
+                ><span data-i18n="r4d"
+                  >Did the Wi-Fi datasets pass, and does a model trained on one
+                  work on another?</span
+                ><b aria-hidden="true">→</b></a
+              >
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -4759,7 +4715,7 @@
             <li>
               <a
                 class="pcard mesh-item"
-                href="https://github.com/xaiid-project/trap-iot/tree/main/dataset"
+                href="https://github.com/xaiid-project/trap-iot/tree/main/dataset-docs"
                 ><strong data-i18n="c2">Datasets track</strong
                 ><span data-i18n="c2d"
                   >Physical versus emulated comparisons and result
@@ -4880,19 +4836,16 @@
           nsbK: "Campanha NetSecBed",
           nsbD: "Ataques feitos para as mensagens de cada protocolo.",
           xaiK: "Resultados mais recentes",
-          xaiTitle: "O detector se apoia nas mesmas features em todo cenário?",
-          xaiSub:
-            "Para cada protocolo, um XGBoost treinado em D1 fica congelado, e o SHAP mede quanto cada feature pesou nas decisões em cada teste. Escolha o protocolo e o cenário. As barras mostram a média de |SHAP| das 6 features mais importantes no D1.",
-          protoL: "Protocolo",
-          scenL: "Cenário de teste",
-          sD1: "D1 · físico",
-          sD1r: "D1-r2 · 2ª captura",
-          sD2: "D2 · emulado",
-          sD3: "D3 · maior",
-          chartNote:
-            "A ordem quase não muda entre os quatro cenários (Spearman com D1 de 0,988 a 0,999). O detector se apoia nas mesmas features nas placas reais e na emulação.",
-          chartV5:
-            'A análise foi refeita na v5 dos datasets em 14/12/2026. <a href="xai-v5-resultados.html">Veja D1 e D2-wifi lado a lado, classe a classe</a>.',
+          xaiTitle: "Onde estão os resultados?",
+          xaiSub: "Cada resultado fica numa página só.",
+          r1: "Comece por aqui",
+          r1d: "O cenário, a pergunta da pesquisa e o que é um valor SHAP.",
+          r2: "SHAP por classe no D2-wifi v5",
+          r2d: "A emulação aponta as mesmas features do D1, classe a classe?",
+          r3: "Quais features usar",
+          r3d: "As colunas recomendadas, com o motivo de cada uma.",
+          r4: "Portão de qualidade e transferência",
+          r4d: "Os datasets Wi-Fi passaram, e um modelo treinado em um funciona no outro?",
           idsTitle: "Os datasets levam o detector às mesmas features?",
           idsSub:
             "Cada dataset treina o próprio XGBoost e o próprio Random Forest. O SHAP ordena as 57 features por importância, e contamos quantas das 10 mais importantes dois datasets têm em comum.",
@@ -5046,8 +4999,6 @@
             el.textContent = el.getAttribute("data-v").replace(".", t("dec"));
           });
           syncLabel();
-          draw();
-          placeGlides();
         }
         document.querySelectorAll(".lang button").forEach(function (b) {
           b.addEventListener("click", function () {
@@ -5058,107 +5009,6 @@
             applyLang(next);
           });
         });
-
-        /* SHAP chart. Mean |SHAP| on D1, D1-r2, D2-wifi and D3-wifi. The boolean marks the per-protocol core of 07/12/2026. */
-        var DATA = [
-          [
-            ["src2dst_mean_piat_ms", true, [3.27, 3.26, 3.28, 3.27]],
-            ["dst2src_duration_ms", true, [1.28, 1.28, 1.28, 1.28]],
-            ["bidirectional_duration_ms", true, [1.12, 1.12, 1.12, 1.11]],
-            ["bidirectional_min_ps", true, [0.98, 0.97, 1.0, 0.97]],
-            ["dst2src_min_piat_ms", true, [0.46, 0.46, 0.46, 0.46]],
-            ["bidirectional_packets", true, [0.25, 0.24, 0.25, 0.24]],
-          ],
-          [
-            ["bidirectional_min_ps", true, [1.79, 1.79, 1.79, 1.8]],
-            ["dst2src_mean_piat_ms", true, [0.85, 0.86, 0.85, 0.85]],
-            ["src2dst_ack_packets", false, [0.79, 0.82, 0.83, 0.84]],
-            ["bidirectional_psh_packets", true, [0.74, 0.74, 0.77, 0.78]],
-            ["dst2src_max_piat_ms", false, [0.59, 0.58, 0.58, 0.58]],
-            ["bidirectional_ack_packets", true, [0.58, 0.57, 0.6, 0.6]],
-          ],
-        ];
-        var chart = document.getElementById("chart");
-        var proto = 0;
-        var scen = 0;
-        var rows = [];
-        function draw() {
-          var feats = DATA[proto];
-          var max = Math.max.apply(
-            null,
-            feats.reduce(function (a, f) {
-              return a.concat(f[2]);
-            }, []),
-          );
-          var color = document
-            .querySelector('#scens button[data-d="' + scen + '"]')
-            .style.getPropertyValue("--sc");
-          var key = proto + ":" + feats.length;
-          if (chart._key !== key) {
-            chart._key = key;
-            chart.innerHTML = feats
-              .map(function (f) {
-                return (
-                  '<div class="crow mesh-item' +
-                  (f[1] ? " core" : "") +
-                  '"><span class="cname">' +
-                  f[0] +
-                  '</span><span class="ctrack"><span class="cbar"></span></span><span class="cval"></span></div>'
-                );
-              })
-              .join("");
-            rows = Array.prototype.slice.call(chart.children);
-            requestAnimationFrame(function () {
-              requestAnimationFrame(fill);
-            });
-          } else fill();
-          function fill() {
-            feats.forEach(function (f, i) {
-              var bar = rows[i].querySelector(".cbar");
-              bar.style.setProperty("--w", (f[2][scen] / max) * 100 + "%");
-              bar.style.setProperty("--bar", color);
-              rows[i].querySelector(".cval").textContent = f[2][scen]
-                .toFixed(2)
-                .replace(".", t("dec"));
-            });
-          }
-          press("protos", "p", proto);
-          press("scens", "d", scen);
-        }
-        function press(id, attr, val) {
-          document.querySelectorAll("#" + id + " button").forEach(function (b) {
-            b.setAttribute(
-              "aria-pressed",
-              String(+b.getAttribute("data-" + attr) === val),
-            );
-          });
-          placeGlide(document.getElementById(id));
-        }
-        function placeGlide(seg) {
-          var g = seg.querySelector(".seg-glide");
-          var b = seg.querySelector('[aria-pressed="true"]');
-          if (!g || !b) return;
-          g.style.width = b.offsetWidth + "px";
-          g.style.height = b.offsetHeight + "px";
-          g.style.transform =
-            "translate(" + b.offsetLeft + "px," + b.offsetTop + "px)";
-        }
-        function placeGlides() {
-          document.querySelectorAll(".seg").forEach(placeGlide);
-        }
-        document.querySelectorAll("#protos button").forEach(function (b) {
-          b.addEventListener("click", function () {
-            proto = +b.getAttribute("data-p");
-            draw();
-          });
-        });
-        document.querySelectorAll("#scens button").forEach(function (b) {
-          b.addEventListener("click", function () {
-            scen = +b.getAttribute("data-d");
-            draw();
-          });
-        });
-        window.addEventListener("resize", placeGlides);
 
         /* Mesh focus. The item under the pointer lifts, the rest fade back,
            and a soft border light follows the pointer. */
@@ -5205,8 +5055,6 @@
           saved = /^pt\b/i.test(navigator.language || "") ? "pt" : "en";
         }
         applyLang(saved);
-        if (document.fonts && document.fonts.ready)
-          document.fonts.ready.then(placeGlides);
       })();
     </script>
   </body>

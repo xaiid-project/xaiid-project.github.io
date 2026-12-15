@@ -1,0 +1,2167 @@
+<!doctype html>
+<!-- Guia didático do plano ids-shap (14/12/2026): XGBoost e Random Forest treinados em D1, D2-wifi v5 e D3-wifi, top 10 de SHAP, sobreposição entre datasets e teste de redundância. Os números vêm de ids-shap/resultados/ e ids-shap/resultados/sem-top3/. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IDS e SHAP em D1, D2 e D3 | Guia do grupo</title>
+    <style>
+      :root {
+        --ink: #1f2433;
+        --muted: #5f6675;
+        --paper: #fffdf7;
+        --line: #1f2433;
+        --coral: #ff6b57;
+        --coral-bg: #ffe3dd;
+        --sun: #ffc531;
+        --sun-bg: #fff3c7;
+        --teal: #15a39a;
+        --teal-bg: #d4f3ef;
+        --grape: #7b4fd6;
+        --grape-bg: #e9dffb;
+        --sky: #2f80ed;
+        --sky-bg: #dbe9ff;
+        --leaf: #2e9e4f;
+        --leaf-bg: #dcf5e3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          17px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 18px 80px;
+      }
+      header {
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 22px 24px;
+        background: #fff;
+        box-shadow: 6px 6px 0 var(--teal);
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin: 0 0 8px;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+        margin: 44px 0 12px;
+        line-height: 1.2;
+        scroll-margin-top: 80px;
+      }
+      h3 {
+        font-size: 1.1rem;
+        margin: 22px 0 6px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      code {
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+      }
+      .card {
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        background: #fff;
+        margin: 14px 0;
+      }
+      .card.sun {
+        background: var(--sun-bg);
+      }
+      .card > h2:first-child {
+        margin-top: 0;
+      }
+      .why,
+      .ans,
+      .check {
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 12px 0;
+      }
+      .why {
+        background: var(--sun-bg);
+      }
+      .ans {
+        background: var(--leaf-bg);
+      }
+      .check {
+        background: var(--coral-bg);
+      }
+      .why > b:first-child,
+      .ans > b:first-child,
+      .check > b:first-child {
+        display: block;
+      }
+      .calc {
+        font-family: Georgia, serif;
+        font-size: 1.1rem;
+        background: var(--paper);
+        border: 2px dashed var(--line);
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin: 8px 0;
+        overflow-x: auto;
+      }
+      .steps {
+        counter-reset: passo;
+        padding: 0;
+        margin: 10px 0;
+        list-style: none;
+      }
+      .steps li {
+        counter-increment: passo;
+        position: relative;
+        padding: 6px 0 6px 44px;
+        margin: 4px 0;
+      }
+      .steps li::before {
+        content: counter(passo);
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 30px;
+        height: 30px;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: var(--sun);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 10px 0;
+        background: #fff;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        border: 2px solid var(--line);
+        padding: 6px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--sun-bg);
+      }
+      .rolar {
+        overflow-x: auto;
+      }
+      details {
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        margin: 10px 0;
+        background: #fff;
+      }
+      summary {
+        cursor: pointer;
+        padding: 10px 14px;
+        font-weight: 800;
+        background: var(--sun-bg);
+        border-radius: 6px;
+      }
+      details > div {
+        padding: 10px 14px;
+      }
+      .barra {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 14px;
+        padding: 10px 0;
+        margin-bottom: 18px;
+        background: var(--paper);
+        border-bottom: 3px solid var(--line);
+      }
+      .barra a {
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        padding: 2px 10px;
+        border-radius: 999px;
+      }
+      .barra a:hover,
+      .barra a[aria-current="true"] {
+        background: var(--sun-bg);
+      }
+      .toggle {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .barra .toggle {
+        margin: 0 0 0 auto;
+      }
+      .toggle button {
+        font: inherit;
+        font-weight: 800;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 4px 12px;
+        background: #fff;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--line);
+      }
+      .toggle button[aria-pressed="true"] {
+        background: var(--sun);
+      }
+      .controles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+      }
+      body.resumo .det {
+        display: none;
+      }
+      .trio {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+        gap: 14px;
+        margin: 14px 0;
+      }
+      .ds {
+        border: 3px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: #fff;
+      }
+      .ds b {
+        display: block;
+        font-size: 1.15rem;
+      }
+      .ds.d1 {
+        box-shadow: 6px 6px 0 var(--sky);
+      }
+      .ds.d2 {
+        box-shadow: 6px 6px 0 var(--teal);
+      }
+      .ds.d3 {
+        box-shadow: 6px 6px 0 var(--grape);
+      }
+      .ds svg {
+        display: block;
+        margin: 6px 0;
+      }
+      .linha-tempo {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 4px;
+        margin: 10px 0 4px;
+      }
+      .linha-tempo span {
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 800;
+        padding: 6px 0;
+        background: #fff;
+      }
+      .linha-tempo span.teste {
+        background: var(--coral-bg);
+      }
+      .legenda {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        font-size: 0.9rem;
+        margin: 6px 0;
+      }
+      .legenda i {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--line);
+        border-radius: 4px;
+        margin-right: 6px;
+        vertical-align: -3px;
+      }
+      .calor td.v {
+        text-align: center;
+        font-family: Georgia, serif;
+        font-weight: 700;
+        transition: background-color 0.2s;
+      }
+      .bom {
+        background: var(--leaf-bg);
+      }
+      .medio {
+        background: var(--sun-bg);
+      }
+      .ruim {
+        background: var(--coral-bg);
+      }
+      .calor tr.macro td {
+        border-top-width: 4px;
+      }
+      .listas {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .listas h4 {
+        margin: 0 0 6px;
+        padding: 4px 8px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+      }
+      .listas .d1 h4 {
+        background: var(--sky-bg);
+      }
+      .listas .d2 h4 {
+        background: var(--teal-bg);
+      }
+      .listas .d3 h4 {
+        background: var(--grape-bg);
+      }
+      .listas ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .listas button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        font:
+          0.82rem/1.3 ui-monospace,
+          Menlo,
+          monospace;
+        overflow-wrap: anywhere;
+        color: var(--ink);
+        background: #fff;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        padding: 4px 6px;
+        margin: 3px 0;
+        cursor: pointer;
+        transition: background-color 0.15s;
+      }
+      .listas button.so {
+        color: var(--muted);
+        border-style: dashed;
+      }
+      .listas button.foco {
+        background: var(--sun);
+        color: var(--ink);
+      }
+      .listas button:hover {
+        background: var(--sun-bg);
+      }
+      .listas button.foco:hover {
+        background: var(--sun);
+      }
+      .traducao {
+        min-height: 3.2em;
+      }
+      .medidor {
+        display: grid;
+        grid-template-columns: 9em 1fr 3.4em;
+        gap: 10px;
+        align-items: center;
+        margin: 6px 0;
+        font-size: 0.95rem;
+      }
+      .medidor .casas {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 3px;
+      }
+      .medidor .casas i {
+        height: 18px;
+        border: 2px solid var(--line);
+        border-radius: 4px;
+        background: #fff;
+      }
+      .medidor .casas i.sim {
+        background: var(--ink);
+      }
+      .medidor .casas i.acaso {
+        outline: 3px solid var(--coral);
+        outline-offset: 1px;
+      }
+      .medidor b {
+        font-family: Georgia, serif;
+        text-align: right;
+      }
+      .barras {
+        display: grid;
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .barra-f1 {
+        display: grid;
+        grid-template-columns: minmax(130px, 210px) 1fr 3.2em;
+        gap: 10px;
+        align-items: center;
+        font-size: 0.92rem;
+      }
+      .trilho {
+        height: 22px;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        background: var(--paper);
+        overflow: hidden;
+      }
+      .trilho span {
+        display: block;
+        height: 100%;
+      }
+      .trilho .antes {
+        background: var(--muted);
+      }
+      .trilho .depois {
+        background: var(--ink);
+      }
+      .barra-f1 b {
+        font-family: Georgia, serif;
+        text-align: right;
+      }
+      footer {
+        margin-top: 50px;
+        font-size: 0.85rem;
+        color: var(--muted);
+        border-top: 2px solid var(--line);
+        padding-top: 12px;
+      }
+      .pagina {
+        display: none;
+      }
+      .pagina.ativa {
+        display: block;
+      }
+      .paginador {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 36px;
+      }
+      .paginador a {
+        color: var(--ink);
+        font-weight: 800;
+        text-decoration: none;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 12px;
+        background: #fff;
+        box-shadow: 3px 3px 0 var(--line);
+      }
+      .paginador a:hover {
+        background: var(--sun-bg);
+      }
+      .paginador a:empty {
+        visibility: hidden;
+      }
+      @media (max-width: 640px) {
+        h1 {
+          font-size: 1.6rem;
+        }
+        .listas {
+          grid-template-columns: 1fr;
+        }
+        .medidor,
+        .barra-f1 {
+          grid-template-columns: 1fr 3.2em;
+        }
+        .medidor > span:first-child,
+        .barra-f1 > span:first-child {
+          grid-column: 1 / -1;
+        }
+        .barra .toggle {
+          margin-left: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="resumo">
+    <div class="wrap">
+      <nav class="barra" aria-label="Menu da página">
+        <a href="#inicio">Início</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#como">Como foi feito</a>
+        <a href="#acertos">Acertos</a>
+        <a href="#features">Features</a>
+        <a href="#redundancia">Redundância</a>
+        <a href="#revisao">Revisão</a>
+
+        <div class="toggle" role="group" aria-label="Nível de detalhe">
+          <button type="button" data-modo="resumo" aria-pressed="true">
+            Resumo
+          </button>
+          <button type="button" data-modo="completo" aria-pressed="false">
+            Completo
+          </button>
+        </div>
+      </nav>
+
+      <section class="pagina" id="inicio">
+        <header>
+          <h1>O detector olha as mesmas features no físico e na emulação?</h1>
+          <p class="lead">
+            Treinamos dois detectores de intrusão em cada um dos três datasets e
+            usamos o SHAP para ver em quais features cada um se apoia. Depois
+            contamos quantas das 10 features mais importantes coincidem entre os
+            datasets. O botão Completo, no menu, mostra os detalhes de cada
+            etapa.
+          </p>
+        </header>
+
+        <div class="card sun" id="minuto">
+          <h2>O estudo em um minuto</h2>
+          <ol class="steps">
+            <li>
+              <b>Três gravações da mesma campanha de ataques.</b> O D1 vem de
+              placas reais. O D2 e o D3 vêm de uma rede emulada dentro de um
+              computador.
+            </li>
+            <li>
+              <b>Um detector por dataset.</b> Cada dataset treina o próprio
+              XGBoost e o próprio Random Forest, dois modelos feitos de árvores
+              de decisão.
+            </li>
+            <li>
+              <b>O SHAP ordena as features.</b> Para cada detector, ele mede
+              quanto cada uma das 57 features pesou nas decisões, e guardamos as
+              10 mais importantes.
+            </li>
+            <li>
+              <b>Contamos as features em comum.</b> Se o D1 e o D2 levam o
+              detector às mesmas features, a emulação reproduz o físico nesse
+              ponto.
+            </li>
+            <li>
+              <b>Resultado.</b> As listas coincidem bem acima do acaso, de 4 a 8
+              features em 10. O Random Forest coincide mais que o XGBoost em
+              três dos quatro casos e empata no quarto.
+            </li>
+          </ol>
+        </div>
+
+        <details>
+          <summary>
+            Glossário rápido (abra quando um termo não ficar claro)
+          </summary>
+          <div class="rolar">
+            <table>
+              <tr>
+                <th>Termo</th>
+                <th>O que quer dizer</th>
+              </tr>
+              <tr>
+                <td><b>Fluxo</b></td>
+                <td>
+                  Uma conversa entre dois aparelhos, resumida numa linha da
+                  tabela, com contagens e tempos (pacotes, bytes, duração,
+                  intervalo entre pacotes).
+                </td>
+              </tr>
+              <tr>
+                <td><b>Feature</b></td>
+                <td>
+                  Uma coluna dessa linha, como o número de pacotes. O detector
+                  decide olhando as features.
+                </td>
+              </tr>
+              <tr>
+                <td><b>IDS</b></td>
+                <td>
+                  Sistema de detecção de intrusão. Aqui é um classificador que
+                  recebe um fluxo e diz se ele é benigno ou qual ataque é.
+                </td>
+              </tr>
+              <tr>
+                <td><b>XGBoost</b></td>
+                <td>
+                  Modelo que monta árvores de decisão uma depois da outra, cada
+                  nova árvore corrigindo os erros das anteriores.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Random Forest</b></td>
+                <td>
+                  Modelo que monta muitas árvores independentes e faz uma
+                  votação. Cada árvore olha um sorteio das features em cada
+                  divisão.
+                </td>
+              </tr>
+              <tr>
+                <td><b>SHAP</b></td>
+                <td>
+                  Método que diz quanto cada feature empurrou a decisão do
+                  modelo para um fluxo. TreeSHAP é a versão exata e rápida para
+                  árvores.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Top 10</b></td>
+                <td>
+                  As 10 features com a maior média de |SHAP| num detector.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Sobreposição</b></td>
+                <td>Quantas features dois tops 10 têm em comum, de 0 a 10.</td>
+              </tr>
+              <tr>
+                <td><b>F1</b></td>
+                <td>
+                  Nota de 0 a 1 por classe. Sobe quando o modelo encontra mais
+                  fluxos da classe e dá menos alarmes falsos.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Macro-F1</b></td>
+                <td>
+                  Média simples do F1 das 7 classes. Cada classe pesa igual,
+                  rara ou comum.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Fatia</b></td>
+                <td>Bloco de 3 horas da gravação. Cada protocolo tem 12.</td>
+              </tr>
+              <tr>
+                <td><b>XRCE-DDS e Zenoh</b></td>
+                <td>
+                  Dois protocolos de mensagens entre sensores e servidor. Cada
+                  um é um experimento separado.
+                </td>
+              </tr>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section class="pagina" id="resultados">
+        <h2>O que o professor pediu, e onde está</h2>
+        <p>
+          O plano pede quatro entregas (seção 7) e um teste extra (seção 8).
+          Cada linha traz a resposta curta e o link para a página com o detalhe.
+        </p>
+        <div class="rolar">
+          <table>
+            <tr>
+              <th>Pedido no plano</th>
+              <th>Resposta curta</th>
+              <th>Onde ver</th>
+            </tr>
+            <tr>
+              <td>Macro-F1 e F1 por classe das 12 execuções</td>
+              <td>XRCE-DDS de 0,69 a 0,71. Zenoh de 0,55 a 0,86.</td>
+              <td>Tabela abaixo e página <a href="#acertos">Acertos</a></td>
+            </tr>
+            <tr>
+              <td>Média de |SHAP| por execução e feature</td>
+              <td>Top 10 de cada um dos 12 detectores.</td>
+              <td>
+                Página <a href="#features">Features</a> e
+                <code>resultados/shap.csv</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Sobreposição por par, protocolo e modelo</td>
+              <td>De 4 a 8 de 10. O acaso daria cerca de 1,8.</td>
+              <td>Tabela abaixo e página <a href="#features">Features</a></td>
+            </tr>
+            <tr>
+              <td>Resposta às perguntas 1 e 2 para cada protocolo</td>
+              <td>Em parte, nas duas.</td>
+              <td>Tabela abaixo</td>
+            </tr>
+            <tr>
+              <td>Comparação entre modelos</td>
+              <td>O Random Forest coincide igual ou mais nos quatro casos.</td>
+              <td>Abaixo</td>
+            </tr>
+            <tr>
+              <td>Teste de redundância (sem as 3 do topo)</td>
+              <td>
+                Random Forest manteve a nota. XGBoost do D1 caiu (0,71 → 0,42 e
+                0,55 → 0,19).
+              </td>
+              <td>Página <a href="#redundancia">Redundância</a></td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>Macro-F1 das 12 execuções (teste nas fatias 4, 9 e 11)</h3>
+        <div class="rolar">
+          <table class="calor">
+            <tr>
+              <th>Protocolo</th>
+              <th>Modelo</th>
+              <th>D1</th>
+              <th>D2</th>
+              <th>D3</th>
+            </tr>
+            <tr>
+              <td>XRCE-DDS</td>
+              <td>XGBoost</td>
+              <td class="v">0,71</td>
+              <td class="v">0,69</td>
+              <td class="v">0,71</td>
+            </tr>
+            <tr>
+              <td>XRCE-DDS</td>
+              <td>Random Forest</td>
+              <td class="v">0,71</td>
+              <td class="v">0,71</td>
+              <td class="v">0,71</td>
+            </tr>
+            <tr>
+              <td>Zenoh</td>
+              <td>XGBoost</td>
+              <td class="v">0,55</td>
+              <td class="v">0,86</td>
+              <td class="v">0,79</td>
+            </tr>
+            <tr>
+              <td>Zenoh</td>
+              <td>Random Forest</td>
+              <td class="v">0,86</td>
+              <td class="v">0,86</td>
+              <td class="v">0,86</td>
+            </tr>
+          </table>
+        </div>
+        <p>
+          MitM e, no XRCE-DDS, Scan ficam perto de 0 em todos os detectores, e
+          por isso nenhuma nota chega a 0,90.
+        </p>
+
+        <h3>Sobreposição do top 10 de SHAP</h3>
+        <div class="rolar">
+          <table>
+            <tr>
+              <th>Par</th>
+              <th>Protocolo</th>
+              <th>XGBoost</th>
+              <th>Random Forest</th>
+            </tr>
+            <tr>
+              <td>D1 vs D2</td>
+              <td>XRCE-DDS</td>
+              <td>5 de 10</td>
+              <td>8 de 10</td>
+            </tr>
+            <tr>
+              <td>D1 vs D2</td>
+              <td>Zenoh</td>
+              <td>4 de 10</td>
+              <td>6 de 10</td>
+            </tr>
+            <tr>
+              <td>D2 vs D3</td>
+              <td>XRCE-DDS</td>
+              <td>7 de 10</td>
+              <td>7 de 10</td>
+            </tr>
+            <tr>
+              <td>D2 vs D3</td>
+              <td>Zenoh</td>
+              <td>4 de 10</td>
+              <td>7 de 10</td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>Respostas às perguntas, por protocolo</h3>
+        <div class="rolar">
+          <table>
+            <tr>
+              <th>Pergunta</th>
+              <th>XRCE-DDS</th>
+              <th>Zenoh</th>
+            </tr>
+            <tr>
+              <td><b>1. O D2 reproduz o D1?</b> Em parte.</td>
+              <td>
+                Random Forest 8 de 10, XGBoost 5 de 10. As duas acima do acaso.
+              </td>
+              <td>
+                Random Forest 6 de 10, XGBoost 4 de 10. O XGBoost do D1 tem
+                macro-F1 de 0,55, então o top 10 dele vem de um modelo que erra
+                quatro classes além do MitM.
+              </td>
+            </tr>
+            <tr>
+              <td><b>2. O D3 mantém o D2?</b> Em parte.</td>
+              <td>7 de 10 com os dois modelos.</td>
+              <td>Random Forest 7 de 10, XGBoost 4 de 10.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="ans">
+          <b>Comparação entre modelos</b>
+          O Random Forest dá sobreposição igual ou maior que o XGBoost nos
+          quatro casos, então a distância medida entre os datasets depende do
+          modelo escolhido. A página <a href="#features">Features</a> traz uma
+          explicação possível, ainda sem teste próprio.
+        </div>
+      </section>
+      <section class="pagina" id="como">
+        <h2>As perguntas e os dados</h2>
+        <p>O plano faz duas perguntas, uma para cada par de datasets.</p>
+        <ol class="steps">
+          <li>
+            <b>A emulação com 3 nós (D2) reproduz as placas reais (D1)?</b>
+          </li>
+          <li>
+            <b
+              >A emulação com 10 nós (D3) mantém o que a de 3 nós (D2)
+              mostrava?</b
+            >
+          </li>
+        </ol>
+        <div class="trio">
+          <div class="ds d1">
+            <svg width="92" height="36" viewBox="0 0 92 36" aria-hidden="true">
+              <rect
+                x="2"
+                y="6"
+                width="24"
+                height="24"
+                rx="4"
+                fill="var(--sky-bg)"
+                stroke="var(--ink)"
+                stroke-width="2.5"
+              />
+              <rect
+                x="34"
+                y="6"
+                width="24"
+                height="24"
+                rx="4"
+                fill="var(--sky-bg)"
+                stroke="var(--ink)"
+                stroke-width="2.5"
+              />
+              <rect
+                x="66"
+                y="6"
+                width="24"
+                height="24"
+                rx="4"
+                fill="var(--sky-bg)"
+                stroke="var(--ink)"
+                stroke-width="2.5"
+              />
+            </svg>
+            <b>D1, o físico</b>
+            Placas ESP32 de verdade em Wi-Fi, com 3 nós. É a referência.
+          </div>
+          <div class="ds d2">
+            <svg width="92" height="36" viewBox="0 0 92 36" aria-hidden="true">
+              <circle
+                cx="14"
+                cy="18"
+                r="11"
+                fill="var(--teal-bg)"
+                stroke="var(--ink)"
+                stroke-width="2.5"
+              />
+              <circle
+                cx="46"
+                cy="18"
+                r="11"
+                fill="var(--teal-bg)"
+                stroke="var(--ink)"
+                stroke-width="2.5"
+              />
+              <circle
+                cx="78"
+                cy="18"
+                r="11"
+                fill="var(--teal-bg)"
+                stroke="var(--ink)"
+                stroke-width="2.5"
+              />
+            </svg>
+            <b>D2-wifi v5, a cópia emulada</b>
+            Rede Wi-Fi emulada no Mininet-WiFi, com o mesmo software do D1 e 3
+            nós.
+          </div>
+          <div class="ds d3">
+            <svg width="92" height="36" viewBox="0 0 92 36" aria-hidden="true">
+              <g fill="var(--grape-bg)" stroke="var(--ink)" stroke-width="2">
+                <circle cx="8" cy="10" r="6" />
+                <circle cx="26" cy="10" r="6" />
+                <circle cx="44" cy="10" r="6" />
+                <circle cx="62" cy="10" r="6" />
+                <circle cx="80" cy="10" r="6" />
+                <circle cx="8" cy="27" r="6" />
+                <circle cx="26" cy="27" r="6" />
+                <circle cx="44" cy="27" r="6" />
+                <circle cx="62" cy="27" r="6" />
+                <circle cx="80" cy="27" r="6" />
+              </g>
+            </svg>
+            <b>D3-wifi, a emulação maior</b>
+            A mesma emulação do D2, agora com 10 nós.
+          </div>
+        </div>
+        <div class="why">
+          <b>Por que comparar as features, além da nota?</b>
+          Dois detectores podem tirar a mesma nota olhando coisas diferentes. Se
+          o detector do D2 se apoia nas mesmas features que o do D1, a emulação
+          reproduz o que importa no tráfego real.
+        </div>
+
+        <h2>Como foi feito, passo a passo</h2>
+        <ol class="steps">
+          <li>
+            <b>Ler os dados limpos.</b> De cada dataset sai o zip
+            <code>limpo_*.zip</code>, com um CSV por protocolo.
+          </li>
+          <li>
+            <b>Juntar os rótulos em 7 classes.</b> Benign, DoS, Fuzzing, Scan,
+            DiscoveryFlood, RoguePublisher e MitM. DoS-Heavy e DoS-Light viram
+            DoS, porque mandam o mesmo pacote e só mudam a taxa.
+          </li>
+          <li>
+            <b>Guardar só as 57 features estatísticas.</b> São 19 medidas do
+            fluxo contadas em três sentidos.
+            <span class="det">
+              Colunas como IP, MAC, porta e horário saem, porque identificam o
+              cenário e o modelo aprenderia atalhos com elas.</span
+            >
+          </li>
+          <li>
+            <b>Separar treino e teste por fatia.</b> As fatias 4, 9 e 11 ficam
+            para o teste em todos os datasets.
+          </li>
+          <li>
+            <b>Treinar 12 detectores.</b> 3 datasets × 2 protocolos × 2 modelos,
+            com as configurações padrão das bibliotecas.
+          </li>
+          <li><b>Rodar o SHAP e guardar o top 10</b> de cada detector.</li>
+          <li>
+            <b>Contar as features em comum</b> entre D1 e D2 e entre D2 e D3.
+          </li>
+        </ol>
+
+        <h3>As 12 fatias de 3 horas</h3>
+        <div class="linha-tempo" aria-label="Fatias 1 a 12, teste em 4, 9 e 11">
+          <span>1</span><span>2</span><span>3</span><span class="teste">4</span
+          ><span>5</span><span>6</span><span>7</span><span>8</span
+          ><span class="teste">9</span><span>10</span
+          ><span class="teste">11</span><span>12</span>
+        </div>
+        <div class="legenda">
+          <span><i style="background: #fff"></i>treino (9 fatias)</span>
+          <span><i class="ruim"></i>teste (3 fatias)</span>
+        </div>
+        <div class="why">
+          <b>Por que separar por fatia em vez de sortear fluxos?</b>
+          Fluxos vizinhos no tempo são quase iguais. Um sorteio colocaria cópias
+          quase idênticas no treino e no teste, e a nota sairia inflada. Com
+          fatias inteiras separadas, o teste usa horas que o modelo nunca viu.
+          Os três datasets seguem o mesmo cronograma de ataques, então a fatia 4
+          tem os mesmos ataques nos três.
+        </div>
+        <details class="det">
+          <summary>Como o D1 ganhou fatias, se ele não tem essa coluna</summary>
+          <div>
+            <p>
+              D2 e D3 trazem a coluna <code>fatia</code>. O D1 não traz, então o
+              script calcula a fatia pelo horário em que cada fluxo começou,
+              contando blocos de 3 horas a partir do início da campanha.
+            </p>
+            <p>
+              Para testar essa conta, ela também foi feita em D2 e D3, que têm a
+              coluna, e acertou pelo menos 99,9999% dos fluxos
+              (<code>resultados/conferencia-fatia.csv</code>). No D1 Zenoh, a
+              gravação passou um pouco das 36 horas, e os 2.320 fluxos dessa
+              sobra ficaram fora.
+            </p>
+          </div>
+        </details>
+
+        <h3>Como o SHAP vira um top 10</h3>
+        <p>
+          Para cada fluxo, o SHAP dá um número por feature. Positivo empurra o
+          modelo para uma classe, negativo empurra para longe. O tamanho do
+          número diz quanto a feature pesou. Tirando o sinal e fazendo a média
+          sobre os fluxos, cada feature ganha uma nota de importância.
+        </p>
+        <div class="calc">
+          Exemplo inventado com 3 fluxos: SHAP de +0,4, −0,2 e +0,3 → (0,4 + 0,2
+          + 0,3) ÷ 3 = 0,3
+        </div>
+        <p>As 10 features com a maior média formam o top 10 do detector.</p>
+        <details class="det">
+          <summary>Detalhes do cálculo do SHAP</summary>
+          <div>
+            <ul>
+              <li>
+                O SHAP usou até 150 fluxos de teste de cada classe em cada
+                fatia, sorteados com a semente 20261117. Deu entre 1.483 e 1.620
+                fluxos por detector. O DoS tem centenas de milhares de fluxos, e
+                o TreeSHAP ficaria lento com todos.
+              </li>
+              <li>
+                Os números do XGBoost e do Random Forest estão em escalas
+                diferentes, então não dá para comparar a nota de um com a do
+                outro. A sobreposição olha só quais features estão no top 10, e
+                por isso não é afetada.
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <h3>Quanto é coincidir por acaso?</h3>
+        <p>
+          Se cada top 10 fosse sorteado entre as 57 features, dois deles teriam
+          em média
+        </p>
+        <div class="calc">10 × 10 ÷ 57 ≈ 1,75 features em comum</div>
+        <p>
+          Esse é o piso. Perto de 1,8 de 10, a emulação perdeu as features do
+          físico. Perto de 10 de 10, ela as manteve.
+        </p>
+      </section>
+      <section class="pagina" id="acertos">
+        <h2>Os detectores acertam?</h2>
+        <p>
+          Antes de olhar as features, vale ver se os detectores funcionam,
+          porque o top 10 de um modelo que erra muito diz pouco. Cada célula é o
+          F1 de uma classe no teste.
+        </p>
+        <div class="controles">
+          <div
+            class="toggle"
+            role="group"
+            aria-label="Protocolo da tabela de F1"
+            id="f1-proto"
+          ></div>
+          <div
+            class="toggle"
+            role="group"
+            aria-label="Versão da tabela de F1"
+            id="f1-versao"
+          ></div>
+        </div>
+        <div class="rolar"><table class="calor" id="f1-tabela"></table></div>
+        <div class="legenda">
+          <span><i class="bom"></i>0,90 ou mais</span>
+          <span><i class="medio"></i>de 0,50 a 0,89</span>
+          <span><i class="ruim"></i>abaixo de 0,50</span>
+        </div>
+        <div class="check">
+          <b>Dois erros que aparecem em todo lugar</b>
+          Nenhum modelo pega o MitM (F1 de no máximo 0,11), que tem só 14 a 16
+          fluxos no teste. No XRCE-DDS, nenhum pega o Scan (F1 0). Esses dois
+          zeros seguram o macro-F1 do XRCE-DDS em 0,71.
+        </div>
+        <div class="why">
+          <b>O ponto fraco do XGBoost no D1 Zenoh</b>
+          O macro-F1 dele é 0,55. Ele erra Benign (0,71), DiscoveryFlood (0,18),
+          RoguePublisher (0,53) e Scan (0,42), enquanto o Random Forest tem pelo
+          menos 0,99 nessas classes. Guarde isso, porque pesa na leitura do top
+          10 desse detector.
+        </div>
+      </section>
+      <section class="pagina" id="features">
+        <h2>As features coincidem?</h2>
+        <p>
+          Cada linha conta quantas das 10 features mais importantes os dois
+          datasets do par têm em comum. Os quadrados escuros são as features em
+          comum, e os dois quadrados com contorno vermelho marcam o acaso (cerca
+          de 1,8).
+        </p>
+        <div id="medidores"></div>
+        <div class="ans">
+          <b>O que os números dizem</b>
+          Todas as contagens ficam bem acima do acaso. O Random Forest coincide
+          mais que o XGBoost em três casos e empata no quarto (D2 vs D3 no
+          XRCE-DDS, 7 de 10).
+        </div>
+
+        <h3>Veja as listas lado a lado</h3>
+        <p>
+          Escolha protocolo e modelo. Clique numa feature para ver onde ela
+          aparece nos outros datasets e o que ela mede. Features com borda
+          tracejada e texto cinza aparecem só naquele dataset.
+        </p>
+        <div class="controles">
+          <div
+            class="toggle"
+            role="group"
+            aria-label="Protocolo das listas"
+            id="lista-proto"
+          ></div>
+          <div
+            class="toggle"
+            role="group"
+            aria-label="Modelo das listas"
+            id="lista-modelo"
+          ></div>
+          <div
+            class="toggle"
+            role="group"
+            aria-label="Versão das listas"
+            id="lista-versao"
+          ></div>
+        </div>
+        <div class="listas" id="listas"></div>
+        <p class="traducao" id="traducao" aria-live="polite">
+          Clique numa feature para ler o que ela mede.
+        </p>
+        <details class="det">
+          <summary>Como ler o nome de uma feature</summary>
+          <div>
+            <p>O nome junta um sentido e uma medida.</p>
+            <table>
+              <tr>
+                <th>Parte do nome</th>
+                <th>Significado</th>
+              </tr>
+              <tr>
+                <td><code>bidirectional_</code></td>
+                <td>conta os pacotes dos dois sentidos</td>
+              </tr>
+              <tr>
+                <td><code>src2dst_</code></td>
+                <td>
+                  só os pacotes de quem abriu a conversa para o outro lado
+                </td>
+              </tr>
+              <tr>
+                <td><code>dst2src_</code></td>
+                <td>só os pacotes da resposta</td>
+              </tr>
+              <tr>
+                <td><code>ps</code></td>
+                <td>tamanho do pacote</td>
+              </tr>
+              <tr>
+                <td><code>piat_ms</code></td>
+                <td>intervalo entre pacotes, em milissegundos</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>min</code>, <code>mean</code>, <code>stddev</code>,
+                  <code>max</code>
+                </td>
+                <td>menor, média, desvio padrão e maior</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>syn</code>, <code>ack</code>, <code>psh</code> e outros
+                  <code>_packets</code>
+                </td>
+                <td>quantos pacotes têm aquela marca (flag) do TCP</td>
+              </tr>
+            </table>
+          </div>
+        </details>
+
+        <h3>Por que o Random Forest coincide mais?</h3>
+        <p>
+          Esta é uma explicação possível, ainda sem teste próprio. Muitas
+          features carregam quase a mesma informação, como o número de pacotes e
+          o número de bytes de um fluxo.
+        </p>
+        <div class="trio">
+          <div class="card">
+            <b>XGBoost</b>
+            <p>
+              Tende a usar só uma das features parecidas. Num dataset escolhe
+              uma, no outro pode escolher a vizinha, e o top 10 muda.
+            </p>
+          </div>
+          <div class="card">
+            <b>Random Forest</b>
+            <p>
+              Sorteia as features olhadas em cada divisão da árvore, então
+              espalha o peso entre as parecidas, e elas tendem a aparecer juntas
+              no top 10.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="pagina" id="redundancia">
+        <h2>Teste de redundância: e se as 3 do topo saírem?</h2>
+        <p>
+          Uma feature é redundante quando outra faz o mesmo trabalho. Para
+          testar, as 3 features do topo do D1 saíram dos três datasets, para
+          cada protocolo e modelo, e os 12 detectores foram treinados de novo.
+        </p>
+        <ol class="steps">
+          <li>
+            <b>Se a nota se mantém</b> e outras features sobem no top 10, as
+            retiradas eram redundantes.
+          </li>
+          <li><b>Se a nota cai</b>, o modelo dependia delas.</li>
+        </ol>
+        <h3>Macro-F1 do D1, antes e depois</h3>
+        <div class="legenda">
+          <span
+            ><i style="background: var(--muted)"></i>com todas as features</span
+          >
+          <span><i style="background: var(--ink)"></i>sem as 3 do topo</span>
+        </div>
+        <div class="barras" id="barras"></div>
+        <div class="ans">
+          <b>Random Forest: eram redundantes</b>
+          O macro-F1 mudou no máximo 0,01 em todos os datasets. No Zenoh, duas
+          das features que subiram medem o mesmo que duas retiradas, só que num
+          sentido do fluxo (<code>src2dst_mean_ps</code> e
+          <code>src2dst_stddev_ps</code> no lugar de
+          <code>bidirectional_mean_ps</code> e
+          <code>bidirectional_stddev_ps</code>).
+        </div>
+        <div class="check">
+          <b>XGBoost no D1: não eram</b>
+          No XRCE-DDS, o F1 de DiscoveryFlood e de RoguePublisher caiu de 1,00
+          para 0,00. No Zenoh, Benign e DiscoveryFlood foram a 0,00 e Fuzzing
+          caiu de 0,99 para 0,16. No D2 e no D3 o macro-F1 mudou no máximo 0,03.
+        </div>
+        <p>
+          A sobreposição do XGBoost subiu depois da retirada (por exemplo, de 4
+          para 6 de 10 no D1 vs D2 do Zenoh). Essa alta diz pouco, porque o top
+          10 do D1 agora vem de um modelo que erra a maior parte das classes. Na
+          página Features, o botão "Sem as 3 do topo" mostra as listas e as
+          contagens depois da retirada e diz quais features saíram.
+        </p>
+      </section>
+
+      <section class="pagina" id="revisao">
+        <h2>Teste rápido</h2>
+        <details>
+          <summary>
+            D1 e D2 dividem 5 de 10 features. Isso é muito ou pouco?
+          </summary>
+          <div>
+            É quase três vezes o acaso (cerca de 1,8), então é bem mais que
+            sorte. Ainda está longe de 10 de 10, então metade da lista mudou.
+          </div>
+        </details>
+        <details>
+          <summary>Por que o macro-F1 do XRCE-DDS não passa de 0,71?</summary>
+          <div>
+            Duas das 7 classes, MitM e Scan, ficam perto de 0 em todos os
+            detectores. A média das 7 notas não chega a 1 mesmo com as outras
+            cinco perfeitas.
+          </div>
+        </details>
+        <details>
+          <summary>
+            Se tirar uma feature não muda a nota, ela era inútil?
+          </summary>
+          <div>
+            Ela era substituível. Outra feature carregava a mesma informação e
+            tomou o lugar dela, como aconteceu com o Random Forest.
+          </div>
+        </details>
+
+        <h2>Resumo e armadilhas</h2>
+        <div class="rolar">
+          <table>
+            <tr>
+              <th>Pergunta</th>
+              <th>XGBoost</th>
+              <th>Random Forest</th>
+            </tr>
+            <tr>
+              <td>D1 vs D2 em comum (XRCE-DDS, Zenoh)</td>
+              <td>5 e 4 de 10</td>
+              <td>8 e 6 de 10</td>
+            </tr>
+            <tr>
+              <td>D2 vs D3 em comum (XRCE-DDS, Zenoh)</td>
+              <td>7 e 4 de 10</td>
+              <td>7 e 7 de 10</td>
+            </tr>
+            <tr>
+              <td>Sem as 3 do topo, a nota do D1 se manteve?</td>
+              <td>Caiu (0,71 → 0,42 e 0,55 → 0,19)</td>
+              <td>Sim</td>
+            </tr>
+          </table>
+        </div>
+        <ul>
+          <li>
+            Comparar a nota de SHAP entre XGBoost e Random Forest. As escalas
+            são diferentes, então só as posições no top 10 se comparam.
+          </li>
+          <li>
+            Ler o top 10 de um modelo que erra muito como se valesse o mesmo que
+            o de um modelo bom.
+          </li>
+          <li>
+            Tratar features diferentes como informação diferente. Duas features
+            podem medir quase a mesma coisa.
+          </li>
+          <li>
+            Confiar no F1 do MitM. Com 14 a 16 fluxos no teste, um acerto a mais
+            muda muito a nota.
+          </li>
+        </ul>
+      </section>
+      <nav class="paginador" aria-label="Trocar de página">
+        <a id="anterior"></a><span id="posicao"></span><a id="proxima"></a>
+      </nav>
+      <footer>
+        Fontes: <code>ids-shap/PLANO-ids-shap.md</code>,
+        <code>ids-shap/RESULTADOS.md</code>, <code>ids-shap/resultados/</code> e
+        <code>ids-shap/resultados/sem-top3/</code>, execução de 14/12/2026. Os
+        números das tabelas interativas são lidos desses CSVs. O macro-F1 do
+        XGBoost no D2 XRCE-DDS é 0,69 (valor bruto 0,68501).
+      </footer>
+    </div>
+
+    <script>
+      // Carregando os números gerados a partir dos CSVs de ids-shap/resultados/.
+      const DADOS = {
+        plano: {
+          f1: {
+            "D1|xrce|RandomForest": {
+              Benign: 0.9982,
+              DoS: 0.9999,
+              Fuzzing: 1.0,
+              Scan: 0.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.714,
+            },
+            "D1|xrce|XGBoost": {
+              Benign: 0.9982,
+              DoS: 0.9999,
+              Fuzzing: 1.0,
+              Scan: 0.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.714,
+            },
+            "D1|zenoh|RandomForest": {
+              Benign: 0.9902,
+              DoS: 1.0,
+              Fuzzing: 1.0,
+              Scan: 1.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.8557,
+            },
+            "D1|zenoh|XGBoost": {
+              Benign: 0.7072,
+              DoS: 0.9999,
+              Fuzzing: 0.9883,
+              Scan: 0.4224,
+              DiscoveryFlood: 0.1791,
+              RoguePublisher: 0.5306,
+              MitM: 0.0303,
+              macro: 0.5511,
+            },
+            "D2|xrce|RandomForest": {
+              Benign: 0.998,
+              DoS: 0.9999,
+              Fuzzing: 1.0,
+              Scan: 0.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.714,
+            },
+            "D2|xrce|XGBoost": {
+              Benign: 0.9966,
+              DoS: 0.9999,
+              Fuzzing: 0.9998,
+              Scan: 0.0,
+              DiscoveryFlood: 0.963,
+              RoguePublisher: 0.8358,
+              MitM: 0.0,
+              macro: 0.685,
+            },
+            "D2|zenoh|RandomForest": {
+              Benign: 0.9908,
+              DoS: 1.0,
+              Fuzzing: 1.0,
+              Scan: 1.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.8558,
+            },
+            "D2|zenoh|XGBoost": {
+              Benign: 0.9865,
+              DoS: 1.0,
+              Fuzzing: 0.9999,
+              Scan: 1.0,
+              DiscoveryFlood: 0.9462,
+              RoguePublisher: 0.9524,
+              MitM: 0.1053,
+              macro: 0.8557,
+            },
+            "D3|xrce|RandomForest": {
+              Benign: 0.9994,
+              DoS: 0.9999,
+              Fuzzing: 1.0,
+              Scan: 0.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.7142,
+            },
+            "D3|xrce|XGBoost": {
+              Benign: 0.9994,
+              DoS: 0.9999,
+              Fuzzing: 1.0,
+              Scan: 0.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.7142,
+            },
+            "D3|zenoh|RandomForest": {
+              Benign: 0.9973,
+              DoS: 1.0,
+              Fuzzing: 1.0,
+              Scan: 0.9972,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.8564,
+            },
+            "D3|zenoh|XGBoost": {
+              Benign: 0.9837,
+              DoS: 1.0,
+              Fuzzing: 0.9993,
+              Scan: 0.9799,
+              DiscoveryFlood: 0.6964,
+              RoguePublisher: 0.8615,
+              MitM: 0.0,
+              macro: 0.7887,
+            },
+          },
+          top: {
+            "D1|xrce|RandomForest": [
+              "bidirectional_bytes",
+              "bidirectional_max_ps",
+              "src2dst_mean_ps",
+              "bidirectional_mean_ps",
+              "src2dst_max_ps",
+              "src2dst_bytes",
+              "src2dst_duration_ms",
+              "bidirectional_mean_piat_ms",
+              "bidirectional_duration_ms",
+              "src2dst_packets",
+            ],
+            "D1|xrce|XGBoost": [
+              "bidirectional_bytes",
+              "bidirectional_duration_ms",
+              "src2dst_mean_piat_ms",
+              "src2dst_mean_ps",
+              "bidirectional_packets",
+              "bidirectional_max_piat_ms",
+              "bidirectional_stddev_ps",
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_min_ps",
+              "dst2src_duration_ms",
+            ],
+            "D1|zenoh|RandomForest": [
+              "bidirectional_max_ps",
+              "bidirectional_stddev_ps",
+              "bidirectional_mean_ps",
+              "src2dst_ack_packets",
+              "src2dst_bytes",
+              "bidirectional_bytes",
+              "bidirectional_ack_packets",
+              "src2dst_max_ps",
+              "src2dst_packets",
+              "bidirectional_psh_packets",
+            ],
+            "D1|zenoh|XGBoost": [
+              "src2dst_max_piat_ms",
+              "src2dst_min_piat_ms",
+              "bidirectional_max_piat_ms",
+              "bidirectional_mean_ps",
+              "bidirectional_duration_ms",
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_stddev_ps",
+              "dst2src_bytes",
+              "dst2src_stddev_ps",
+              "src2dst_stddev_piat_ms",
+            ],
+            "D2|xrce|RandomForest": [
+              "bidirectional_packets",
+              "bidirectional_bytes",
+              "bidirectional_max_ps",
+              "src2dst_packets",
+              "src2dst_mean_ps",
+              "src2dst_bytes",
+              "src2dst_max_ps",
+              "src2dst_duration_ms",
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_mean_piat_ms",
+            ],
+            "D2|xrce|XGBoost": [
+              "bidirectional_max_piat_ms",
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_mean_piat_ms",
+              "bidirectional_duration_ms",
+              "src2dst_stddev_piat_ms",
+              "bidirectional_mean_ps",
+              "bidirectional_max_ps",
+              "bidirectional_stddev_ps",
+              "bidirectional_packets",
+              "src2dst_min_piat_ms",
+            ],
+            "D2|zenoh|RandomForest": [
+              "bidirectional_max_ps",
+              "bidirectional_mean_ps",
+              "bidirectional_stddev_ps",
+              "src2dst_stddev_piat_ms",
+              "src2dst_bytes",
+              "src2dst_mean_ps",
+              "src2dst_max_ps",
+              "bidirectional_min_ps",
+              "bidirectional_bytes",
+              "src2dst_stddev_ps",
+            ],
+            "D2|zenoh|XGBoost": [
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_mean_ps",
+              "bidirectional_packets",
+              "src2dst_mean_piat_ms",
+              "bidirectional_min_ps",
+              "bidirectional_psh_packets",
+              "src2dst_min_piat_ms",
+              "dst2src_packets",
+              "src2dst_stddev_piat_ms",
+              "bidirectional_max_ps",
+            ],
+            "D3|xrce|RandomForest": [
+              "bidirectional_max_ps",
+              "bidirectional_mean_ps",
+              "src2dst_mean_ps",
+              "src2dst_max_ps",
+              "bidirectional_bytes",
+              "src2dst_duration_ms",
+              "bidirectional_mean_piat_ms",
+              "src2dst_mean_piat_ms",
+              "bidirectional_duration_ms",
+              "src2dst_packets",
+            ],
+            "D3|xrce|XGBoost": [
+              "bidirectional_max_ps",
+              "bidirectional_mean_piat_ms",
+              "src2dst_packets",
+              "bidirectional_min_ps",
+              "src2dst_min_piat_ms",
+              "bidirectional_stddev_ps",
+              "bidirectional_max_piat_ms",
+              "bidirectional_mean_ps",
+              "bidirectional_packets",
+              "dst2src_max_piat_ms",
+            ],
+            "D3|zenoh|RandomForest": [
+              "bidirectional_stddev_ps",
+              "bidirectional_mean_ps",
+              "bidirectional_max_ps",
+              "src2dst_bytes",
+              "src2dst_mean_ps",
+              "src2dst_stddev_piat_ms",
+              "bidirectional_min_ps",
+              "bidirectional_psh_packets",
+              "src2dst_syn_packets",
+              "src2dst_packets",
+            ],
+            "D3|zenoh|XGBoost": [
+              "src2dst_max_ps",
+              "bidirectional_max_ps",
+              "bidirectional_mean_ps",
+              "dst2src_duration_ms",
+              "bidirectional_bytes",
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_min_ps",
+              "dst2src_mean_ps",
+              "bidirectional_mean_piat_ms",
+              "dst2src_psh_packets",
+            ],
+          },
+        },
+        semTop3: {
+          f1: {
+            "D1|xrce|RandomForest": {
+              Benign: 0.9982,
+              DoS: 0.9999,
+              Fuzzing: 1.0,
+              Scan: 0.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.714,
+            },
+            "D1|xrce|XGBoost": {
+              Benign: 0.9764,
+              DoS: 0.9999,
+              Fuzzing: 0.9899,
+              Scan: 0.0,
+              DiscoveryFlood: 0.0,
+              RoguePublisher: 0.0,
+              MitM: 0.0,
+              macro: 0.4237,
+            },
+            "D1|zenoh|RandomForest": {
+              Benign: 0.9902,
+              DoS: 1.0,
+              Fuzzing: 1.0,
+              Scan: 1.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.8557,
+            },
+            "D1|zenoh|XGBoost": {
+              Benign: 0.0,
+              DoS: 0.9564,
+              Fuzzing: 0.163,
+              Scan: 0.1618,
+              DiscoveryFlood: 0.0,
+              RoguePublisher: 0.0309,
+              MitM: 0.0,
+              macro: 0.1874,
+            },
+            "D2|xrce|RandomForest": {
+              Benign: 0.998,
+              DoS: 0.9999,
+              Fuzzing: 1.0,
+              Scan: 0.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.714,
+            },
+            "D2|xrce|XGBoost": {
+              Benign: 0.9963,
+              DoS: 0.9999,
+              Fuzzing: 0.9997,
+              Scan: 0.0,
+              DiscoveryFlood: 0.963,
+              RoguePublisher: 0.8485,
+              MitM: 0.0,
+              macro: 0.6868,
+            },
+            "D2|zenoh|RandomForest": {
+              Benign: 0.989,
+              DoS: 1.0,
+              Fuzzing: 1.0,
+              Scan: 1.0,
+              DiscoveryFlood: 0.9684,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.8511,
+            },
+            "D2|zenoh|XGBoost": {
+              Benign: 0.9871,
+              DoS: 1.0,
+              Fuzzing: 0.9999,
+              Scan: 0.9914,
+              DiscoveryFlood: 0.9892,
+              RoguePublisher: 1.0,
+              MitM: 0.1053,
+              macro: 0.8676,
+            },
+            "D3|xrce|RandomForest": {
+              Benign: 0.9994,
+              DoS: 0.9999,
+              Fuzzing: 1.0,
+              Scan: 0.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.7142,
+            },
+            "D3|xrce|XGBoost": {
+              Benign: 0.9994,
+              DoS: 0.9999,
+              Fuzzing: 1.0,
+              Scan: 0.0,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.7142,
+            },
+            "D3|zenoh|RandomForest": {
+              Benign: 0.9973,
+              DoS: 1.0,
+              Fuzzing: 1.0,
+              Scan: 0.9972,
+              DiscoveryFlood: 1.0,
+              RoguePublisher: 1.0,
+              MitM: 0.0,
+              macro: 0.8564,
+            },
+            "D3|zenoh|XGBoost": {
+              Benign: 0.9824,
+              DoS: 1.0,
+              Fuzzing: 1.0,
+              Scan: 0.9577,
+              DiscoveryFlood: 0.72,
+              RoguePublisher: 0.6579,
+              MitM: 0.0,
+              macro: 0.7597,
+            },
+          },
+          top: {
+            "D1|xrce|RandomForest": [
+              "bidirectional_mean_ps",
+              "src2dst_max_ps",
+              "src2dst_bytes",
+              "bidirectional_packets",
+              "bidirectional_duration_ms",
+              "bidirectional_mean_piat_ms",
+              "bidirectional_max_piat_ms",
+              "src2dst_packets",
+              "src2dst_duration_ms",
+              "src2dst_min_ps",
+            ],
+            "D1|xrce|XGBoost": [
+              "src2dst_bytes",
+              "src2dst_duration_ms",
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_mean_ps",
+              "bidirectional_min_ps",
+              "dst2src_max_piat_ms",
+              "bidirectional_max_ps",
+              "bidirectional_max_piat_ms",
+              "bidirectional_mean_piat_ms",
+              "bidirectional_packets",
+            ],
+            "D1|zenoh|RandomForest": [
+              "src2dst_bytes",
+              "bidirectional_bytes",
+              "src2dst_ack_packets",
+              "src2dst_max_ps",
+              "bidirectional_packets",
+              "src2dst_mean_ps",
+              "src2dst_stddev_ps",
+              "bidirectional_psh_packets",
+              "bidirectional_ack_packets",
+              "dst2src_bytes",
+            ],
+            "D1|zenoh|XGBoost": [
+              "bidirectional_duration_ms",
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_packets",
+              "bidirectional_mean_piat_ms",
+              "src2dst_mean_piat_ms",
+              "dst2src_bytes",
+              "src2dst_duration_ms",
+              "src2dst_stddev_piat_ms",
+              "bidirectional_mean_ps",
+              "bidirectional_bytes",
+            ],
+            "D2|xrce|RandomForest": [
+              "src2dst_packets",
+              "bidirectional_mean_ps",
+              "src2dst_max_ps",
+              "bidirectional_packets",
+              "bidirectional_mean_piat_ms",
+              "src2dst_stddev_piat_ms",
+              "bidirectional_max_piat_ms",
+              "src2dst_bytes",
+              "bidirectional_stddev_piat_ms",
+              "src2dst_duration_ms",
+            ],
+            "D2|xrce|XGBoost": [
+              "bidirectional_max_piat_ms",
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_mean_piat_ms",
+              "src2dst_duration_ms",
+              "bidirectional_stddev_ps",
+              "bidirectional_mean_ps",
+              "src2dst_stddev_piat_ms",
+              "bidirectional_max_ps",
+              "bidirectional_packets",
+              "src2dst_min_piat_ms",
+            ],
+            "D2|zenoh|RandomForest": [
+              "src2dst_bytes",
+              "src2dst_stddev_ps",
+              "src2dst_max_ps",
+              "src2dst_mean_ps",
+              "src2dst_ack_packets",
+              "bidirectional_min_ps",
+              "src2dst_stddev_piat_ms",
+              "bidirectional_syn_packets",
+              "bidirectional_packets",
+              "src2dst_packets",
+            ],
+            "D2|zenoh|XGBoost": [
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_mean_ps",
+              "bidirectional_psh_packets",
+              "src2dst_mean_piat_ms",
+              "bidirectional_min_ps",
+              "bidirectional_duration_ms",
+              "src2dst_stddev_piat_ms",
+              "bidirectional_mean_piat_ms",
+              "dst2src_mean_ps",
+              "dst2src_mean_piat_ms",
+            ],
+            "D3|xrce|RandomForest": [
+              "bidirectional_mean_ps",
+              "src2dst_max_ps",
+              "bidirectional_duration_ms",
+              "bidirectional_mean_piat_ms",
+              "src2dst_bytes",
+              "bidirectional_max_piat_ms",
+              "src2dst_mean_piat_ms",
+              "bidirectional_packets",
+              "src2dst_duration_ms",
+              "src2dst_min_ps",
+            ],
+            "D3|xrce|XGBoost": [
+              "bidirectional_max_ps",
+              "bidirectional_mean_piat_ms",
+              "src2dst_packets",
+              "bidirectional_min_ps",
+              "bidirectional_stddev_ps",
+              "src2dst_min_piat_ms",
+              "bidirectional_packets",
+              "bidirectional_max_piat_ms",
+              "bidirectional_mean_ps",
+              "dst2src_max_piat_ms",
+            ],
+            "D3|zenoh|RandomForest": [
+              "src2dst_bytes",
+              "src2dst_stddev_ps",
+              "src2dst_syn_packets",
+              "src2dst_stddev_piat_ms",
+              "src2dst_mean_ps",
+              "bidirectional_min_ps",
+              "bidirectional_packets",
+              "bidirectional_syn_packets",
+              "src2dst_ack_packets",
+              "src2dst_psh_packets",
+            ],
+            "D3|zenoh|XGBoost": [
+              "src2dst_max_ps",
+              "bidirectional_max_ps",
+              "bidirectional_mean_ps",
+              "dst2src_duration_ms",
+              "bidirectional_bytes",
+              "bidirectional_stddev_piat_ms",
+              "bidirectional_min_ps",
+              "bidirectional_psh_packets",
+              "dst2src_mean_ps",
+              "bidirectional_mean_piat_ms",
+            ],
+          },
+        },
+      };
+      const CLASSES = [
+        "Benign",
+        "DoS",
+        "Fuzzing",
+        "Scan",
+        "DiscoveryFlood",
+        "RoguePublisher",
+        "MitM",
+      ];
+      const DATASETS = ["D1", "D2", "D3"];
+      const PROTOCOLOS = { xrce: "XRCE-DDS", zenoh: "Zenoh" };
+      const MODELOS = { XGBoost: "XGBoost", RandomForest: "Random Forest" };
+      const VERSOES = {
+        plano: "Com todas as features",
+        semTop3: "Sem as 3 do topo",
+      };
+      const escolha = {
+        f1Proto: "xrce",
+        f1Versao: "plano",
+        listaProto: "xrce",
+        listaModelo: "XGBoost",
+        listaVersao: "plano",
+        foco: null,
+      };
+      const virgula = (valor) => valor.toFixed(2).replace(".", ",");
+
+      // Montando um grupo de botões que guarda a escolha e redesenha a página.
+      function botoes(id, opcoes, chave) {
+        const grupo = document.getElementById(id);
+        grupo.innerHTML = Object.entries(opcoes)
+          .map(
+            ([valor, rotulo]) =>
+              `<button type="button" data-valor="${valor}">${rotulo}</button>`,
+          )
+          .join("");
+        grupo.addEventListener("click", (evento) => {
+          const botao = evento.target.closest("button");
+          if (!botao) return;
+          escolha[chave] = botao.dataset.valor;
+          escolha.foco = null;
+          desenhar();
+        });
+      }
+
+      // Marcando qual botão de cada grupo está escolhido.
+      function marcar(id, chave) {
+        document.querySelectorAll(`#${id} button`).forEach((botao) => {
+          botao.setAttribute(
+            "aria-pressed",
+            String(botao.dataset.valor === escolha[chave]),
+          );
+        });
+      }
+
+      // Contando quantas features dois tops 10 têm em comum.
+      const emComum = (listaA, listaB) =>
+        listaA.filter((feature) => listaB.includes(feature)).length;
+
+      // Traduzindo o nome de uma feature para uma frase em português.
+      function traduzir(feature) {
+        const sentidos = {
+          bidirectional: "nos dois sentidos",
+          src2dst: "de quem abriu a conversa para o outro lado",
+          dst2src: "na resposta",
+        };
+        const estatisticas = {
+          min: "menor",
+          mean: "média do",
+          stddev: "desvio padrão do",
+          max: "maior",
+        };
+        const [sentido, ...resto] = feature.split("_");
+        const medida = resto.join("_");
+        const partes = medida.match(/^(min|mean|stddev|max)_(ps|piat_ms)$/);
+        let texto;
+        if (partes)
+          texto = `${estatisticas[partes[1]]} ${partes[2] === "ps" ? "tamanho de pacote" : "intervalo entre pacotes"}`;
+        else if (medida === "duration_ms") texto = "duração do fluxo";
+        else if (medida === "packets") texto = "número de pacotes";
+        else if (medida === "bytes") texto = "número de bytes";
+        else
+          texto = `número de pacotes com a flag ${medida.replace("_packets", "").toUpperCase()}`;
+        return `${texto}, ${sentidos[sentido]}`;
+      }
+
+      // Pintando a tabela de F1 por classe com três faixas de cor.
+      function desenharF1() {
+        const faixa = (valor) =>
+          valor >= 0.9 ? "bom" : valor >= 0.5 ? "medio" : "ruim";
+        const colunas = DATASETS.flatMap((dataset) =>
+          Object.keys(MODELOS).map((modelo) => [dataset, modelo]),
+        );
+        const f1 = DADOS[escolha.f1Versao].f1;
+        const chave = (dataset, modelo) =>
+          `${dataset}|${escolha.f1Proto}|${modelo}`;
+        const celula = (valor) =>
+          `<td class="v ${faixa(valor)}">${virgula(valor)}</td>`;
+        const linhas = CLASSES.map(
+          (classe) =>
+            `<tr><th>${classe}</th>${colunas.map(([dataset, modelo]) => celula(f1[chave(dataset, modelo)][classe])).join("")}</tr>`,
+        );
+        linhas.push(
+          `<tr class="macro"><th>Macro-F1</th>${colunas.map(([dataset, modelo]) => celula(f1[chave(dataset, modelo)].macro)).join("")}</tr>`,
+        );
+        document.getElementById("f1-tabela").innerHTML =
+          `<tr><th rowspan="2">Classe</th>${DATASETS.map((dataset) => `<th colspan="2">${dataset}</th>`).join("")}</tr>` +
+          `<tr>${colunas.map(([, modelo]) => `<th>${MODELOS[modelo]}</th>`).join("")}</tr>` +
+          linhas.join("");
+      }
+
+      // Desenhando os medidores de 10 casas para cada par, protocolo e modelo.
+      function desenharMedidores() {
+        const top = DADOS.plano.top;
+        let html = "";
+        for (const [par, a, b] of [
+          ["D1 vs D2", "D1", "D2"],
+          ["D2 vs D3", "D2", "D3"],
+        ]) {
+          for (const protocolo of Object.keys(PROTOCOLOS)) {
+            html += `<h3>${par}, ${PROTOCOLOS[protocolo]}</h3>`;
+            for (const modelo of Object.keys(MODELOS)) {
+              const total = emComum(
+                top[`${a}|${protocolo}|${modelo}`],
+                top[`${b}|${protocolo}|${modelo}`],
+              );
+              const casas = Array.from(
+                { length: 10 },
+                (_, indice) =>
+                  `<i class="${indice < total ? "sim" : ""} ${indice < 2 ? "acaso" : ""}"></i>`,
+              ).join("");
+              html += `<div class="medidor"><span>${MODELOS[modelo]}</span><span class="casas" role="img" aria-label="${total} de 10">${casas}</span><b>${total} de 10</b></div>`;
+            }
+          }
+        }
+        document.getElementById("medidores").innerHTML = html;
+      }
+
+      // Mostrando os três tops 10 lado a lado, com destaque para a feature clicada.
+      function desenharListas() {
+        const versao = DADOS[escolha.listaVersao];
+        const chave = (dataset) =>
+          `${dataset}|${escolha.listaProto}|${escolha.listaModelo}`;
+        const listas = Object.fromEntries(
+          DATASETS.map((dataset) => [dataset, versao.top[chave(dataset)]]),
+        );
+        const retiradas =
+          escolha.listaVersao === "semTop3"
+            ? DADOS.plano.top[chave("D1")].slice(0, 3)
+            : [];
+        const contagem = `D1 e D2 em comum: ${emComum(listas.D1, listas.D2)} de 10. D2 e D3 em comum: ${emComum(listas.D2, listas.D3)} de 10.`;
+        const colunas = DATASETS.map((dataset) => {
+          const itens = listas[dataset].map((feature, indice) => {
+            const sozinha = DATASETS.every(
+              (outro) => outro === dataset || !listas[outro].includes(feature),
+            );
+            const classes = [
+              sozinha ? "so" : "",
+              feature === escolha.foco ? "foco" : "",
+            ].join(" ");
+            return `<li><button type="button" class="${classes}" data-feature="${feature}">${indice + 1}. ${feature}</button></li>`;
+          });
+          return `<div class="${dataset.toLowerCase()}"><h4>${dataset}</h4><ol>${itens.join("")}</ol></div>`;
+        });
+        document.getElementById("listas").innerHTML = colunas.join("");
+        let texto = contagem;
+        if (retiradas.length) texto += ` Saíram ${retiradas.join(", ")}.`;
+        if (escolha.foco)
+          texto = `${escolha.foco}: ${traduzir(escolha.foco)}. ` + texto;
+        document.getElementById("traducao").textContent = texto;
+      }
+
+      // Desenhando as barras de macro-F1 do D1 antes e depois da retirada.
+      function desenharBarras() {
+        let html = "";
+        for (const protocolo of Object.keys(PROTOCOLOS)) {
+          for (const modelo of Object.keys(MODELOS)) {
+            for (const [versao, classe, rotulo] of [
+              ["plano", "antes", "antes"],
+              ["semTop3", "depois", "depois"],
+            ]) {
+              const valor = DADOS[versao].f1[`D1|${protocolo}|${modelo}`].macro;
+              html += `<div class="barra-f1"><span>${PROTOCOLOS[protocolo]}, ${MODELOS[modelo]}, ${rotulo}</span><span class="trilho"><span class="${classe}" style="width: ${valor * 100}%"></span></span><b>${virgula(valor)}</b></div>`;
+            }
+          }
+        }
+        document.getElementById("barras").innerHTML = html;
+      }
+
+      function desenhar() {
+        marcar("f1-proto", "f1Proto");
+        marcar("f1-versao", "f1Versao");
+        marcar("lista-proto", "listaProto");
+        marcar("lista-modelo", "listaModelo");
+        marcar("lista-versao", "listaVersao");
+        desenharF1();
+        desenharListas();
+      }
+
+      botoes("f1-proto", PROTOCOLOS, "f1Proto");
+      botoes("f1-versao", VERSOES, "f1Versao");
+      botoes("lista-proto", PROTOCOLOS, "listaProto");
+      botoes("lista-modelo", MODELOS, "listaModelo");
+      botoes("lista-versao", VERSOES, "listaVersao");
+
+      // Destacando a feature clicada nas três listas e mostrando o que ela mede.
+      document.getElementById("listas").addEventListener("click", (evento) => {
+        const botao = evento.target.closest("button");
+        if (!botao) return;
+        escolha.foco =
+          escolha.foco === botao.dataset.feature ? null : botao.dataset.feature;
+        desenharListas();
+      });
+
+      // Alternando entre o modo Resumo e o modo Completo. O Completo mostra os
+      // blocos extras e abre todas as caixas fechadas, glossário incluído.
+      document.querySelectorAll("[data-modo]").forEach((botao) => {
+        botao.addEventListener("click", () => {
+          const resumo = botao.dataset.modo === "resumo";
+          document.body.classList.toggle("resumo", resumo);
+          document.querySelectorAll("details").forEach((caixa) => {
+            caixa.open = !resumo;
+          });
+          document
+            .querySelectorAll("[data-modo]")
+            .forEach((outro) =>
+              outro.setAttribute("aria-pressed", String(outro === botao)),
+            );
+        });
+      });
+
+      // Mostrando só a página pedida no endereço (#como, #acertos...) e
+      // atualizando o menu e os botões de anterior e próxima.
+      function mostrarPagina() {
+        const paginas = [...document.querySelectorAll(".pagina")];
+        const titulos = Object.fromEntries(
+          [...document.querySelectorAll(".barra a")].map((link) => [
+            link.hash.slice(1),
+            link.textContent,
+          ]),
+        );
+        const pedida = paginas.findIndex(
+          (pagina) => `#${pagina.id}` === location.hash,
+        );
+        const indice = Math.max(pedida, 0);
+        paginas.forEach((pagina, posicao) =>
+          pagina.classList.toggle("ativa", posicao === indice),
+        );
+        document.querySelectorAll(".barra a").forEach((link) => {
+          link.setAttribute(
+            "aria-current",
+            String(link.hash === `#${paginas[indice].id}`),
+          );
+        });
+        const vizinho = (elemento, outra, seta) => {
+          elemento.href = outra ? `#${outra.id}` : "";
+          elemento.textContent = outra ? seta(titulos[outra.id]) : "";
+        };
+        vizinho(
+          document.getElementById("anterior"),
+          paginas[indice - 1],
+          (titulo) => `← ${titulo}`,
+        );
+        vizinho(
+          document.getElementById("proxima"),
+          paginas[indice + 1],
+          (titulo) => `${titulo} →`,
+        );
+        document.getElementById("posicao").textContent =
+          `${indice + 1} de ${paginas.length}`;
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", mostrarPagina);
+      mostrarPagina();
+
+      desenharMedidores();
+      desenharBarras();
+      desenhar();
+    </script>
+  </body>
+</html>
